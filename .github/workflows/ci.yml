@@ -11,31 +11,42 @@ permissions:
 jobs:
   python:
     # Runs while the Python app exists (removed after the owner approves the parity check).
-    if: hashFiles('smoke_test.py') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - id: has
+        run: test -f smoke_test.py && echo "run=true" >> "$GITHUB_OUTPUT" || echo "run=false" >> "$GITHUB_OUTPUT"
+      - if: steps.has.outputs.run == 'true'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install pandas scikit-learn joblib requests streamlit plotly
-      - run: python smoke_test.py
-      - run: python tests/agent_test.py
+          cache-dependency-path: requirements.txt
+      - if: steps.has.outputs.run == 'true'
+        run: pip install pandas scikit-learn joblib requests streamlit plotly
+      - if: steps.has.outputs.run == 'true'
+        run: python smoke_test.py
+      - if: steps.has.outputs.run == 'true'
+        run: python tests/agent_test.py
 
   typescript:
     # No-op until M1 adds a package.json.
-    if: hashFiles('package.json') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - id: has
+        run: test -f package.json && echo "run=true" >> "$GITHUB_OUTPUT" || echo "run=false" >> "$GITHUB_OUTPUT"
+      - if: steps.has.outputs.run == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run typecheck --if-present
-      - run: npm test --workspaces --if-present
+      - if: steps.has.outputs.run == 'true'
+        run: npm ci
+      - if: steps.has.outputs.run == 'true'
+        run: npm run typecheck --if-present
+      - if: steps.has.outputs.run == 'true'
+        run: npm test --workspaces --if-present
 
   no-secrets:
     runs-on: ubuntu-latest

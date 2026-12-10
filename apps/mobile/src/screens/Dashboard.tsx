@@ -112,7 +112,7 @@ export default function Dashboard() {
               rows={d.transactions.slice(0, 100)}
               columns={[
                 { key: "d", title: "Date", width: 95, value: (r) => r.date },
-                { key: "b", title: "Bank", width: 80, value: (r) => r.bank },
+                { key: "b", title: "Bank", width: 100, value: (r) => r.bank },
                 { key: "x", title: "Description", width: 220, value: (r) => r.description },
                 { key: "c", title: "Category", width: 130, value: (r) => r.category ?? "—" },
                 { key: "a", title: "Amount", align: "right", value: (r) => money(r.amount) },

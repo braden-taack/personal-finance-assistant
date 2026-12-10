@@ -117,3 +117,27 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   association differs by an ulp there (it still matched on every real month and year).
 - To re-run the real-data comparison after changes: generate Python numbers with `reports.py`, import the same database,
   compare via the service (scripts were kept out of the repo because they read personal data).
+
+## 2026-12-10: M3 screens
+- Screens: Dashboard (month/year, summary, Table 1, paychecks, charts, trend, Sankey), Transactions (filters, paging,
+  bulk edit, manual entry incl. negative amounts), Import (mapping, bank guess, transfers, exact and fuzzy duplicates,
+  per-row Import/Skip/Shared, date fixes, then categorize), Review (+ retrain), Budget, Paychecks, Shared (month and
+  year, settle, copyable message), Settings (LM Studio model and parallelism, categories, banks, retrain). The
+  Assistant page waits for M4.
+- Navigation is a small custom shell (sidebar on wide screens, scrolling tabs on phones, `#hash` on web) instead of
+  expo-router: eight flat screens need no routing, and it avoids a dependency that is hard to verify here. Swap later if
+  deep links are wanted.
+- Charts are hand-written SVG (`react-native-svg`): grouped bars, lines, donut and a Sankey. No chart library, so they
+  run the same on web and Android. SVG text sets a system font explicitly (browsers default to serif).
+- File picking uses `expo-document-picker` on both web and native and reads the file with `fetch(uri)`.
+- Production-style local run: `npm start` builds the web app and serves it from the server at http://127.0.0.1:8787
+  (same origin, so no CORS). `npm run dev` runs Expo's dev server on :8081 plus the server on :8787.
+- Bug found by the browser test: a non-default `FT_SERVER_PORT` broke the app's own requests, because the Origin
+  allow-list only knew port 8787. Same-origin requests (Origin equals the loopback Host) are now accepted.
+- `tests/e2e_web.py` drives every screen in headless Chromium against a throwaway database, including a CSV upload with
+  a transfer and an exact duplicate. It needs `npm run build:web` and Playwright (already in the Python venv), so it is
+  run by hand, not in CI.
+- NOT verified: the Android build (`ExpoSqliteStorage`, the in-process service, the native file picker). It bundles and
+  typechecks, but nothing has run it on a device or emulator. iOS: not started, per the plan.
+- NOT in M3 by design: the LM Studio address for a phone (needs a setting for a Tailscale/LAN URL), and light polish
+  such as sorting by clicking column headers.

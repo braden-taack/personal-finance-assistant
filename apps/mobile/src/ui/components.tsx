@@ -108,7 +108,7 @@ export function Select<T extends string>({ label, value, options, onChange, plac
   );
 }
 
-export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: readonly T[]; onChange: (v: T) => void }) {
+export function Segmented<T extends string>({ value, options, onChange }: { value: T | null; options: readonly T[]; onChange: (v: T) => void }) {
   const t = useTheme();
   return (
     <View style={{ flexDirection: "row", backgroundColor: t.chip, borderRadius: 8, padding: 2 }}>

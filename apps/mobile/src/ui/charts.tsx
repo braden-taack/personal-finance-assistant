@@ -1,9 +1,12 @@
 import { useState, type ReactNode } from "react";
-import { View } from "react-native";
-import Svg, { G, Line, Path, Rect, Text as SvgText, Circle } from "react-native-svg";
+import { Platform, View } from "react-native";
+import Svg, { G, Line, Path, Rect, Text as SvgTextBase, Circle, type TextProps } from "react-native-svg";
 import { compactMoney, money } from "../format";
 import { Row, Txt } from "./components";
 import { FLOW_COLORS, SERIES, useTheme } from "./theme";
+
+/** SVG text with the platform's UI font (the browser would otherwise fall back to a serif font). */
+const SvgText = (props: TextProps) => <SvgTextBase fontFamily={Platform.select({ web: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif", default: undefined })} {...props} />;
 
 /** Measures its width and hands it to `children`. */
 function Measured({ children, height }: { children: (w: number) => ReactNode; height?: number }) {
@@ -171,7 +174,7 @@ export function Sankey({ data }: { data: SankeyData }) {
   return (
     <Measured height={height}>
       {(w) => {
-        const nodeW = 12, padY = 8, labelW = Math.min(170, w * 0.28);
+        const nodeW = 12, padY = 14, labelW = Math.min(170, w * 0.28);
         const usableW = w - labelW - nodeW;
         const colX = (c: number) => (cols === 1 ? 0 : (c / (cols - 1)) * usableW);
         // one scale for all columns, the tallest one fills the height

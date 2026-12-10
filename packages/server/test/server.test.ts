@@ -82,6 +82,13 @@ describe("RPC", () => {
     expect(rebinding).toBe(403);
   });
 
+  it("accepts same-origin requests on any port (the server's own pages) but still rejects other sites", async () => {
+    const base = await start({ service: createService(db, { today: () => "2026-10-15" }), origins: [] });
+    const same = { "content-type": "application/json", origin: base };
+    expect((await rpc(base, { method: "meta" }, same)).status).toBe(200);
+    expect((await rpc(base, { method: "meta" }, { ...same, origin: "http://localhost:8081" })).status).toBe(403);
+  });
+
   it("has no RPC without a service", async () => {
     const base = await start();
     expect((await rpc(base, { method: "meta" })).status).toBe(404);

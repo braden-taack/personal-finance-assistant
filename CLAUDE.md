@@ -28,7 +28,8 @@ Definition of done per phase: tests pass, app starts with one command, a note in
 `./run.sh` starts it. Tests: `python smoke_test.py` and `python tests/agent_test.py` (throwaway DBs, no LM Studio needed).
 
 ## Commands (TypeScript app)
-Node 22 via fnm (`eval "$(fnm env)"`). `npm install`, `npm run dev` (server + Expo web), `npm run typecheck`, `npm test`.
+Node 22 via fnm (`eval "$(fnm env)"`). `npm install`, `npm start` (build web app + serve it at :8787), `npm run dev` (server + Expo dev server), `npm run typecheck`, `npm test`.
+Browser e2e (by hand): `npm run build:web && .venv/bin/python tests/e2e_web.py`.
 Import the Python database once: `npm run import-legacy -w @ft/server -- data/finance.db`. The TypeScript app uses
 `data/app.db` by default and must never write `data/finance.db` while the Python app is still in use.
 Add Expo packages with `npx expo install <pkg>` from `apps/mobile`. New paths in CLI code resolve from `INIT_CWD`.

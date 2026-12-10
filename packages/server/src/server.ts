@@ -56,7 +56,8 @@ export function createApp(db: Storage, opts: AppOptions = {}): Server {
 
   return createServer(async (req: IncomingMessage, res: ServerResponse) => {
     const origin = req.headers.origin;
-    const allowed = !!origin && origins.includes(origin);
+    // same-origin (the server's own pages, on whatever port it runs) or an allow-listed local web origin; Host is checked below
+    const allowed = !!origin && (origins.includes(origin) || origin === `http://${req.headers.host}`);
     const cors: Record<string, string> = allowed ? { "access-control-allow-origin": origin!, vary: "Origin", "access-control-allow-headers": "content-type", "access-control-allow-methods": "GET,POST,OPTIONS" } : {};
     const send = (status: number, body: unknown, headers: Record<string, string> = {}) => {
       res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store", ...cors, ...headers });

@@ -14,7 +14,9 @@
     "test": "npm test --workspaces --if-present",
     "dev": "concurrently -n server,web -c blue,green \"npm start -w @ft/server\" \"npm run web -w @ft/mobile\"",
     "server": "npm start -w @ft/server",
-    "web": "npm run web -w @ft/mobile"
+    "web": "npm run web -w @ft/mobile",
+    "build:web": "npm run export:web -w @ft/mobile",
+    "start": "npm run build:web && npm run server"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

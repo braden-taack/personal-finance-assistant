@@ -1,5 +1,10 @@
 # Finance Tracker
 
+> **Being converted to React Native (Expo + TypeScript).** The Python/Streamlit app described below is frozen at the
+> `python-v1` tag. The TypeScript app: `npm install`, then `npm start` (opens at http://127.0.0.1:8787), or
+> `npm run dev` for development. To bring your data over once: `npm run import-legacy -w @ft/server -- data/finance.db`
+> (writes `data/app.db`; it never changes `finance.db`). See `CLAUDE.md` and `docs/decisions.md`.
+
 Local personal-finance app: SQLite + scikit-learn + LM Studio + Streamlit, laid out to mirror my Apple Numbers
 budget sheet. Everything runs on your machine; the only network call is to your local LM Studio server.
 

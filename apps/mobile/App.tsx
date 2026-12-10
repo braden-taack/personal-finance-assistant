@@ -3,7 +3,13 @@ import { useEffect, useState, type ComponentType } from "react";
 import { Platform, Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import { AppProvider } from "./src/state";
 import Dashboard from "./src/screens/Dashboard";
-import Placeholder from "./src/screens/Placeholder";
+import Budget from "./src/screens/Budget";
+import Import from "./src/screens/Import";
+import Paychecks from "./src/screens/Paychecks";
+import Review from "./src/screens/Review";
+import Settings from "./src/screens/Settings";
+import Shared from "./src/screens/Shared";
+import Transactions from "./src/screens/Transactions";
 import { Button, Notice, Txt } from "./src/ui/components";
 import { useTheme } from "./src/ui/theme";
 
@@ -15,13 +21,13 @@ interface Page {
 
 const PAGES: Page[] = [
   { key: "dashboard", label: "Dashboard", Component: Dashboard },
-  { key: "transactions", label: "Transactions", Component: () => <Placeholder title="Transactions" /> },
-  { key: "import", label: "Import", Component: () => <Placeholder title="Import" /> },
-  { key: "review", label: "Review", Component: () => <Placeholder title="Review" /> },
-  { key: "budget", label: "Budget", Component: () => <Placeholder title="Budget" /> },
-  { key: "paychecks", label: "Paychecks", Component: () => <Placeholder title="Paychecks" /> },
-  { key: "shared", label: "Shared", Component: () => <Placeholder title="Shared" /> },
-  { key: "settings", label: "Settings", Component: () => <Placeholder title="Settings" /> },
+  { key: "transactions", label: "Transactions", Component: Transactions },
+  { key: "import", label: "Import", Component: Import },
+  { key: "review", label: "Review", Component: Review },
+  { key: "budget", label: "Budget", Component: Budget },
+  { key: "paychecks", label: "Paychecks", Component: Paychecks },
+  { key: "shared", label: "Shared", Component: Shared },
+  { key: "settings", label: "Settings", Component: Settings },
 ];
 
 function Shell() {

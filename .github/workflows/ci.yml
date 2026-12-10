@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    # Runs while the Python app exists (removed after the owner approves the parity check).
+    if: hashFiles('smoke_test.py') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pandas scikit-learn joblib requests streamlit plotly
+      - run: python smoke_test.py
+      - run: python tests/agent_test.py
+
+  typescript:
+    # No-op until M1 adds a package.json.
+    if: hashFiles('package.json') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck --if-present
+      - run: npm test --workspaces --if-present
+
+  no-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail on committed databases, env files or bank exports
+        run: |
+          bad=$(git ls-files | grep -Ei '(\.db$|\.sqlite3?$|\.joblib$|(^|/)\.env($|\.)|\.(csv|ofx|qfx|numbers|xlsx)$)' | grep -v '^\.env\.example$' || true)
+          if [ -n "$bad" ]; then echo "Forbidden files tracked:"; echo "$bad"; exit 1; fi

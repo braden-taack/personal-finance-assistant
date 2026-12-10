@@ -1,33 +1,105 @@
-/** Small local API server. Binds to localhost only. More endpoints arrive with the screens (M3). */
-import { createServer, type Server } from "node:http";
-import { schemaVersion, type Storage } from "@ft/core";
-import { dbPathFromEnv, loadEnv } from "./env";
+/**
+ * Small local API server. Binds to localhost only.
+ *
+ *  GET  /api/health   schema version
+ *  POST /api/rpc      { method, args } -> the FinanceService method's result (JSON)
+ *  GET  /*            the built web app, when a web directory is configured
+ *
+ * Protection against other web pages and DNS rebinding (the server holds financial data, so a page you visit must not
+ * be able to read or change it): the Host header must be a loopback name, a request with an Origin must be on the
+ * allow-list, and RPC requires `content-type: application/json`, which browsers only send cross-site after a CORS
+ * preflight that foreign origins fail.
+ */
+import { copyFileSync, existsSync, readFileSync, readdirSync, statSync, unlinkSync } from "node:fs";
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import { dirname, extname, join, normalize, resolve, sep } from "node:path";
+import { createService, llm, schemaVersion, type CoreConfig, type FinanceService, type Storage } from "@ft/core";
+import { loadCoreConfig } from "./config";
+import { dbPathFromEnv, fromUserCwd, loadEnv } from "./env";
 import { openDatabase } from "./openDatabase";
 
-/** Browser origins allowed to call the API: the Expo web dev server and its static preview, on this machine only. */
-export const DEFAULT_ORIGINS = [
-  "http://localhost:8081", "http://127.0.0.1:8081", "http://localhost:8787", "http://127.0.0.1:8787",
-];
+/** Browser origins allowed to call the API: the Expo web dev server and the server's own pages, on this machine only. */
+export const DEFAULT_ORIGINS = ["http://localhost:8081", "http://127.0.0.1:8081", "http://localhost:8787", "http://127.0.0.1:8787"];
 
-export function createApp(db: Storage, allowedOrigins: readonly string[] = DEFAULT_ORIGINS): Server {
-  return createServer(async (req, res) => {
+const MAX_BODY = 25 * 1024 * 1024;
+const MIME: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".map": "application/json", ".ttf": "font/ttf", ".woff2": "font/woff2" };
+
+export interface AppOptions {
+  origins?: readonly string[];
+  /** FinanceService to expose. Without one only /api/health works. */
+  service?: FinanceService;
+  /** Directory of the exported web app (apps/mobile/dist), served at "/". */
+  webDir?: string;
+}
+
+const isLoopbackHost = (host: string | undefined) => !!host && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host);
+
+function readBody(req: IncomingMessage): Promise<string> {
+  return new Promise((resolveBody, reject) => {
+    let size = 0;
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => {
+      size += c.length;
+      if (size > MAX_BODY) {
+        reject(new Error("Request too large"));
+        req.destroy();
+      } else chunks.push(c);
+    });
+    req.on("end", () => resolveBody(Buffer.concat(chunks).toString("utf8")));
+    req.on("error", reject);
+  });
+}
+
+export function createApp(db: Storage, opts: AppOptions = {}): Server {
+  const origins = opts.origins ?? DEFAULT_ORIGINS;
+  const methods = new Set(opts.service ? Object.keys(opts.service) : []);
+
+  return createServer(async (req: IncomingMessage, res: ServerResponse) => {
     const origin = req.headers.origin;
-    const cors: Record<string, string> =
-      origin && allowedOrigins.includes(origin)
-        ? { "access-control-allow-origin": origin, vary: "Origin", "access-control-allow-headers": "content-type,authorization" }
-        : {};
-    const send = (status: number, body: unknown) => {
-      res.writeHead(status, { "content-type": "application/json", ...cors });
+    const allowed = !!origin && origins.includes(origin);
+    const cors: Record<string, string> = allowed ? { "access-control-allow-origin": origin!, vary: "Origin", "access-control-allow-headers": "content-type", "access-control-allow-methods": "GET,POST,OPTIONS" } : {};
+    const send = (status: number, body: unknown, headers: Record<string, string> = {}) => {
+      res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store", ...cors, ...headers });
       res.end(JSON.stringify(body));
     };
     try {
+      if (!isLoopbackHost(req.headers.host)) return send(403, { error: "forbidden host" });
+      if (origin && !allowed) return send(403, { error: "forbidden origin" });
       if (req.method === "OPTIONS") {
-        res.writeHead(origin && cors["access-control-allow-origin"] ? 204 : 403, cors);
+        res.writeHead(allowed ? 204 : 403, cors);
         return void res.end();
       }
       const url = new URL(req.url ?? "/", "http://localhost");
-      if (req.method === "GET" && url.pathname === "/api/health") {
-        return send(200, { ok: true, schemaVersion: await schemaVersion(db) });
+
+      if (req.method === "GET" && url.pathname === "/api/health") return send(200, { ok: true, schemaVersion: await schemaVersion(db) });
+
+      if (req.method === "POST" && url.pathname === "/api/rpc") {
+        if (!opts.service) return send(404, { error: "not found" });
+        if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) return send(415, { error: "content-type must be application/json" });
+        let call: { method?: unknown; args?: unknown };
+        try {
+          call = JSON.parse(await readBody(req));
+        } catch {
+          return send(400, { error: "invalid JSON" });
+        }
+        if (typeof call.method !== "string" || !methods.has(call.method)) return send(404, { error: `unknown method ${String(call.method)}` });
+        const args = Array.isArray(call.args) ? call.args : [];
+        try {
+          const result = await (opts.service as unknown as Record<string, (...a: unknown[]) => Promise<unknown>>)[call.method]!(...args);
+          return send(200, { result: result === undefined ? null : result });
+        } catch (e) {
+          return send(400, { error: e instanceof Error ? e.message : String(e) });
+        }
+      }
+
+      if (req.method === "GET" && opts.webDir && !url.pathname.startsWith("/api/")) {
+        const root = resolve(opts.webDir);
+        let file = resolve(join(root, normalize(decodeURIComponent(url.pathname))));
+        if (file !== root && !file.startsWith(root + sep)) return send(403, { error: "forbidden" });
+        if (!existsSync(file) || statSync(file).isDirectory()) file = join(root, "index.html"); // single-page app
+        if (!existsSync(file)) return send(404, { error: "not found" });
+        res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream", "cache-control": file.endsWith("index.html") ? "no-store" : "public, max-age=3600" });
+        return void res.end(readFileSync(file));
       }
       send(404, { error: "not found" });
     } catch (e) {
@@ -36,12 +108,32 @@ export function createApp(db: Storage, allowedOrigins: readonly string[] = DEFAU
   });
 }
 
+/** Copy the database file next to itself before a bulk import; keeps the newest 5. */
+export async function backupBeforeImport(db: Storage, dbPath: string, now = new Date()): Promise<string> {
+  const stamp = now.toISOString().replace(/[-:T]/g, "").slice(0, 14);
+  const out = join(dirname(dbPath), `${dbPath.split(sep).pop()!.replace(/\.db$/, "")}.pre-import-${stamp}.db`);
+  if (!existsSync(out)) await db.exec(`VACUUM INTO '${out.replace(/'/g, "''")}'`);
+  const old = readdirSync(dirname(dbPath)).filter((f) => f.includes(".pre-import-")).sort().slice(0, -5);
+  for (const f of old) unlinkSync(join(dirname(dbPath), f));
+  return out;
+}
+
+export function buildService(db: Storage, dbPath: string, cfg: CoreConfig): FinanceService {
+  return createService(db, { cfg, llm: new llm.LlmClient(cfg), onBeforeImport: async () => void (await backupBeforeImport(db, dbPath)) });
+}
+
 async function main() {
   loadEnv();
-  const db = await openDatabase(dbPathFromEnv());
+  const dbPath = dbPathFromEnv();
+  const db = await openDatabase(dbPath);
+  const cfg = loadCoreConfig();
   const port = Number(process.env.FT_SERVER_PORT || 8787);
   const origins = process.env.FT_WEB_ORIGINS ? process.env.FT_WEB_ORIGINS.split(",").map((o) => o.trim()) : DEFAULT_ORIGINS;
-  createApp(db, origins).listen(port, "127.0.0.1", () => console.log(`Finance Tracker server on http://127.0.0.1:${port}`));
+  const webDir = process.env.FT_WEB_DIR ? fromUserCwd(process.env.FT_WEB_DIR) : fromUserCwd("apps/mobile/dist");
+  createApp(db, { origins, service: buildService(db, dbPath, cfg), webDir: existsSync(webDir) ? webDir : undefined }).listen(port, "127.0.0.1", () => {
+    console.log(`Finance Tracker server on http://127.0.0.1:${port}  (database: ${dbPath})`);
+    if (existsSync(webDir)) console.log(`Serving the web app from ${webDir}`);
+  });
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

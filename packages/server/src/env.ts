@@ -11,4 +11,4 @@ export function loadEnv(file = ".env"): void {
   if (existsSync(path)) process.loadEnvFile(path);
 }
 
-export const dbPathFromEnv = () => fromUserCwd(process.env.FT_DB_PATH || "data/finance.db");
+export const dbPathFromEnv = () => fromUserCwd(process.env.FT_DB_PATH || "data/app.db");

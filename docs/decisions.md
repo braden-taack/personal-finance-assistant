@@ -41,3 +41,5 @@ Newest last. Each entry: what was decided, why, and anything the owner should kn
   copy of the source and upgrades the copy if it is below v7.
 - npm workspace scripts run inside the package folder, so server paths resolve from `INIT_CWD` (where you ran npm).
 - Run the import: `npm run import-legacy -w @ft/server -- data/finance.db --target data/app.db`.
+- The TypeScript app's database defaults to `data/app.db`, never `data/finance.db`, so the Python app and the new app
+  cannot write the same file before the parity check.

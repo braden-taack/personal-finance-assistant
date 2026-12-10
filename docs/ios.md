@@ -50,12 +50,19 @@ LM Studio must listen on the network (Developer tab: serve on local network). Th
   blocked by App Transport Security. Serve LM Studio through Tailscale's HTTPS (`tailscale serve --https=443 localhost:1234`) and enter
   the `https://<machine>.<tailnet>.ts.net/v1` address. This is the supported route; don't loosen ATS globally.
 
-## Sync between phone and computer: open decision
-Nothing syncs. The phone has its own database. Options, smallest first:
-1. **None** (single device): what the branch does today.
-2. **Backup file**: export the database from the phone to Files/iCloud Drive and import it elsewhere (a day or two of work; no sync conflicts to solve).
-3. **iCloud/CloudKit sync**: real two-way sync, but Expo SQLite can't use CloudKit, so it needs a native module or a different storage layer,
-   and a conflict policy. This was listed in the plan as an open item for this branch. I'd recommend option 2 first.
+## Moving data between phone and computer: the backup file (decided)
+Nothing syncs automatically. Instead, **Settings > Backup and restore** exports everything to one JSON file and restores from one.
+- **Export** on the phone opens the share sheet: *Save to Files* (iCloud Drive works), AirDrop it to your Mac, or email it to yourself.
+  On the web it downloads `finance-tracker-backup-YYYY-MM-DD.json`.
+- **Restore** picks a file, shows what is in it next to what is in the app now, and asks twice before it **replaces** all data. It is all
+  or nothing: a damaged, edited or too-new file is rejected before anything changes, and a failure part-way rolls back.
+- Included: transactions, categories, budgets, paychecks, banks, import decisions, planning inputs, and a few preferences.
+  Not included, on purpose: saved keys, Plaid connections, the app lock, the trained categorization model (retrain after restoring) and
+  device-specific settings such as the LM Studio address.
+- It is a replace, not a merge: with two devices, whichever you restore last wins, so export from the one that has the newer data.
+  A merge could be added later if you want to enter data on both.
+- Real-data check: your database exports to a 2 MB file and restores into a fresh database with every row of every table identical.
+- iCloud/CloudKit live sync stays out of scope: Expo SQLite can't use CloudKit, so it would need a native module and a conflict policy.
 
 ## Apple's on-device model: not built, and why
 The plan's idea is Apple's Foundation Models for chat and categorizing with no download. It needs: iOS 26+ and an Apple-Intelligence device,

@@ -342,3 +342,18 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   instead of loosening ATS globally.
 - Not started, by design: Apple's on-device model (needs Xcode, an Apple-Intelligence device and iOS 26 to build and test; the seam is
   `LlmClient`), Plaid on iPhone (the secret must never be on a phone), and sync. Sync is an open decision for the owner with options in `docs/ios.md`.
+
+## 2026-12-10: backup file chosen for moving data between devices (release/ios)
+- Owner chose the backup file over live sync. `packages/core/src/backup`: a versioned JSON file (`finance-tracker-backup`), rows by column
+  name so it survives schema changes (older files restore with new columns at their defaults, unknown columns are dropped, a newer
+  schema or format is refused). Integrity: per-table counts and the transaction total are recorded and re-checked on read and after restore.
+- Restore REPLACES all data inside one transaction and reads the result back before committing, so any failure leaves the existing data
+  untouched. The server takes its usual pre-import database copy first. The assistant's conversation is cleared (it referred to old data).
+- Never in a backup: API keys, Plaid tokens and connections, app lock, the trained model, device-specific and opt-in settings (the
+  allow-list is `BACKUP_SETTINGS`). Restoring cannot turn Plaid or the decision model on. Tested by planting secrets and checking the file.
+- Shared by every platform: web downloads a file, phones save it through the share sheet (`expo-file-system` + `expo-sharing`) and read
+  one with the document picker. The native save path bundles for iOS and Android but is NOT verified on a device.
+- Verified: 205 core tests (round trip, secrets excluded, tampering, atomic rollback, v7-era files, 2,500-row chunking); browser e2e
+  (export download, delete a transaction, restore, it is back); the real database round-trips with every table identical.
+- Bug found by the new e2e and fixed: Settings' `act()` helper overwrote messages that an action set itself, so the retrain result and Plaid
+  sync summaries were silently disappearing since M5.

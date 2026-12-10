@@ -19,6 +19,7 @@ import * as importer from "../importer";
 import { PLAN_STEP_LABELS, loadProfile, saveProfile, LIMITS_2026, ACCOUNT_KINDS, type Profile } from "../analyst";
 import * as analyst from "../analyst/toolkit";
 import * as catalogTools from "../analyst/catalogTools";
+import { backupFilename, exportBackup, parseBackup, restoreBackup, serializeBackup, summarizeBackup, summarizeCurrent, type BackupSummary } from "../backup";
 import { PlaidClient, PlaidError, loadItems, saveItems, syncItem, toLinkedAccounts, tokenSecretName, type PlaidEnv, type PlaidItem, type SyncSummary } from "../plaid";
 import * as reports from "../reports";
 import { PAYCHECK_PERIODS, SHARED_SPLIT } from "../config/defaults";
@@ -530,6 +531,26 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
         await deps.secrets!.delete(tokenSecretName(itemId));
       }
       await saveItems(s, (await loadItems(s)).filter((i: PlaidItem) => i.itemId !== itemId));
+    },
+
+    // ---------------------------------------------------------------- backup file
+    /** Everything worth keeping, as one JSON file. Contains no keys, tokens, lock or trained model. */
+    async exportBackup(): Promise<{ filename: string; text: string; summary: BackupSummary }> {
+      const file = await exportBackup(s);
+      return { filename: backupFilename(file.exportedAt), text: serializeBackup(file), summary: summarizeBackup(file) };
+    },
+    /** What is in a backup file next to what is in the app now, so the owner can see what a restore would replace. */
+    async previewBackup(text: string): Promise<{ backup: BackupSummary; current: BackupSummary }> {
+      return { backup: summarizeBackup(parseBackup(text)), current: await summarizeCurrent(s) };
+    },
+    /** Replace ALL data with the backup's, all or nothing. */
+    async restoreBackup(text: string): Promise<BackupSummary> {
+      const file = parseBackup(text); // validated before anything is touched
+      await deps.onBeforeImport?.(); // the server keeps a copy of the database first
+      const out = await restoreBackup(s, file);
+      agent = null; // the assistant's conversation and pending actions referred to the old data
+      log = [];
+      return out;
     },
 
     // ---------------------------------------------------------------- settings

@@ -18,6 +18,13 @@ describe("server", () => {
     try {
       expect(await (await fetch(`${base}/api/health`)).json()).toEqual({ ok: true, schemaVersion: 7 });
       expect((await fetch(`${base}/nope`)).status).toBe(404);
+      // CORS: local web origin allowed, foreign origin gets no allow header
+      const ok = await fetch(`${base}/api/health`, { headers: { origin: "http://localhost:8081" } });
+      expect(ok.headers.get("access-control-allow-origin")).toBe("http://localhost:8081");
+      const bad = await fetch(`${base}/api/health`, { headers: { origin: "https://evil.example" } });
+      expect(bad.headers.get("access-control-allow-origin")).toBeNull();
+      const pre = await fetch(`${base}/api/health`, { method: "OPTIONS", headers: { origin: "https://evil.example" } });
+      expect(pre.status).toBe(403);
     } finally {
       server.close();
     }

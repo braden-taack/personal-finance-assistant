@@ -43,3 +43,17 @@ Newest last. Each entry: what was decided, why, and anything the owner should kn
 - Run the import: `npm run import-legacy -w @ft/server -- data/finance.db --target data/app.db`.
 - The TypeScript app's database defaults to `data/app.db`, never `data/finance.db`, so the Python app and the new app
   cannot write the same file before the parity check.
+- Expo app lives in `apps/mobile` (SDK 58, React Native 0.88, expo-router not added yet; screens arrive in M3). The
+  `create-expo-app` template also wrote a `.claude/settings.json` (enables a third-party plugin), an `AGENTS.md` and a
+  `LICENSE`; none were asked for, so they were removed. Template advice worth keeping: add Expo packages with
+  `npx expo install`, never plain `npm install`, so versions match the SDK.
+- `expo-sqlite`'s web build failed to bundle (missing wasm, the "alpha" caveat in the plan), which confirms the choice:
+  the web build never imports it. Platform files `loadStatus.web.ts` (local server) and `loadStatus.native.ts` (device)
+  keep it out of the web bundle. `ExpoSqliteStorage` is typechecked and bundles for Android, but has no automated test
+  (needs a device or emulator), so treat it as unverified until tried on Android.
+- Server CORS allows only local origins (`:8081` web dev server, `:8787`), configurable with `FT_WEB_ORIGINS`. Before any
+  write endpoint exists (M3) the server needs a per-install token too, since any web page can send simple requests to localhost.
+- Upgraded to TypeScript 6 (what Expo SDK 58 expects) and Vitest 5, which cleared the two critical `tinypool` advisories.
+  Three moderate `minimatch` advisories remain, inside Expo's CLI tooling (dev only).
+- One command to run locally: `npm run dev` (server on 127.0.0.1:8787 + Expo web on :8081). Checked in a headless browser
+  against a scratch database: page shows "Schema v7 via local server".

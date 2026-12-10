@@ -2,10 +2,21 @@
   "name": "finance-tracker",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*", "apps/*"],
-  "engines": { "node": ">=22.13" },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm test --workspaces --if-present"
+    "test": "npm test --workspaces --if-present",
+    "dev": "concurrently -n server,web -c blue,green \"npm start -w @ft/server\" \"npm run web -w @ft/mobile\"",
+    "server": "npm start -w @ft/server",
+    "web": "npm run web -w @ft/mobile"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
   }
 }

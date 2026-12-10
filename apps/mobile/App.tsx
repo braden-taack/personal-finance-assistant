@@ -3,6 +3,7 @@ import { useEffect, useState, type ComponentType } from "react";
 import { Platform, Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import { AppProvider } from "./src/state";
 import Dashboard from "./src/screens/Dashboard";
+import Assistant from "./src/screens/Assistant";
 import Budget from "./src/screens/Budget";
 import Import from "./src/screens/Import";
 import Paychecks from "./src/screens/Paychecks";
@@ -24,6 +25,7 @@ const PAGES: Page[] = [
   { key: "transactions", label: "Transactions", Component: Transactions },
   { key: "import", label: "Import", Component: Import },
   { key: "review", label: "Review", Component: Review },
+  { key: "assistant", label: "Assistant", Component: Assistant },
   { key: "budget", label: "Budget", Component: Budget },
   { key: "paychecks", label: "Paychecks", Component: Paychecks },
   { key: "shared", label: "Shared", Component: Shared },

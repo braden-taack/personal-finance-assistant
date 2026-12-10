@@ -7,16 +7,54 @@ Starts the local server on a temp database and a spare port, then drives every s
 dashboard numbers, adding / filtering / deleting transactions, a CSV import with duplicates and a transfer,
 review, budget, paychecks, shared expenses and settings. Fails on any page error or console error.
 """
-import os, re, signal, subprocess, sys, tempfile, time, urllib.request
+import json, os, re, signal, subprocess, sys, tempfile, threading, time, urllib.request
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+
+
+
+class FakeLMStudio(BaseHTTPRequestHandler):
+    """A scripted LM Studio: lists one loaded model; answers the assistant's questions via tool calls, then text."""
+
+    def log_message(self, *a):
+        pass
+
+    def _send(self, body):
+        data = json.dumps(body).encode()
+        self.send_response(200); self.send_header("content-type", "application/json"); self.send_header("content-length", str(len(data))); self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        self._send({"data": [{"id": "fake/model", "state": "loaded", "type": "llm"}]})
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["content-length"])))
+        msgs = body["messages"]
+        last = msgs[-1]
+        question = next((m["content"] for m in reversed(msgs) if m["role"] == "user" and not m["content"].startswith("[app notice]")), "")
+        call = lambda name, args: {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}
+        if "[categorize" in json.dumps(msgs[0]).lower() or "categorize one person" in msgs[0]["content"]:
+            reply = {"role": "assistant", "content": '{"category": "Groceries", "confidence": 0.5}'}   # the import's LLM fallback
+        elif last["role"] == "tool":
+            data = json.loads(last["content"])
+            reply = {"role": "assistant", "content": f"You spent ${data['overall']['value']:.2f} in total." if "overall" in data else "I proposed that change."}
+        elif "spend" in question:
+            reply = call("aggregate", {"metric": "sum"})
+        else:
+            reply = call("update_transactions", {"where": {"search": "whole foods"}, "changes": {"category": "Restaurants"}})
+        self._send({"choices": [{"message": reply}]})
+
+
+lm = HTTPServer(("127.0.0.1", 0), FakeLMStudio)
+threading.Thread(target=lm.serve_forever, daemon=True).start()
 
 ROOT = Path(__file__).resolve().parent.parent
 PORT = int(os.environ.get("E2E_PORT", "8791"))
 BASE = f"http://127.0.0.1:{PORT}"
 tmp = Path(tempfile.mkdtemp())
 env = {**os.environ, "FT_DB_PATH": str(tmp / "e2e.db"), "FT_SERVER_PORT": str(PORT), "NODE_NO_WARNINGS": "1",
-       "FT_LLM_URL": "http://127.0.0.1:9/v1", "INIT_CWD": str(ROOT)}
+       "FT_LLM_URL": f"http://127.0.0.1:{lm.server_port}/v1", "INIT_CWD": str(ROOT)}
 if not (ROOT / "apps/mobile/dist/index.html").exists():
     sys.exit("Build the web app first: npm run build:web")
 server = subprocess.Popen(["npm", "run", "-s", "server"], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
@@ -96,6 +134,24 @@ try:
         expect(page.get_by_role("button", name="Categorize & import 0 row(s)")).to_be_disabled()
         print("duplicates: OK")
 
+        # Assistant: answer from tool data, propose a change, approve it, and see the data change
+        go("Assistant")
+        expect(page.get_by_text("fake/model · temperature 0")).to_be_visible()
+        page.get_by_placeholder("e.g. What did I spend").fill("How much did I spend in total?")
+        page.get_by_role("button", name="Send").click()
+        expect(page.get_by_text(re.compile(r"You spent \$\d[\d,]*\.\d\d in total"))).to_be_visible(timeout=20000)
+        page.get_by_role("button", name=re.compile("Show data used")).click()
+        expect(page.get_by_text("aggregate").first).to_be_visible()
+        page.get_by_placeholder("e.g. What did I spend").fill("Move whole foods to restaurants")
+        page.get_by_role("button", name="Send").click()
+        expect(page.get_by_text("Pending: Set category = Restaurants")).to_be_visible(timeout=20000)
+        page.get_by_role("button", name="Approve").click()
+        expect(page.get_by_text(re.compile("✅ Set category = Restaurants"))).to_be_visible(timeout=20000)
+        go("Transactions")
+        page.get_by_placeholder("e.g. whole foods").fill("whole foods")
+        expect(page.get_by_text("Restaurants").first).to_be_visible()
+        print("assistant: OK")
+
         # Review: the unknown vendor has no confident category
         go("Review")
         expect(page.get_by_text("ZZZ UNKNOWN VENDOR")).to_be_visible()
@@ -120,7 +176,7 @@ try:
         go("Shared")
         expect(page.get_by_text("Roommate owes this month")).to_be_visible()
         go("Settings")
-        expect(page.get_by_text("Not reachable at")).to_be_visible()          # no LM Studio in this test
+        expect(page.get_by_text("Reachable at")).to_be_visible()                # the fake LM Studio
         expect(page.get_by_text("Database schema v7")).to_be_visible()
         print("shared + settings: OK")
 

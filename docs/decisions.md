@@ -141,3 +141,28 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   typechecks, but nothing has run it on a device or emulator. iOS: not started, per the plan.
 - NOT in M3 by design: the LM Studio address for a phone (needs a setting for a Tailscale/LAN URL), and light polish
   such as sorting by clicking column headers.
+
+## 2026-12-10: M4 assistant (agent, tools, grounding)
+- Ported `agent.py` and `agent_tools.py` into `packages/core/src/assistant`: all 18 tools, staged actions that only
+  change data after the user approves, the grounding check (every number and date in an answer must appear in this
+  conversation's tool results, with up to two corrective retries, then a visible warning), text-form tool calls,
+  `<think>` stripping, history compaction and the step limit. `retrieval.py` was already ported in M2.
+- The conversation and pending actions live in `FinanceService` (one conversation per app, like a Streamlit session),
+  so approvals run on the same database. New service methods: `assistantState/Ask/Approve/Reject/Reset`. Questions are
+  queued so the log stays in order; only open actions can be approved.
+- UI is an Assistant page (chat, "Show data used", warnings, Approve/Reject cards with a preview) rather than the
+  Python floating bubble, for consistency with the other pages and phone layouts.
+- **Verified against Python on real data**: 291 `run_tool` calls (aggregate for every metric x field x grouping, trend,
+  query_transactions with all sorts and filters, budget_vs_actual by month and year, budgets, paychecks, shared, review
+  queue, overview) on a copy of the real database. 277 identical, the rest differ only in the order of groups with equal
+  values. Pandas' default `sort_values` is an unstable quicksort, so Python's order among ties is arbitrary (and which
+  tied group survives a `top_n` cut-off); TypeScript breaks ties by group name. Found and fixed one real bug on the way:
+  totals in `query_transactions` are summed over the sorted rows, as pandas does, because float addition order matters.
+- Deliberate differences: update previews show dates as plain `yyyy-mm-dd` (Python printed a timestamp);
+  `roundPy(x, d)` generalizes Python's `round()` for the tools' 4-decimal JSON rounding.
+- The browser e2e now includes a scripted fake LM Studio and runs the whole assistant flow (ask, tool call, grounded
+  answer, proposal, approve, data changed). Not verified: a real model driving the agent (small local models differ in
+  how well they follow the tool format; the app handles text-form calls and empty replies, as Python did).
+- Python files are still in the repo. The parity check is approved, so they can go; the `python-v1` tag keeps them
+  recoverable. Not done yet because retiring them also means dropping the CI Python job and the README's Python
+  instructions, which the owner should confirm.

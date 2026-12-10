@@ -299,3 +299,25 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   unless asked. (3) Two failures were my own wrong expectations (Gas, not Rent, was the only overage) and a regex that
   missed a Unicode hyphen. Remaining weakness the check can't catch: a date that exists in the evidence but is attached to the
   wrong thing (an earlier run called the catalog "as of" the harness's fake today instead of 2026-11-25).
+
+## 2026-12-10: tool-coverage audit and generic real-data live tests
+- `npm run live:assistant -w @ft/server -- --db <copy of your database>` now runs 19 generic questions against real data. Each
+  expected figure is computed by calling the tools directly, so the test is whether the model picks the right tool and
+  arguments and reports the result faithfully. Options: `--only <text>`, env `FULL=1` (full answers), `CALLS=1` (tool calls).
+  Use a COPY: staged writes are never applied, but the harness opens the file read-write.
+- The audit was empirical: the first real-data run (14 cases) scored 6/14, then 11/14 once a harness bug (thousands commas)
+  was fixed. The real failures showed tool and prompt gaps, not just model weakness:
+  1. no way to resolve "last month / last quarter / last 30 days" (the model took the partial current month as "last month");
+  2. the full-amount option was called `amount`, and the 4B model chose it for any "how much" question (off by thousands);
+  3. `budget_vs_actual` without `year` returned only the current month for a "this year" question;
+  4. long assumptions text came before the headline numbers, and the model quoted a line item instead of the total.
+- Added tools (48 total): `resolve_period`, `compare_periods`, `income_summary`, `list_imports` (read) and `add_transaction`,
+  `set_planning_inputs` (staged writes); `update_transactions` can now set a partial `shared_amount` (the old code treated it
+  as a boolean, a Python quirk). Prompt: calendar facts computed in code (this/last month, year, last 30 days...), "never last
+  month = the current month", default to `my_share`, don't narrow time ranges, pass `year`/dates for yearly questions.
+  Tool output now leads with the answer (and `missing_inputs` first when present), assumptions last. The advertised field
+  values are `my_share` and `full_amount_before_split` (`amount` is still accepted). Subscription window defaults to 12 months.
+- Result with `nvidia/nemotron-3-nano-4b`: real data 19/19 on two consecutive runs; seeded suite 13/13. Still one small model
+  and a few runs: run it again after any prompt or tool change, and with a larger model if you switch.
+- Known remaining gaps (deliberate): the assistant cannot import CSV files, change accounts/debts/goals (Planning page), edit
+  the catalog, or approve its own proposals; a time-of-day or weekday breakdown of spending does not exist.

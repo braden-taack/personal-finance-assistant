@@ -16,10 +16,26 @@ import { Context, evidenceText, runTool, schemas, type ToolEnv } from "./tools";
 const MAX_GROUNDING_RETRIES = 2;
 const MAX_HISTORY_MESSAGES = 60;
 
+const pad = (n: number) => String(n).padStart(2, "0");
+const isoDay = (t: number) => new Date(t).toISOString().slice(0, 10);
+const dayMs = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
+const monthShift = (month: string, n: number) => { const t = +month.slice(0, 4) * 12 + (+month.slice(5, 7) - 1) + n; return `${Math.floor(t / 12)}-${pad((t % 12) + 1)}`; };
+
+/** Relative periods worked out in code, so the model never has to do calendar arithmetic. */
+export function calendarFacts(today: string): string {
+  const cur = today.slice(0, 7);
+  const year = +today.slice(0, 4);
+  return `this month = ${cur}; last month = ${monthShift(cur, -1)}; the month before last = ${monthShift(cur, -2)}; ` +
+    `this year = ${year}; last year = ${year - 1}; year to date = ${year}-01-01 to ${today}; ` +
+    `last 30 days = ${isoDay(dayMs(today) - 30 * 86_400_000)} to ${today}; last 12 months = ${monthShift(cur, -12)}-01 to ${today}`;
+}
+
 export function systemPrompt(today: string): string {
   const pct = `${Math.round(SHARED_SPLIT * 100)}%`;
   return `You are the assistant inside a personal finance app. Today is ${today} (current month ${today.slice(0, 7)}).
 You work for one person, using only the app's database through your tools.
+Calendar facts, already worked out for you (never work dates out yourself; for other phrases such as a quarter, a week or a month name, call resolve_period): ${calendarFacts(today)}.
+The current month is still in progress, so it is never "last month".
 
 GROUNDING RULES (most important):
 1. Every number, date, id, category, merchant or bank you state must come from a tool result in this conversation. \
@@ -32,12 +48,15 @@ If a result says truncated or shows fewer rows than matched, say that.
 (for example "this month = ${today.slice(0, 7)}") and use it in the tool call. \
 Do not narrow the time range on your own: "in total", "overall", "ever" or no period at all mean ALL data, so leave \
 the month filter out (and say which dates the data covers); use the current month only when the user says "this month", \
-"now" or asks about the budget.
+"now" or asks about the budget. \
+For a whole year ("this year", "so far this year", "year to date") pass year to budget_vs_actual and income_summary, or \
+start_date and end_date to aggregate and query_transactions.
 5. Look up ids with query_transactions or list_review_queue; never invent them. Use exact category and bank names \
 from get_overview.
 6. Changing data: write tools only PROPOSE an action. Nothing changes until the user clicks Approve. Say "I proposed ..." \
 and never "I changed ..." until a message tells you the action was approved and applied.
-7. Say which figure you used when it matters: "my share" (shared rows count ${pct}) vs full amount. \
+7. Use my_share (the default, what the dashboard calls spending) unless the user asks for the full or gross amount; say which \
+figure you used when it matters: "my share" (shared rows count ${pct}) vs full amount. \
 Budget difference = Budget - Actual, positive = under budget.
 8. You cannot see why an earlier reply failed. If asked about your own errors, rely only on "[app notice]" messages \
 and otherwise say you don't know; never guess at a cause.

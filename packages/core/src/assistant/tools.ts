@@ -13,7 +13,7 @@ import { todayIso } from "../db/migrations";
 import {
   EDITABLE_FIELDS, addCategory, categoryTable, copyBudgetForward, copyPaychecksForward, deactivateCategory, deleteTransactions,
   effectiveAmount, effectiveBudget, effectivePaychecks, fetchBudgets, fetchPaychecks, fetchReviewQueue, fetchTransactions, getBanks,
-  getCategories, paycheckTotals, renameCategory, savePaychecks, setBudget, setCategory, setCategorySavings, transactionMonths,
+  getCategories, insertTransactions, paycheckTotals, renameCategory, savePaychecks, setBudget, setCategory, setCategorySavings, transactionMonths,
   updateTransactions, type PaycheckLine, type Transaction, type TransactionChanges,
 } from "../repo";
 import * as reports from "../reports";
@@ -266,10 +266,12 @@ function rowOut(r: FRow): Args {
 }
 
 const asField = (f: unknown): "my_share" | "amount" => {
-  if (f !== "my_share" && f !== "amount") throw new ToolError("'field' must be 'my_share' (what the dashboard counts) or 'amount' (full amount).");
-  return f;
+  if (f === "my_share") return "my_share";
+  if (f === "amount" || f === "full_amount_before_split") return "amount"; // "amount" still works, it just isn't advertised
+  throw new ToolError("'field' must be 'my_share' (what the dashboard counts) or 'full_amount_before_split'.");
 };
-const FIELD_PROP = { type: "string", enum: ["my_share", "amount"], description: `my_share (default) = what counts toward my budget (shared rows count ${Math.round(SHARED_SPLIT * 100)}%); amount = full transaction amount.` };
+// The full amount is deliberately given an unattractive name: small models pick a field called "amount" for any "how much" question.
+const FIELD_PROP = { type: "string", enum: ["my_share", "full_amount_before_split"], description: `OMIT this argument for normal questions: it defaults to my_share, what the dashboard calls spending (shared rows count ${Math.round(SHARED_SPLIT * 100)}%). Use full_amount_before_split ONLY when the user explicitly asks for the full or gross amount before splitting with the roommate.` };
 const split = (a: Args, own: string[]) => Object.fromEntries(Object.entries(a).filter(([k]) => !own.includes(k)));
 
 // ---------------------------------------------------------------- read tools
@@ -430,7 +432,7 @@ function monthsArg(month: unknown, year: unknown, env: ToolEnv): string[] {
 }
 
 tool("budget_vs_actual", "The dashboard's Summary by Category for a month or a whole year: Budget, Actual, Difference per category, the total, and Table 1 (401k Saved, Liquid Saved, Net Leftover). Difference = Budget - Actual (positive = under budget). Defaults to the current month.",
-  { month: { type: "string", description: "yyyy-mm" }, year: { type: "integer" } }, {}, async (_c, a, env) => {
+  { month: { type: "string", description: "yyyy-mm. Omit to use the current month." }, year: { type: "integer", description: "A whole year, e.g. 2026. Pass this for 'this year', 'so far this year', 'year to date' or any yearly question; otherwise only the current month is returned." } }, {}, async (_c, a, env) => {
     const months = monthsArg(a.month, a.year, env);
     const summary = await reports.summaryByCategory(env.s, months);
     const total = summary.at(-1)!;
@@ -493,6 +495,7 @@ const CHANGE_PROPS = {
   date: { type: "string", description: "yyyy-mm-dd" }, bank: { type: ["string", "null"] }, description: { type: "string" }, amount: { type: "number" },
   kind: { type: "string", enum: ["expense", "income"] }, category: { type: ["string", "null"], description: "An active category name; null clears it." },
   shared: { type: "boolean" }, shared_settled: { type: "boolean" },
+  shared_amount: { type: ["number", "null"], description: "The part of the amount that is split with the roommate; null means the whole amount. Only for shared rows." },
 };
 const WHERE_PROP = { type: "object", properties: Object.fromEntries(Object.entries(FILTERS).filter(([k]) => k !== "ids")), description: "Select rows by filters instead of ids (at least one filter required)." };
 
@@ -511,7 +514,14 @@ async function cleanChanges(s: Storage, changes: unknown): Promise<TransactionCh
     } else if (k === "kind") out.kind = pick(v, ["expense", "income"], "kind");
     else if (k === "category") out.category = v === null || v === "" || String(v).toLowerCase() === UNCATEGORIZED.toLowerCase() ? null : pick(v, await getCategories(s, { kind: null }), "category");
     else if (k === "bank") out.bank = v === null || v === "" ? null : pick(v, await getBanks(s), "bank");
-    else (out as Args)[k] = asBool(v, k);
+    else if (k === "shared_amount") {
+      if (v === null || v === "") out.shared_amount = null;
+      else {
+        const n = roundPy2(asNum(v, "shared_amount"));
+        if (n < 0) throw new ToolError("shared_amount can't be negative.");
+        out.shared_amount = n;
+      }
+    } else (out as Args)[k] = asBool(v, k);
   }
   return out;
 }
@@ -533,7 +543,7 @@ async function targets(env: ToolEnv, ids: unknown, where: unknown): Promise<FRow
 }
 
 /** How a value reads in a preview. Booleans follow Python ("True"/"False"); whole floats keep ".0". */
-const label = (v: unknown): string => (v === null || v === undefined ? "none" : typeof v === "boolean" ? (v ? "True" : "False") : typeof v === "number" && Number.isInteger(v) ? v.toFixed(1) : String(v));
+const label = (v: unknown): string => (v === null || v === undefined || (Array.isArray(v) && !v.length) ? "none" : Array.isArray(v) ? v.join(", ") : typeof v === "boolean" ? (v ? "True" : "False") : typeof v === "number" && Number.isInteger(v) ? v.toFixed(1) : String(v));
 
 tool("update_transactions", "Propose changing fields on transactions (pick rows by ids OR by where-filters). Covers re-categorizing, fixing dates/amounts/descriptions/banks, marking shared or settled. The change is only PROPOSED; the user approves it in the UI.",
   { changes: { type: "object", properties: CHANGE_PROPS }, ids: FILTERS.ids, where: WHERE_PROP }, { required: ["changes"], write: true }, async (ctx, a, env) => {
@@ -662,6 +672,163 @@ tool("manage_category", "Propose a category change: add a new one, rename, retir
 
 tool("retrain_classifier", "Propose retraining the ML categorizer on the manual and imported labels. Only PROPOSED.", {}, { write: true }, async (ctx) => ctx.stage("retrain_classifier", {}, "Retrain the ML categorizer"));
 
+
+// ---------------------------------------------------------------- periods, comparisons, income, imports
+const MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const p2 = (n: number) => String(n).padStart(2, "0");
+const dayMs = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
+const isoOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const addDaysIso = (iso: string, n: number) => isoOf(dayMs(iso) + n * 86_400_000);
+const shiftMonth = (m: string, n: number) => { const t = +m.slice(0, 4) * 12 + (+m.slice(5, 7) - 1) + n; return `${Math.floor(t / 12)}-${p2((t % 12) + 1)}`; };
+const lastDayOf = (m: string) => `${m}-${p2(new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).getUTCDate())}`;
+const monthsIn = (start: string, end: string): string[] => { const out: string[] = []; for (let m = start.slice(0, 7); m <= end.slice(0, 7); m = shiftMonth(m, 1)) out.push(m); return out; };
+
+export interface ResolvedPeriod { phrase: string; label: string; start_date: string; end_date: string; months: string[]; month: string | null; year: number | null; includes_today: boolean; note: string | null }
+
+/** Turn a phrase like "last quarter" or "october 2025" into exact dates. Returns null when the phrase isn't understood. */
+export function resolvePeriod(phraseIn: string, today: string): ResolvedPeriod | null {
+  const phrase = phraseIn.trim().toLowerCase().replace(/\s+/g, " ");
+  const cur = today.slice(0, 7);
+  const year = +today.slice(0, 4);
+  let start = "", end = "", label = phrase, note: string | null = null;
+  let m: RegExpMatchArray | null;
+  const full = (a: string, b: string, l: string) => { start = a; end = b; label = l; };
+  if (phrase === "today") full(today, today, "today");
+  else if (phrase === "yesterday") full(addDaysIso(today, -1), addDaysIso(today, -1), "yesterday");
+  else if (phrase === "this month") full(`${cur}-01`, lastDayOf(cur), cur);
+  else if (phrase === "last month" || phrase === "previous month") full(`${shiftMonth(cur, -1)}-01`, lastDayOf(shiftMonth(cur, -1)), shiftMonth(cur, -1));
+  else if (phrase === "this year") full(`${year}-01-01`, `${year}-12-31`, String(year));
+  else if (phrase === "last year" || phrase === "previous year") full(`${year - 1}-01-01`, `${year - 1}-12-31`, String(year - 1));
+  else if (phrase === "year to date" || phrase === "ytd" || phrase === "so far this year") full(`${year}-01-01`, today, `${year} year to date`);
+  else if (phrase === "this week" || phrase === "last week") {
+    const dow = (new Date(dayMs(today)).getUTCDay() + 6) % 7; // Monday = 0
+    const monday = addDaysIso(today, -dow - (phrase === "last week" ? 7 : 0));
+    full(monday, addDaysIso(monday, 6), `${phrase} (Monday to Sunday)`);
+  } else if (phrase === "this quarter" || phrase === "last quarter") {
+    const q0 = Math.floor((+today.slice(5, 7) - 1) / 3) - (phrase === "last quarter" ? 1 : 0);
+    const y = q0 < 0 ? year - 1 : year, q = (q0 + 4) % 4;
+    full(`${y}-${p2(q * 3 + 1)}-01`, lastDayOf(`${y}-${p2(q * 3 + 3)}`), `Q${q + 1} ${y}`);
+  } else if ((m = phrase.match(/^q([1-4])(?: (\d{4}))?$/))) {
+    const y = m[2] ? +m[2] : year, q = +m[1]! - 1;
+    full(`${y}-${p2(q * 3 + 1)}-01`, lastDayOf(`${y}-${p2(q * 3 + 3)}`), `Q${q + 1} ${y}`);
+  } else if ((m = phrase.match(/^(?:last|past|previous) (\d{1,3}) (day|days|week|weeks)$/))) {
+    const n = +m[1]! * (m[2]!.startsWith("week") ? 7 : 1);
+    full(addDaysIso(today, -(n - 1)), today, `last ${m[1]} ${m[2]}`);
+  } else if ((m = phrase.match(/^(?:last|past|previous) (\d{1,2}) months?$/))) {
+    const n = +m[1]!;
+    full(`${shiftMonth(cur, -n)}-01`, lastDayOf(shiftMonth(cur, -1)), `the ${n} full months before ${cur}`);
+    note = "The current month is not included because it is still in progress; ask for it separately or use year to date.";
+  } else if ((m = phrase.match(/^(\d{4})-(0[1-9]|1[0-2])$/))) full(`${m[1]}-${m[2]}-01`, lastDayOf(`${m[1]}-${m[2]}`), `${m[1]}-${m[2]}`);
+  else if ((m = phrase.match(/^(\d{4})$/))) full(`${m[1]}-01-01`, `${m[1]}-12-31`, m[1]!);
+  else if ((m = phrase.match(/^([a-z]{3,9})\.?(?: (\d{4}))?$/)) && MONTH_NAMES.findIndex((n) => n.startsWith(m![1]!) && m![1]!.length >= 3) >= 0) {
+    const idx = MONTH_NAMES.findIndex((n) => n.startsWith(m![1]!));
+    let y = m[2] ? +m[2] : year;
+    if (!m[2] && idx + 1 > +today.slice(5, 7)) { y = year - 1; note = `No year was given, so the most recent past ${MONTH_NAMES[idx]![0]!.toUpperCase()}${MONTH_NAMES[idx]!.slice(1)} (${y}) was used.`; }
+    const mm = `${y}-${p2(idx + 1)}`;
+    full(`${mm}-01`, lastDayOf(mm), mm);
+  } else return null;
+  const includes = end >= today && start <= today;
+  const endClamped = end > today ? today : end;
+  const months = monthsIn(start, endClamped);
+  const oneMonth = start.endsWith("-01") && end === lastDayOf(start.slice(0, 7));
+  const oneYear = start.endsWith("-01-01") && end.endsWith("-12-31") && start.slice(0, 4) === end.slice(0, 4);
+  return {
+    phrase: phraseIn, label, start_date: start, end_date: end, months, month: oneMonth ? start.slice(0, 7) : null, year: oneYear ? +start.slice(0, 4) : null, includes_today: includes,
+    note: [note, includes ? "This period is still in progress, so its totals so far are partial." : null, end > today ? "Part of this period is in the future." : null].filter(Boolean).join(" ") || null,
+  };
+}
+
+tool("resolve_period", "Turn a phrase into exact dates: 'last month', 'this year', 'year to date', 'last quarter', 'Q3 2025', 'last 30 days', 'last 6 months', 'last week', 'october' or '2025'. Returns start_date, end_date, the months it covers and whether it is still in progress. Use it for any period you are not given in the calendar facts; never work dates out yourself.", { phrase: { type: "string" } }, { required: ["phrase"] }, async (_c, a, env) => {
+  const r = resolvePeriod(String(a.phrase), todayFromEnv(env));
+  if (!r) throw new ToolError(`I can't resolve '${a.phrase}'. Try: today, yesterday, this/last week, this/last month, this/last quarter, Q1-Q4 [year], this/last year, year to date, last N days/weeks/months, a month name [year], yyyy-mm or yyyy.`);
+  return r;
+});
+
+tool("compare_periods", "Compare spending in two periods (each a phrase like 'last month' or 'q3 2025', a month yyyy-mm, or a year): totals, which is higher, the difference and percent change, and the categories that changed the most. Use it for 'compare', 'versus', 'why did it go up' and 'what changed' questions.",
+  { period_a: { type: "string", description: "The earlier or baseline period." }, period_b: { type: "string", description: "The period to compare against it." }, field: FIELD_PROP, top_n: { type: "integer", description: "How many categories to list (default 8)." } },
+  { required: ["period_a", "period_b"] }, async (_c, a, env) => {
+    const today = todayFromEnv(env);
+    const ra = resolvePeriod(String(a.period_a), today), rb = resolvePeriod(String(a.period_b), today);
+    if (!ra) throw new ToolError(`I can't resolve period_a '${a.period_a}'. Use resolve_period to see what is understood.`);
+    if (!rb) throw new ToolError(`I can't resolve period_b '${a.period_b}'. Use resolve_period to see what is understood.`);
+    const field = asField(a.field ?? "my_share");
+    const sums = async (r: ResolvedPeriod) => {
+      const rows = await frame(env, { start_date: r.start_date, end_date: r.end_date });
+      const by = new Map<string, number[]>();
+      for (const t of rows) by.set(t.category_label, [...(by.get(t.category_label) ?? []), t[field]]);
+      return { count: rows.length, total: sumPairwise(rows.map((t) => t[field])), by: new Map([...by].map(([k, v]) => [k, sumPairwise(v)])) };
+    };
+    const [x, y] = [await sums(ra), await sums(rb)];
+    const cats = [...new Set([...x.by.keys(), ...y.by.keys()])];
+    const changes = cats.map((category) => ({ category, [ra.label]: roundPy2(x.by.get(category) ?? 0), [rb.label]: roundPy2(y.by.get(category) ?? 0), change: roundPy2((y.by.get(category) ?? 0) - (x.by.get(category) ?? 0)) }))
+      .sort((p, q) => Math.abs(q.change) - Math.abs(p.change)).slice(0, Math.max(1, asInt(a.top_n ?? 8, 8)));
+    const diff = y.total - x.total;
+    return {
+      field, higher: Math.abs(diff) < 0.005 ? "same" : diff > 0 ? rb.label : ra.label,
+      difference_b_minus_a: roundPy2(diff), percent_change: x.total ? roundPy(diff / x.total * 100, 1) : null,
+      period_a: { label: ra.label, start_date: ra.start_date, end_date: ra.end_date, total: roundPy2(x.total), transactions: x.count, in_progress: ra.includes_today },
+      period_b: { label: rb.label, start_date: rb.start_date, end_date: rb.end_date, total: roundPy2(y.total), transactions: y.count, in_progress: rb.includes_today },
+      biggest_category_changes: changes,
+      note: [ra.includes_today || rb.includes_today ? "One period is still in progress, so the comparison is not like for like." : null].filter(Boolean).join(" ") || null,
+    };
+  });
+
+tool("income_summary", "Paycheck income month by month: gross, take-home, taxes, other deductions, 401k employee and employer match, commission, with totals. Defaults to this year so far. Carried-forward paychecks count in months with none saved.",
+  { year: { type: "integer" }, months: { type: "integer", description: "Instead of a year: the most recent N months including this one." } }, {}, async (_c, a, env) => {
+    const today = todayFromEnv(env);
+    const n = Math.max(1, Math.min(60, asInt(a.months ?? 12, 12)));
+    const list = a.months ? Array.from({ length: n }, (_, i) => shiftMonth(today.slice(0, 7), -(n - 1 - i))) : monthsOfYear(asInt(a.year ?? today.slice(0, 4), +today.slice(0, 4)), today);
+    const rows: Array<{ month: string } & Awaited<ReturnType<typeof reports.paycheckSummary>>> = [];
+    for (const month of list) rows.push({ month, ...(await reports.paycheckSummary(env.s, [month])) });
+    const t = (k: keyof Awaited<ReturnType<typeof reports.paycheckSummary>>) => roundPy2(sumPairwise(rows.map((r) => r[k])));
+    return { months_covered: list.length, totals: { gross: t("gross"), take_home: t("take_home"), taxes: t("taxes"), other_deductions: t("other"), retirement_employee: t("retirement"), employer_match: t("employer_match"), commission: t("commission") }, months: rows };
+  });
+
+tool("list_imports", "Recent import batches (CSV imports, bank syncs, manual entries, assistant additions): when, how many rows, which banks, date range and how many still need review. Use it to answer 'what did I import last' or to find rows from one import.",
+  { limit: { type: "integer", description: "Default 10, max 50." } }, {}, async (_c, a, env) => {
+    const limit = Math.max(1, Math.min(asInt(a.limit ?? 10, 10), 50));
+    const rows = await env.s.all<{ import_batch: string; n: number; first_added: string | null; last_added: string | null; from_date: string; to_date: string; review: number; banks: string | null }>(
+      `SELECT import_batch, COUNT(*) AS n, MIN(created_at) AS first_added, MAX(created_at) AS last_added, MIN(date) AS from_date, MAX(date) AS to_date,
+              SUM(needs_review) AS review, GROUP_CONCAT(DISTINCT bank) AS banks FROM transactions WHERE import_batch IS NOT NULL
+       GROUP BY import_batch ORDER BY MAX(created_at) DESC, MAX(id) DESC LIMIT ?`, [limit]);
+    const kind = (b: string) => (b.startsWith("plaid-") ? "bank sync (Plaid)" : b.startsWith("manual-") ? "manual entry" : b.startsWith("assistant-") ? "added by the assistant" : "CSV import");
+    return { batches: rows.map((r) => ({ batch: r.import_batch, kind: kind(r.import_batch), rows: r.n, imported_at: r.last_added, banks: r.banks ? r.banks.split(",") : [], first_transaction_date: r.from_date, last_transaction_date: r.to_date, still_need_review: r.review ?? 0 })) };
+  });
+
+tool("add_transaction", "Propose adding one transaction (negative amount = refund). Only PROPOSED; the user approves it in the UI. Look up bank and category names with get_overview first.",
+  { date: { type: "string", description: "yyyy-mm-dd" }, description: { type: "string" }, amount: { type: "number" }, bank: { type: ["string", "null"] }, category: { type: ["string", "null"] }, shared: { type: "boolean" } },
+  { required: ["date", "description", "amount"], write: true }, async (ctx, a, env) => {
+    const date = asIso(a.date, "date");
+    const description = String(a.description ?? "").trim();
+    if (!description) throw new ToolError("description can't be empty.");
+    const amount = roundPy2(asNum(a.amount, "amount"));
+    const bank = a.bank === null || a.bank === undefined || a.bank === "" ? null : pick(a.bank, await getBanks(env.s), "bank");
+    const category = a.category === null || a.category === undefined || a.category === "" ? null : pick(a.category, await getCategories(env.s), "category");
+    const shared = a.shared === undefined ? false : asBool(a.shared, "shared");
+    const row = { date, description, amount, bank, category, shared };
+    return ctx.stage("add_transaction", row, `Add ${description} (${amount.toFixed(2)}) on ${date}`, [{ date, description, amount: amount.toFixed(2), bank: bank ?? "none", category: category ?? "none", shared: shared ? "True" : "False" }], 1);
+  });
+
+const PLAN_SCALARS = ["age", "retirementAge", "household", "filing", "magi", "hsaCoverage", "matchRatePct", "matchCapPct", "starterBasis", "deductible", "highInterestAprPct", "expectedReturnPct"] as const;
+tool("set_planning_inputs", "Propose saving planning inputs the user told you (age, retirementAge, household single|partner|irregular, filing single|mfj, magi, hsaCoverage self|family|none, matchRatePct, matchCapPct, starterBasis one_month|deductible, deductible, highInterestAprPct, expectedReturnPct, essentialCategories as a list of category names). Use it when an analyst tool lists missing_inputs and the user supplies the value. Accounts, debts and goals are entered on the Planning page. Only PROPOSED.",
+  { changes: { type: "object", properties: { ...Object.fromEntries(PLAN_SCALARS.map((k) => [k, { type: ["string", "number", "null"] }])), essentialCategories: { type: "array", items: { type: "string" } } } } }, { required: ["changes"], write: true }, async (ctx, a, env) => {
+    const ch = a.changes;
+    if (!ch || typeof ch !== "object" || Array.isArray(ch) || !Object.keys(ch).length) throw new ToolError("'changes' must be an object with at least one input.");
+    const bad = Object.keys(ch).filter((k) => ![...PLAN_SCALARS, "essentialCategories"].includes(k as never));
+    if (bad.length) throw new ToolError(`Can't set ${pyList(bad.sort())} here. Allowed: ${pyList([...PLAN_SCALARS, "essentialCategories"])}. Accounts, debts and goals are entered on the Planning page.`);
+    const { loadProfile, normalizeProfile } = await import("../analyst/profile");
+    const current = await loadProfile(env.s);
+    const next: Args = { ...current, ...ch };
+    if ("essentialCategories" in ch) {
+      const cats = await getCategories(env.s);
+      if (!Array.isArray(ch.essentialCategories)) throw new ToolError("essentialCategories must be a list of category names.");
+      next.essentialCategories = ch.essentialCategories.map((c: unknown) => pick(c, cats, "category"));
+    }
+    try { normalizeProfile(next); } catch (e) { throw new ToolError(e instanceof Error ? e.message : String(e)); }
+    const preview = Object.keys(ch).map((k) => ({ input: k, value: `${label((current as Args)[k])} -> ${label(next[k])}` }));
+    return ctx.stage("set_planning_inputs", { changes: Object.fromEntries(Object.keys(ch).map((k) => [k, next[k]])) }, `Set planning input(s): ${Object.keys(ch).join(", ")}`, preview, Object.keys(ch).length);
+  });
+
 // ---------------------------------------------------------------- applying approved actions
 type Executor = (a: Args, env: ToolEnv) => Promise<string>;
 const EXECUTORS: Record<string, Executor> = {
@@ -705,6 +872,15 @@ const EXECUTORS: Record<string, Executor> = {
     }
     await setCategorySavings(env.s, a.name, a.is_savings);
     return `Updated the savings flag on '${a.name}'.`;
+  },
+  add_transaction: async (a, env) => {
+    const n = await insertTransactions(env.s, [{ date: a.date, description: a.description, amount: a.amount, bank: a.bank, category: a.category, cat_source: a.category ? "manual" : null, cat_confidence: a.category ? 1 : null, shared: a.shared ? 1 : 0 }], `assistant-${todayOf(env)}`);
+    return `Added ${n} transaction.`;
+  },
+  set_planning_inputs: async (a, env) => {
+    const { loadProfile, saveProfile } = await import("../analyst/profile");
+    await saveProfile(env.s, { ...(await loadProfile(env.s)), ...a.changes });
+    return `Saved ${Object.keys(a.changes).length} planning input(s).`;
   },
   retrain_classifier: async (_a, env) => {
     const m = await trainClassifier(env.s, env.cfg ?? DEFAULT_CONFIG);

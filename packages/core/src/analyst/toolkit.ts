@@ -28,7 +28,8 @@ export interface Missing {
   why: string;
 }
 export function envelope(tool: string, env: AnalystEnv, inputs: Out, assumptions: string[], missing: Missing[], body: Out): Out {
-  return { tool, as_of: env.today(), inputs, assumptions, missing_inputs: missing, ...body, note: DISCLAIMER };
+  // headline results first: small models skim long JSON, so totals must come before the long assumptions list
+  return { tool, as_of: env.today(), ...(missing.length ? { missing_inputs: missing } : {}), ...body, inputs, assumptions, ...(missing.length ? {} : { missing_inputs: missing }), note: DISCLAIMER };
 }
 
 // ---------------------------------------------------------------- shared data
@@ -131,7 +132,7 @@ const CADENCES: Array<{ name: Cadence; lo: number; hi: number; perYear: number }
 ];
 
 export async function recurringDetector(env: AnalystEnv, a: { months?: number; minOccurrences?: number } = {}): Promise<Out> {
-  const span = Math.max(3, Math.min(36, Math.trunc(a.months ?? 14)));
+  const span = Math.max(3, Math.min(36, Math.trunc(a.months ?? 12)));
   const minOcc = Math.max(3, Math.trunc(a.minOccurrences ?? 3));
   const since = `${addMonths(`${env.today().slice(0, 7)}-01`, -span)}-01`;
   const tx = (await fetchExpenses(env.s, { start: since })).filter((t) => t.amount > 0);

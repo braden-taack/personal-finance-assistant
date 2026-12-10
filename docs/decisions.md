@@ -17,5 +17,18 @@ Newest last. Each entry: what was decided, why, and anything the owner should kn
 - Existing Python tests (`smoke_test.py`, `tests/agent_test.py`) use throwaway DBs, so CI runs them while the Python app
   exists. They are the behavior spec for the port.
 - `.gitignore` widened to cover `.env*` (except `.env.example`), CSV/OFX/QFX/XLSX exports, `node_modules`, build output.
-- Node is not installed on this machine, so the TypeScript job in CI is guarded and does nothing until a
-  `package.json` exists (M1). See the M0 report.
+- Node 22 installed through fnm under `~/.local/share/fnm` (no shell profile changes). CI's TypeScript job is guarded
+  and starts running once a root `package.json` exists (M1).
+
+## 2026-12-10: M1 foundation
+- Monorepo: npm workspaces (`packages/*`, `apps/*`), ESM, TypeScript strict. Workspace packages point `main` at their
+  `src/*.ts`, so there is no build step: Metro (Expo), tsx (Node) and Vitest all read TypeScript directly.
+- Pinned TypeScript 5.9 and Vitest 3 (the versions I know well) rather than the newest majors.
+- `Storage` is async (`exec/run/all/get/transaction`) so the Expo SQLite adapter, which is async, fits. Values are
+  `string | number | null`; booleans are 0/1 as in Python.
+- In-memory test adapter is sql.js (WASM SQLite) in `@ft/core/testing`, so core tests need no Node-only API. It is
+  exported from a separate subpath so the app bundle never pulls in the WASM.
+- Money stays `REAL` in the schema, exactly like `db.py`, so a Python `finance.db` is directly compatible. Rounding to
+  cents happens in code (M2). Revisit only if float drift shows up in parity checks.
+- Migrations v1-v7 are a line-by-line port of `db.py`, including `PRAGMA user_version` and the pre-upgrade backup hook
+  (the Node server writes `<name>.pre-v<N>-backup.db`, as Python did). Seed dates use an injectable "today".

@@ -53,13 +53,13 @@ export function Button({ title, onPress, kind = "primary", disabled, busy, small
   );
 }
 
-export function Field({ label, value, onChangeText, placeholder, keyboardType, width, multiline, secureTextEntry }: { label?: string; value: string; onChangeText: (v: string) => void; placeholder?: string; keyboardType?: "default" | "numeric" | "decimal-pad"; width?: number; multiline?: boolean; secureTextEntry?: boolean }) {
+export function Field({ label, value, onChangeText, placeholder, keyboardType, width, multiline, secureTextEntry, onSubmit }: { onSubmit?: () => void; label?: string; value: string; onChangeText: (v: string) => void; placeholder?: string; keyboardType?: "default" | "numeric" | "decimal-pad"; width?: number; multiline?: boolean; secureTextEntry?: boolean }) {
   const t = useTheme();
   return (
     <View style={{ gap: 3, width }}>
       {label ? <Txt small sub>{label}</Txt> : null}
       <TextInput
-        value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={t.sub} keyboardType={keyboardType} multiline={multiline} secureTextEntry={secureTextEntry}
+        value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={t.sub} keyboardType={keyboardType} multiline={multiline} secureTextEntry={secureTextEntry} onSubmitEditing={onSubmit} autoCapitalize="none" autoCorrect={false}
         style={{ borderWidth: 1, borderColor: t.line, backgroundColor: t.input, color: t.text, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, minWidth: 90, fontSize: 14, minHeight: multiline ? 80 : undefined }}
       />
     </View>

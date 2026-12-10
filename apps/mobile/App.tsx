@@ -11,6 +11,7 @@ import Review from "./src/screens/Review";
 import Settings from "./src/screens/Settings";
 import Shared from "./src/screens/Shared";
 import Transactions from "./src/screens/Transactions";
+import LockGate from "./src/security/LockGate";
 import { Button, Notice, Txt } from "./src/ui/components";
 import { useTheme } from "./src/ui/theme";
 
@@ -78,6 +79,7 @@ function Shell() {
 
 export default function App() {
   return (
+    <LockGate>
     <AppProvider
       fallback={(error, retry) => (
         <View style={{ flex: 1, padding: 24, justifyContent: "center", gap: 12, maxWidth: 560, alignSelf: "center" }}>
@@ -96,5 +98,6 @@ export default function App() {
       <Shell />
       <StatusBar style="auto" />
     </AppProvider>
+    </LockGate>
   );
 }

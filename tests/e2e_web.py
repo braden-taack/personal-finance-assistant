@@ -180,13 +180,43 @@ try:
         expect(page.get_by_text("Database schema v7")).to_be_visible()
         print("shared + settings: OK")
 
+        # App lock: set a passphrase, reload into the lock screen, wrong then right passphrase, lock now, remove
+        field = lambda label: page.get_by_text(label, exact=True).locator("xpath=following-sibling::input[1]")
+        go("Settings")
+        field("Passphrase (8+ characters)").fill("correct horse battery")
+        field("Repeat it").fill("correct horse battery")
+        page.get_by_role("button", name="Turn on lock").click()
+        expect(page.get_by_text("App lock is on")).to_be_visible()
+        page.get_by_role("button", name="Lock now").click()
+        expect(page.get_by_text("Finance Tracker is locked")).to_be_visible()
+        field("Passphrase").fill("not the passphrase")
+        page.get_by_role("button", name="Unlock").click()
+        expect(page.get_by_text("Wrong passphrase.")).to_be_visible()
+        field("Passphrase").fill("correct horse battery")
+        page.get_by_role("button", name="Unlock").click()
+        expect(page.get_by_text("Database schema v7")).to_be_visible(timeout=15000)   # reopens on the tab it was locked on
+        page.reload(wait_until="networkidle")                                     # the session survives a reload in this tab
+        expect(page.get_by_text("Database schema v7")).to_be_visible()
+        # a second browser context has no session: the server itself refuses it
+        other = browser.new_context().new_page()
+        other.goto(BASE, wait_until="networkidle")
+        expect(other.get_by_text("Finance Tracker is locked")).to_be_visible()
+        other.close()
+        go("Settings")
+        page.get_by_text("Current passphrase", exact=True).wait_for()
+        field("Current passphrase").fill("correct horse battery")
+        page.get_by_role("button", name="Remove lock").click()
+        expect(page.get_by_text("App lock removed.")).to_be_visible()
+        print("app lock: OK")
+
         # phone width: tabs scroll, content still renders
         page.set_viewport_size({"width": 390, "height": 800})
         go("Dashboard")
         expect(page.get_by_text("Summary by category")).to_be_visible()
         browser.close()
 
-    bad = [e for e in errors if "favicon" not in e]
+    # the lock test deliberately sends a wrong passphrase (400) and loads the app without a session (401)
+    bad = [e for e in errors if "favicon" not in e and not re.search(r"status of (400|401)", e)]
     if bad:
         sys.exit("browser errors:\n" + "\n".join(bad[:10]))
     print("E2E OK")

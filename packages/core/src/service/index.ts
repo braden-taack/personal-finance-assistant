@@ -23,6 +23,7 @@ import { Agent, applyAction, rejectAction, type Action, type ToolCallRecord } fr
 import { trainClassifier, type TrainMetrics } from "../categorize/classifier";
 import { DecisionModelEngine, ENGINE_IDS, ENGINE_LABELS, buildEngine, evaluateEngines, loadCategorizerSettings, type CategorizerSettings, type EngineScore } from "../categorize/engines";
 import type { FetchLike, LlmClient, ModelInfo } from "../llm/client";
+import { isSecretName, SECRET_NAMES, type SecretStore } from "../secrets";
 import type { Storage } from "../storage/types";
 import { round2 } from "../text";
 
@@ -31,6 +32,8 @@ export interface ServiceDeps {
   llm?: LlmClient;
   /** Today as yyyy-mm-dd; injectable for tests. */
   today?: () => string;
+  /** Where API keys and tokens are kept. Without one, secrets can't be saved. */
+  secrets?: SecretStore;
   /** HTTP transport for the optional decision-model engine (defaults to the global fetch). */
   fetchFn?: FetchLike;
   /** Called before a bulk import so a file-based host can back the database up. Optional. */
@@ -341,7 +344,7 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
       }
       await deps.onBeforeImport?.();
       const st = await loadCategorizerSettings(s, cfg);
-      const ml = await buildEngine(s, st, deps.fetchFn);
+      const ml = await buildEngine(s, st, deps.fetchFn, await deps.secrets?.get("decision_api_key"));
       const { rows: done, llmModel } = await categorizeRows(s, keep, { useLlm: input.useLlm, cfg: { ...cfg, mlThreshold: st.threshold }, ml, llm: deps.llm });
       const batch = `${today()}-${(++batchCounter).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
       const toInsert: NewTransaction[] = done.map((o) => ({
@@ -446,8 +449,24 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
       const active = new Set(await getCategories(s));
       const labeled = (await fetchLabeled(s)).filter((r) => active.has(r.category));
       if (labeled.length < cfg.minTrainRows) throw new Error(`Need at least ${cfg.minTrainRows} labeled rows to test (have ${labeled.length}).`);
-      const decision = input.includeDecision && st.decisionEnabled && st.decisionUrl ? new DecisionModelEngine({ url: st.decisionUrl, labels: await getCategories(s), fetchFn: deps.fetchFn }) : undefined;
+      const decision = input.includeDecision && st.decisionEnabled && st.decisionUrl ? new DecisionModelEngine({ url: st.decisionUrl, labels: await getCategories(s), fetchFn: deps.fetchFn, apiKey: await deps.secrets?.get("decision_api_key") }) : undefined;
       return { labeledRows: labeled.length, threshold: st.threshold, scores: await evaluateEngines(labeled, { threshold: st.threshold, decision, sample: input.sample ?? 200 }) };
+    },
+    /** Which secrets are set. Values are never returned. */
+    async secretStatus(): Promise<{ available: boolean; set: Record<string, boolean> }> {
+      const have = new Set(deps.secrets ? await deps.secrets.names() : []);
+      return { available: !!deps.secrets, set: Object.fromEntries(SECRET_NAMES.map((n) => [n, have.has(n)])) };
+    },
+    async saveSecret(name: string, value: string): Promise<void> {
+      if (!deps.secrets) throw new Error("Secure storage isn't available here.");
+      if (!isSecretName(name)) throw new Error("Unknown secret.");
+      if (!value.trim()) throw new Error("Enter a value, or use Clear.");
+      await deps.secrets.set(name, value.trim());
+    },
+    async clearSecret(name: string): Promise<void> {
+      if (!deps.secrets) throw new Error("Secure storage isn't available here.");
+      if (!isSecretName(name)) throw new Error("Unknown secret.");
+      await deps.secrets.delete(name);
     },
     async saveLlmSettings(input: { llmModel?: string; llmParallel?: number }) {
       if (input.llmModel !== undefined) await setSetting(s, "llm_model", input.llmModel);

@@ -77,6 +77,8 @@ export interface DecisionModelOptions {
   url: string;
   labels: readonly string[];
   fetchFn?: FetchLike;
+  /** Sent as `Authorization: Bearer <key>` when present. Comes from the secret store, never from the database. */
+  apiKey?: string | null;
   timeoutMs?: number;
   workers?: number;
 }
@@ -95,7 +97,7 @@ export class DecisionModelEngine implements Categorizer {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), this.o.timeoutMs ?? 15_000);
     try {
-      const r = await f(this.o.url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, labels: this.o.labels }), signal: ctl.signal });
+      const r = await f(this.o.url, { method: "POST", headers: { "content-type": "application/json", ...(this.o.apiKey ? { authorization: `Bearer ${this.o.apiKey}` } : {}) }, body: JSON.stringify({ text, labels: this.o.labels }), signal: ctl.signal });
       if (!r.ok) return ["", 0];
       const body = (await r.json()) as { probabilities?: Record<string, number>; results?: Array<{ label: string; probability: number }> };
       const probs = body.probabilities ?? Object.fromEntries((body.results ?? []).map((x) => [x.label, x.probability]));
@@ -156,12 +158,12 @@ export async function loadCategorizerSettings(s: Storage, cfg: Pick<CoreConfig, 
 }
 
 /** Build the engine the owner picked from the saved settings and history. */
-export async function buildEngine(s: Storage, st: CategorizerSettings, fetchFn?: FetchLike): Promise<Categorizer> {
+export async function buildEngine(s: Storage, st: CategorizerSettings, fetchFn?: FetchLike, apiKey?: string | null): Promise<Categorizer> {
   const text: Categorizer = (await loadClassifier(s)) ?? noClassifier;
   const parts: Categorizer[] = [];
   if (st.engine === "merchant+logreg") parts.push(new MerchantMemory(await fetchLabeled(s)));
   if (st.engine === "decision+logreg" && st.decisionEnabled && st.decisionUrl) {
-    parts.push(new DecisionModelEngine({ url: st.decisionUrl, labels: await getCategories(s), fetchFn }));
+    parts.push(new DecisionModelEngine({ url: st.decisionUrl, labels: await getCategories(s), fetchFn, apiKey }));
   }
   return parts.length ? new ChainCategorizer([...parts, text], st.threshold) : text;
 }

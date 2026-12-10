@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
+import { Platform } from "react-native";
+import { lockNow, lockStatus, removePassphrase, setDeviceLock, setPassphrase, type LockState } from "../security/lock";
 import { useApp, useLoad } from "../state";
 import type { categorize } from "@ft/core";
 type EngineScore = categorize.EngineScore;
@@ -15,6 +17,14 @@ export default function Settings() {
   const [newSavings, setNewSavings] = useState(false);
   const [rename, setRename] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const sec = useLoad((a) => a.secretStatus(), []);
+  const [lock, setLock] = useState<LockState | null>(null);
+  const [newPass, setNewPass] = useState("");
+  const [confirmPass, setConfirmPass] = useState("");
+  const [curPass, setCurPass] = useState("");
+  const [apiKey, setApiKey] = useState("");
+  useEffect(() => { void lockStatus().then(setLock, () => undefined); }, []);
+  const refreshLock = () => void lockStatus().then(setLock, () => undefined);
   const cz = useLoad((a) => a.categorizerSettings(), []);
   const [engine, setEngine] = useState<string | null>(null);
   const [threshold, setThreshold] = useState("0.9");
@@ -121,6 +131,46 @@ export default function Settings() {
               </View>
             ))}
             <Txt small sub>Column mappings are saved from the Import screen ("Remember this mapping").</Txt>
+          </Card>
+
+          <Card title="Security">
+            {Platform.OS === "web" ? (
+              <>
+                <Txt>{lock?.enabled ? "🔒 A passphrase protects this app. Your saved keys are encrypted with it." : "No app lock. Anyone who can open this page on this computer can see your finances."}</Txt>
+                <Row style={{ alignItems: "flex-end" }}>
+                  {lock?.enabled ? <Field label="Current passphrase" value={curPass} onChangeText={setCurPass} secureTextEntry width={200} /> : null}
+                  <Field label={lock?.enabled ? "New passphrase (8+ characters)" : "Passphrase (8+ characters)"} value={newPass} onChangeText={setNewPass} secureTextEntry width={220} />
+                  <Field label="Repeat it" value={confirmPass} onChangeText={setConfirmPass} secureTextEntry width={200} />
+                  <Button title={lock?.enabled ? "Change passphrase" : "Turn on lock"} disabled={newPass.length < 8 || (lock?.enabled === true && !curPass)} onPress={() => act(async () => {
+                    if (newPass !== confirmPass) throw new Error("The two passphrases don't match.");
+                    await setPassphrase(newPass, curPass || undefined);
+                    setNewPass(""); setConfirmPass(""); setCurPass(""); refreshLock();
+                  }, lock?.enabled ? "Passphrase changed." : "App lock is on. It locks after 15 minutes idle.")} />
+                </Row>
+                {lock?.enabled ? (
+                  <Row>
+                    <Button kind="secondary" title="Lock now" onPress={() => void lockNow()} />
+                    <Button kind="danger" title="Remove lock" disabled={!curPass} onPress={() => act(async () => { await removePassphrase(curPass); setCurPass(""); refreshLock(); }, "App lock removed.")} />
+                  </Row>
+                ) : null}
+                <Txt small sub>The lock is enforced by the local server, not just the page: until you unlock, it refuses every request. There is no way to recover a forgotten passphrase except removing the lock files in the data folder (which also loses the saved keys).</Txt>
+              </>
+            ) : (
+              <>
+                <Checkbox value={!!lock?.enabled} disabled={lock?.supported === false} onChange={(v) => act(async () => { await setDeviceLock(v); refreshLock(); }, v ? "Device lock is on." : "Device lock is off.")} label="Require fingerprint, face or device passcode to open the app" />
+                {lock?.supported === false ? <Notice kind="warn">Set up a screen lock on this device to use this.</Notice> : null}
+                <Txt small sub>The app locks again after 30 seconds in the background.</Txt>
+              </>
+            )}
+            <Txt bold>Saved keys</Txt>
+            {sec.data && !sec.data.available ? <Txt sub>Secure storage isn't available here.</Txt> : (
+              <Row style={{ alignItems: "flex-end" }}>
+                <Field label={`Decision model API key ${sec.data?.set.decision_api_key ? "(saved)" : "(not set)"}`} value={apiKey} onChangeText={setApiKey} secureTextEntry width={300} />
+                <Button title="Save key" disabled={!apiKey.trim()} onPress={() => act(async () => { await api.saveSecret("decision_api_key", apiKey); setApiKey(""); }, "Key saved.")} />
+                <Button kind="secondary" title="Clear" disabled={!sec.data?.set.decision_api_key} onPress={() => act(() => api.clearSecret("decision_api_key"), "Key cleared.")} />
+              </Row>
+            )}
+            <Txt small sub>Keys are kept apart from your transactions (never in the database, a backup or a log) and are never shown again after saving.</Txt>
           </Card>
 
           <Card title="About">

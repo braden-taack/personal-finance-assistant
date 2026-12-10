@@ -185,3 +185,22 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   engine; it sends transaction descriptions to the configured URL, so Settings warns about that, and "Test on my history"
   only calls it when asked (at most 200 held-out rows). NOT verified against any real decision-model service.
   An API key field is deferred to M5e (secure storage), so only keyless/local endpoints work for now.
+
+## 2026-12-10: M5e secure storage and app lock
+- `SecretStore` (core) keeps API keys and tokens out of the database, backups and logs. Adapters: `Vault` on the server
+  (AES-256-GCM file, mode 0600), `SecureStoreSecrets` on Android (Keystore via expo-secure-store), an in-memory one for
+  tests. The UI can set or clear only the names in `SECRET_NAMES` and never reads a value back (it sees "set / not set").
+  First use: the decision-model API key, sent as a bearer token. Plaid keys (M5d) will use the same store.
+- Web app lock is enforced by the server, not the page. With a passphrase set, `/api/rpc` returns 401 without a live
+  session token (header `x-session`, kept in sessionStorage); sessions end after 15 idle minutes (`FT_LOCK_IDLE_MINUTES`)
+  or on "Lock now"; the passphrase is stored as a scrypt hash; 5 wrong attempts slow down further tries (up to a minute).
+  Changing or removing the lock needs a live session AND the current passphrase.
+- The same passphrase derives the key that encrypts the vault (scrypt), so while locked (and after a server restart) the
+  saved keys are unreadable at rest. Without a passphrase the vault key is a random file beside the database, which only
+  keeps secrets out of app.db and its backups; it does not protect against someone who can read the whole data folder.
+  A forgotten passphrase cannot be recovered: delete `lock.json` and `secrets.enc` in the data folder (keys are lost).
+- Android lock: expo-local-authentication (fingerprint/face/device passcode) before the app loads, and again after 30 s
+  in the background. Enabling it first requires a successful authentication so it can't lock you out. NOT verified on a
+  device: the native lock and `SecureStoreSecrets` bundle and typecheck only.
+- Not covered: encryption of `app.db` itself (SQLite is a plain file; use full-disk encryption), and logging is limited
+  to the server's start line, with no transaction data written anywhere.

@@ -128,3 +128,30 @@ describe("evaluateEngines", () => {
     await expect(svc.evaluateCategorizers()).rejects.toThrow(/Need at least 20 labeled rows/);
   });
 });
+
+describe("secrets", () => {
+  it("the decision-model key comes from the secret store, is sent as a bearer token, and is never returned", async () => {
+    const { MemorySecretStore } = await import("../src");
+    const secrets = new MemorySecretStore();
+    let auth: string | undefined;
+    const fetchFn = async (_u: string, init?: { headers?: Record<string, string> }) => ((auth = init?.headers?.authorization), { ok: true, status: 200, json: async () => ({ probabilities: { Gas: 0.9 } }), text: async () => "" });
+    const svc = createService(s, { today: () => TODAY, secrets, fetchFn });
+    expect(await svc.secretStatus()).toEqual({ available: true, set: { decision_api_key: false, plaid_client_id: false, plaid_secret: false } });
+    await svc.saveSecret("decision_api_key", "  sk-test-123 ");
+    expect((await svc.secretStatus()).set.decision_api_key).toBe(true);
+    expect(JSON.stringify(await svc.secretStatus())).not.toContain("sk-test");
+    expect(JSON.stringify(await svc.settings())).not.toContain("sk-test");
+    expect(await secrets.get("decision_api_key")).toBe("sk-test-123");
+    // the engine uses it
+    await svc.saveCategorizerSettings({ engine: "decision+logreg", decisionUrl: "http://x", decisionEnabled: true });
+    await insertTransactions(s, [{ date: "2026-10-01", description: "SHELL 1", amount: 5, category: "Gas", cat_source: "manual" }], "h");
+    const p = await svc.importPreview({ csvText: "Date,Description,Amount\n2026-10-02,SHELL 2,6\n", bank: "AMEX", mapping: { date: "Date", description: "Description", amount: "Amount" }, chargesNegative: false, remember: false });
+    await svc.importCommit({ rows: p, decisions: [{ index: 0, action: "import" }], useLlm: false });
+    expect(auth).toBe("Bearer sk-test-123");
+    await svc.clearSecret("decision_api_key");
+    expect((await svc.secretStatus()).set.decision_api_key).toBe(false);
+    await expect(svc.saveSecret("bogus", "x")).rejects.toThrow(/Unknown secret/);
+    await expect(svc.saveSecret("decision_api_key", "  ")).rejects.toThrow(/Enter a value/);
+    await expect(createService(s, {}).saveSecret("decision_api_key", "x")).rejects.toThrow(/isn't available/);
+  });
+});

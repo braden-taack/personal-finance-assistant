@@ -13,7 +13,9 @@
 import { copyFileSync, existsSync, readFileSync, readdirSync, statSync, unlinkSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
-import { createService, llm, schemaVersion, type CoreConfig, type FinanceService, type Storage } from "@ft/core";
+import { createService, llm, schemaVersion, type CoreConfig, type FinanceService, type SecretStore, type Storage } from "@ft/core";
+import { AppLock } from "./appLock";
+import { Vault } from "./vault";
 import { loadCoreConfig } from "./config";
 import { dbPathFromEnv, fromUserCwd, loadEnv } from "./env";
 import { openDatabase } from "./openDatabase";
@@ -28,6 +30,8 @@ export interface AppOptions {
   origins?: readonly string[];
   /** FinanceService to expose. Without one only /api/health works. */
   service?: FinanceService;
+  /** When set and enabled, RPC needs a session token from /api/lock/unlock (sent as the x-session header). */
+  lock?: AppLock;
   /** Directory of the exported web app (apps/mobile/dist), served at "/". */
   webDir?: string;
 }
@@ -58,7 +62,7 @@ export function createApp(db: Storage, opts: AppOptions = {}): Server {
     const origin = req.headers.origin;
     // same-origin (the server's own pages, on whatever port it runs) or an allow-listed local web origin; Host is checked below
     const allowed = !!origin && (origins.includes(origin) || origin === `http://${req.headers.host}`);
-    const cors: Record<string, string> = allowed ? { "access-control-allow-origin": origin!, vary: "Origin", "access-control-allow-headers": "content-type", "access-control-allow-methods": "GET,POST,OPTIONS" } : {};
+    const cors: Record<string, string> = allowed ? { "access-control-allow-origin": origin!, vary: "Origin", "access-control-allow-headers": "content-type,x-session", "access-control-allow-methods": "GET,POST,OPTIONS" } : {};
     const send = (status: number, body: unknown, headers: Record<string, string> = {}) => {
       res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store", ...cors, ...headers });
       res.end(JSON.stringify(body));
@@ -74,8 +78,35 @@ export function createApp(db: Storage, opts: AppOptions = {}): Server {
 
       if (req.method === "GET" && url.pathname === "/api/health") return send(200, { ok: true, schemaVersion: await schemaVersion(db) });
 
+      const session = req.headers["x-session"] as string | undefined;
+      const json = async (): Promise<Record<string, unknown>> => {
+        if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) throw Object.assign(new Error("content-type must be application/json"), { status: 415 });
+        try { return JSON.parse(await readBody(req)) as Record<string, unknown>; } catch { throw Object.assign(new Error("invalid JSON"), { status: 400 }); }
+      };
+
+      // ---- app lock
+      if (opts.lock && url.pathname.startsWith("/api/lock/")) {
+        const lock = opts.lock;
+        if (req.method === "GET" && url.pathname === "/api/lock/status") return send(200, { enabled: lock.enabled, locked: lock.enabled && !lock.valid(session) });
+        if (req.method !== "POST") return send(404, { error: "not found" });
+        try {
+          const b = await json();
+          const str = (k: string) => (typeof b[k] === "string" ? (b[k] as string) : "");
+          if (url.pathname === "/api/lock/unlock") return send(200, { token: lock.unlock(str("passphrase")) });
+          if (url.pathname === "/api/lock/lock") return void (lock.lock(), send(200, { ok: true }));
+          // changing or removing the lock needs a live session as well as the current passphrase
+          if (lock.enabled && !lock.valid(session)) return send(401, { error: "locked" });
+          if (url.pathname === "/api/lock/set") return send(200, { token: lock.set(str("passphrase"), str("current")) });
+          if (url.pathname === "/api/lock/clear") return void (lock.clear(str("current")), send(200, { ok: true }));
+        } catch (e) {
+          return send((e as { status?: number }).status ?? 400, { error: e instanceof Error ? e.message : String(e) });
+        }
+        return send(404, { error: "not found" });
+      }
+
       if (req.method === "POST" && url.pathname === "/api/rpc") {
         if (!opts.service) return send(404, { error: "not found" });
+        if (opts.lock && !opts.lock.valid(session)) return send(401, { error: "locked" });
         if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) return send(415, { error: "content-type must be application/json" });
         let call: { method?: unknown; args?: unknown };
         try {
@@ -119,8 +150,8 @@ export async function backupBeforeImport(db: Storage, dbPath: string, now = new 
   return out;
 }
 
-export function buildService(db: Storage, dbPath: string, cfg: CoreConfig): FinanceService {
-  return createService(db, { cfg, llm: new llm.LlmClient(cfg), onBeforeImport: async () => void (await backupBeforeImport(db, dbPath)) });
+export function buildService(db: Storage, dbPath: string, cfg: CoreConfig, secrets?: SecretStore): FinanceService {
+  return createService(db, { cfg, secrets, llm: new llm.LlmClient(cfg), onBeforeImport: async () => void (await backupBeforeImport(db, dbPath)) });
 }
 
 async function main() {
@@ -131,7 +162,10 @@ async function main() {
   const port = Number(process.env.FT_SERVER_PORT || 8787);
   const origins = process.env.FT_WEB_ORIGINS ? process.env.FT_WEB_ORIGINS.split(",").map((o) => o.trim()) : DEFAULT_ORIGINS;
   const webDir = process.env.FT_WEB_DIR ? fromUserCwd(process.env.FT_WEB_DIR) : fromUserCwd("apps/mobile/dist");
-  createApp(db, { origins, service: buildService(db, dbPath, cfg), webDir: existsSync(webDir) ? webDir : undefined }).listen(port, "127.0.0.1", () => {
+  const vault = new Vault(dirname(dbPath));
+  const idle = Number(process.env.FT_LOCK_IDLE_MINUTES);
+  const lock = new AppLock(dirname(dbPath), vault, Number.isFinite(idle) && idle > 0 ? { idleMs: idle * 60_000 } : {});
+  createApp(db, { origins, lock, service: buildService(db, dbPath, cfg, vault), webDir: existsSync(webDir) ? webDir : undefined }).listen(port, "127.0.0.1", () => {
     console.log(`Finance Tracker server on http://127.0.0.1:${port}  (database: ${dbPath})`);
     if (existsSync(webDir)) console.log(`Serving the web app from ${webDir}`);
   });

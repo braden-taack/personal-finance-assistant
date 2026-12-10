@@ -6,3 +6,5 @@ export * from "./text";
 export * from "./dates";
 export * as reports from "./reports";
 export * as importer from "./importer";
+export * as categorize from "./categorize";
+export * as llm from "./llm";

@@ -9,26 +9,6 @@ permissions:
   contents: read
 
 jobs:
-  python:
-    # Runs while the Python app exists (removed after the owner approves the parity check).
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - id: has
-        run: test -f smoke_test.py && echo "run=true" >> "$GITHUB_OUTPUT" || echo "run=false" >> "$GITHUB_OUTPUT"
-      - if: steps.has.outputs.run == 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
-      - if: steps.has.outputs.run == 'true'
-        run: pip install pandas scikit-learn joblib requests streamlit plotly
-      - if: steps.has.outputs.run == 'true'
-        run: python smoke_test.py
-      - if: steps.has.outputs.run == 'true'
-        run: python tests/agent_test.py
-
   typescript:
     # No-op until M1 adds a package.json.
     runs-on: ubuntu-latest

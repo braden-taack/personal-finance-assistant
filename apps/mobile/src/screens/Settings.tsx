@@ -13,6 +13,7 @@ export default function Settings() {
   const s = useLoad((a) => a.settings(), []);
   const [model, setModel] = useState<string | null>(null);
   const [parallel, setParallel] = useState("4");
+  const [llmUrl, setLlmUrl] = useState("");
   const [msg, setMsg] = useState<{ kind: "success" | "error"; text: string } | null>(null);
   const [newCat, setNewCat] = useState("");
   const [newSavings, setNewSavings] = useState(false);
@@ -40,7 +41,7 @@ export default function Settings() {
   const [testing, setTesting] = useState(false);
   useEffect(() => { if (cz.data) { setEngine(cz.data.engines.find((e) => e.id === cz.data!.engine)?.label ?? null); setThreshold(String(cz.data.threshold)); setDecUrl(cz.data.decisionUrl); setDecOn(cz.data.decisionEnabled); } }, [cz.data]);
 
-  useEffect(() => { if (s.data) { setModel(s.data.llmModel); setParallel(String(s.data.llmParallel)); } }, [s.data]);
+  useEffect(() => { if (s.data) { setModel(s.data.llmModel); setParallel(String(s.data.llmParallel)); setLlmUrl(s.data.llmUrl); } }, [s.data]);
   const act = async (fn: () => Promise<unknown>, ok: string) => {
     try { await fn(); setMsg({ kind: "success", text: ok }); bump(); await refreshMeta(); }
     catch (e) { setMsg({ kind: "error", text: e instanceof Error ? e.message : String(e) }); }
@@ -55,10 +56,11 @@ export default function Settings() {
         <>
           <Card title="LM Studio (categorization fallback)">
             <Txt>{d.llmReachable ? `🟢 Reachable at ${d.llmUrl}` : `🔴 Not reachable at ${d.llmUrl}. Rows the model is unsure about go to the review queue instead.`}</Txt>
+            <Field label="Server address (on a phone: your computer's network address, not localhost)" value={llmUrl} onChangeText={setLlmUrl} placeholder="http://192.168.1.20:1234/v1" />
             <Row style={{ alignItems: "flex-end" }}>
               <Select label="Model" value={model} options={modelOptions} onChange={setModel} width={300} />
               <Field label="Parallel requests" value={parallel} onChangeText={setParallel} keyboardType="numeric" width={130} />
-              <Button title="Save" onPress={() => act(() => api.saveLlmSettings({ llmModel: model ?? undefined, llmParallel: Number(parallel) || 1 }), "Saved LLM settings.")} />
+              <Button title="Save" onPress={() => act(() => api.saveLlmSettings({ llmModel: model ?? undefined, llmParallel: Number(parallel) || 1, llmUrl }), "Saved LLM settings.")} />
             </Row>
             <Txt small sub>If the chosen model isn't offered by the server, whichever model is loaded is used. LM Studio only runs requests in parallel when its "Max Concurrent Predictions" is above 1.</Txt>
           </Card>

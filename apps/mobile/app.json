@@ -31,7 +31,8 @@
     "plugins": [
       "expo-sqlite",
       "expo-secure-store",
-      ["expo-local-authentication", { "faceIDPermission": "Finance Tracker uses Face ID to unlock the app and keep your finances private." }]
+      ["expo-local-authentication", { "faceIDPermission": "Finance Tracker uses Face ID to unlock the app and keep your finances private." }],
+      "expo-sharing"
     ]
   }
 }

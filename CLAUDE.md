@@ -25,6 +25,7 @@ Definition of done per phase: tests pass, the app starts with one command, a not
 Node 22 via fnm (`eval "$(fnm env)"`). `npm install`, `npm start` (build web app + serve it at :8787), `npm run dev`
 (server + Expo dev server), `npm run typecheck`, `npm test`. Browser e2e (by hand):
 `npm run build:web && .venv/bin/python tests/e2e_web.py` (`pip install -r tests/requirements.txt`).
+Desktop launcher: `scripts/finance-tracker.sh [start|stop|status|install-launcher]`. Retrain the categorizer: `npm run retrain -w @ft/server`.
 Import the old Python database once: `npm run import-legacy -w @ft/server -- <finance.db>`. The app uses `data/app.db`.
 Add Expo packages with `npx expo install <pkg>` from `apps/mobile`. CLI paths resolve from `INIT_CWD`.
 Never `pkill -f` with a pattern that appears in the same command; never `rm` a bare `$VAR/...` (use `"${VAR:?}"`).

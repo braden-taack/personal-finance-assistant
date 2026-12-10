@@ -357,3 +357,26 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   (export download, delete a transaction, restore, it is back); the real database round-trips with every table identical.
 - Bug found by the new e2e and fixed: Settings' `act()` helper overwrote messages that an action set itself, so the retrain result and Plaid
   sync summaries were silently disappearing since M5.
+
+## 2026-12-10: the desktop app now runs the new TypeScript app
+- The old "Finance Tracker" menu launcher still pointed at the deleted `run.sh`. Replaced by `scripts/finance-tracker.sh` (start,
+  stop, status, restart, logs, install-launcher): finds Node through fnm without a shell profile, rebuilds the web app when the source is
+  newer than the last build, starts the server in its own process group (so Stop ends exactly what it started), keeps a pid file, opens the
+  browser, and still starts LM Studio's server if it isn't running. `FT_NO_BROWSER=1` skips opening a window (used for testing).
+- The owner's data was imported once into `data/app.db` (4,016 transactions, 1,320 budget rows, 2,768 paycheck lines; `finance.db` untouched,
+  checksum verified before and after). The old scikit-learn model can't be loaded, so the categorizer was retrained: 3,991 labeled rows,
+  25 categories, 70.9% cross-validated; `npm run retrain -w @ft/server` does this again (needed after restoring a backup).
+- The checkout was moved to `main`; `release/ios` stays pushed and untouched, and is where the backup file and LM Studio address setting live
+  until the owner asks for them on main.
+- Known display detail: the dashboard's month total is the sum of the rounded category rows (as in the Python app), so it can differ by a cent
+  from the assistant's unrounded total.
+
+## 2026-12-10: backup file and LM Studio address merged to main
+- At the owner's request these two features were brought from `release/ios` to `main` as separate commits, taking only their own files:
+  the saved LM Studio address (`llm_base_url` setting, applied without a restart) and the backup file (`packages/core/src/backup`, the
+  Backup card in Settings, web download or phone share sheet). Both work on every platform, including the desktop app.
+- Deliberately left on `release/ios` (rule 7): iOS native config, Keychain accessibility options, safe-area handling, the iOS workflows,
+  EAS profiles and `docs/ios.md`. The only app.json change taken is the `expo-sharing` plugin the backup export needs.
+- Verified on main: 205 core + 32 server tests, the browser e2e (export, delete a transaction, restore, it is back, then the app-lock flow),
+  and JS bundles for web, Android and iOS. The native save path (file write + share sheet) is still unverified on a real device.
+- After restoring a backup, retrain the categorizer (`npm run retrain -w @ft/server` or Settings); the model is not part of a backup.

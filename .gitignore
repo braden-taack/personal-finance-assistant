@@ -6,3 +6,24 @@ __pycache__/
 .env
 numbers_files/
 *.numbers
+
+# secrets and personal data
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.csv
+*.ofx
+*.qfx
+*.xlsx
+*.pem
+*.key
+
+# node / expo
+node_modules/
+dist/
+build/
+.expo/
+web-build/
+coverage/
+*.tsbuildinfo

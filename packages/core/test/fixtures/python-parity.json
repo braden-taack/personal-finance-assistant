@@ -1,0 +1,11374 @@
+{
+"similarity": [
+{
+"a": "WHOLE FOODS #999",
+"b": "WHOLE FOODS #999",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "Whole Foods Market NYC",
+"sim": 0.9,
+"ratio": 0.21052631578947367
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "TRADER JOES 552",
+"sim": 0.2727272727272727,
+"ratio": 0.25806451612903225
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "Trader Joe's",
+"sim": 0.34782608695652173,
+"ratio": 0.07142857142857142
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "SHELL OIL 5521",
+"sim": 0.3,
+"ratio": 0.26666666666666666
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.3,
+"ratio": 0.2777777777777778
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.125,
+"ratio": 0.10810810810810811
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "NETFLIX.COM",
+"sim": 0.09090909090909091,
+"ratio": 0.07407407407407407
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.16,
+"ratio": 0.13953488372093023
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.4444444444444444,
+"ratio": 0.43243243243243246
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "COSTCO GAS #123",
+"sim": 0.3225806451612903,
+"ratio": 0.3225806451612903
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.11764705882352941,
+"ratio": 0.1
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "UBER EATS",
+"sim": 0.3,
+"ratio": 0.24
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "CHIPOTLE 2231",
+"sim": 0.42105263157894735,
+"ratio": 0.3448275862068966
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.46153846153846156,
+"ratio": 0.3870967741935484
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "PANERA BREAD #44",
+"sim": 0.3125,
+"ratio": 0.3125
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "Panera",
+"sim": 0.11764705882352941,
+"ratio": 0.0
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.3,
+"ratio": 0.2857142857142857
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "KROGER",
+"sim": 0.23529411764705882,
+"ratio": 0.18181818181818182
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "WHOLE FOODS #999",
+"b": " ",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.13793103448275862,
+"ratio": 0.11764705882352941
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "zzz unknown",
+"sim": 0.09090909090909091,
+"ratio": 0.07407407407407407
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "Investing Transfer",
+"sim": 0.20689655172413793,
+"ratio": 0.058823529411764705
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.16666666666666666,
+"ratio": 0.16216216216216217
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "VENMO",
+"sim": 0.125,
+"ratio": 0.09523809523809523
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "MCDONALD'S F1234",
+"sim": 0.34782608695652173,
+"ratio": 0.25
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "McDonalds",
+"sim": 0.4,
+"ratio": 0.08
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "NOODLES & CO",
+"sim": 0.38095238095238093,
+"ratio": 0.35714285714285715
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "Noodles and Company",
+"sim": 0.2857142857142857,
+"ratio": 0.11428571428571428
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "Spotify USA",
+"sim": 0.2727272727272727,
+"ratio": 0.14814814814814814
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "SPOTIFY",
+"sim": 0.2222222222222222,
+"ratio": 0.17391304347826086
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.12121212121212122,
+"ratio": 0.12121212121212122
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.11428571428571428,
+"ratio": 0.11428571428571428
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2222222222222222,
+"ratio": 0.11764705882352941
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.29411764705882354,
+"ratio": 0.26666666666666666
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "golf galaxy",
+"sim": 0.2727272727272727,
+"ratio": 0.07407407407407407
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.35294117647058826,
+"ratio": 0.14285714285714285
+},
+{
+"a": "WHOLE FOODS #999",
+"b": "café ñoño",
+"sim": 0.3333333333333333,
+"ratio": 0.08
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "WHOLE FOODS #999",
+"sim": 0.9,
+"ratio": 0.21052631578947367
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "Whole Foods Market NYC",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "TRADER JOES 552",
+"sim": 0.21621621621621623,
+"ratio": 0.10810810810810811
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "Trader Joe's",
+"sim": 0.23529411764705882,
+"ratio": 0.17647058823529413
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "SHELL OIL 5521",
+"sim": 0.2222222222222222,
+"ratio": 0.1111111111111111
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.23809523809523808,
+"ratio": 0.14285714285714285
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.30434782608695654,
+"ratio": 0.13043478260869565
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.32558139534883723,
+"ratio": 0.13953488372093023
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "NETFLIX.COM",
+"sim": 0.24242424242424243,
+"ratio": 0.12121212121212122
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.2222222222222222,
+"ratio": 0.12244897959183673
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.42105263157894735,
+"ratio": 0.09302325581395349
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "COSTCO GAS #123",
+"sim": 0.21621621621621623,
+"ratio": 0.10810810810810811
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.13333333333333333,
+"ratio": 0.17391304347826086
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "UBER EATS",
+"sim": 0.1935483870967742,
+"ratio": 0.06451612903225806
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "CHIPOTLE 2231",
+"sim": 0.2857142857142857,
+"ratio": 0.05714285714285714
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.3783783783783784,
+"ratio": 0.10810810810810811
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "PANERA BREAD #44",
+"sim": 0.21052631578947367,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "Panera",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.27450980392156865,
+"ratio": 0.0967741935483871
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "KROGER",
+"sim": 0.21428571428571427,
+"ratio": 0.0
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Whole Foods Market NYC",
+"b": " ",
+"sim": 0.08695652173913043,
+"ratio": 0.08695652173913043
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "a",
+"sim": 0.08695652173913043,
+"ratio": 0.08695652173913043
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "ab",
+"sim": 0.08333333333333333,
+"ratio": 0.08333333333333333
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "abc",
+"sim": 0.16,
+"ratio": 0.08
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.15,
+"ratio": 0.15
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "zzz unknown",
+"sim": 0.12121212121212122,
+"ratio": 0.06060606060606061
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "Investing Transfer",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.18604651162790697,
+"ratio": 0.09302325581395349
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "VENMO",
+"sim": 0.07407407407407407,
+"ratio": 0.07407407407407407
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "MCDONALD'S F1234",
+"sim": 0.23529411764705882,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "McDonalds",
+"sim": 0.25806451612903225,
+"ratio": 0.25806451612903225
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "NOODLES & CO",
+"sim": 0.4117647058823529,
+"ratio": 0.17647058823529413
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "Noodles and Company",
+"sim": 0.43902439024390244,
+"ratio": 0.3902439024390244
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "Spotify USA",
+"sim": 0.24242424242424243,
+"ratio": 0.12121212121212122
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "SPOTIFY",
+"sim": 0.20689655172413793,
+"ratio": 0.13793103448275862
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.21621621621621623,
+"ratio": 0.10256410256410256
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.2564102564102564,
+"ratio": 0.24390243902439024
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.21052631578947367,
+"ratio": 0.1
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.4,
+"ratio": 0.19607843137254902
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "golf galaxy",
+"sim": 0.30303030303030304,
+"ratio": 0.24242424242424243
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.21428571428571427,
+"ratio": 0.11764705882352941
+},
+{
+"a": "Whole Foods Market NYC",
+"b": "café ñoño",
+"sim": 0.20689655172413793,
+"ratio": 0.12903225806451613
+},
+{
+"a": "TRADER JOES 552",
+"b": "WHOLE FOODS #999",
+"sim": 0.1935483870967742,
+"ratio": 0.1935483870967742
+},
+{
+"a": "TRADER JOES 552",
+"b": "Whole Foods Market NYC",
+"sim": 0.16216216216216217,
+"ratio": 0.10810810810810811
+},
+{
+"a": "TRADER JOES 552",
+"b": "TRADER JOES 552",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "TRADER JOES 552",
+"b": "Trader Joe's",
+"sim": 0.9565217391304348,
+"ratio": 0.2222222222222222
+},
+{
+"a": "TRADER JOES 552",
+"b": "SHELL OIL 5521",
+"sim": 0.4827586206896552,
+"ratio": 0.4827586206896552
+},
+{
+"a": "TRADER JOES 552",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.4,
+"ratio": 0.4
+},
+{
+"a": "TRADER JOES 552",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.3076923076923077,
+"ratio": 0.3076923076923077
+},
+{
+"a": "TRADER JOES 552",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.1875,
+"ratio": 0.16666666666666666
+},
+{
+"a": "TRADER JOES 552",
+"b": "NETFLIX.COM",
+"sim": 0.2727272727272727,
+"ratio": 0.15384615384615385
+},
+{
+"a": "TRADER JOES 552",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.16,
+"ratio": 0.09523809523809523
+},
+{
+"a": "TRADER JOES 552",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.3888888888888889,
+"ratio": 0.3888888888888889
+},
+{
+"a": "TRADER JOES 552",
+"b": "COSTCO GAS #123",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "TRADER JOES 552",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.23529411764705882,
+"ratio": 0.2564102564102564
+},
+{
+"a": "TRADER JOES 552",
+"b": "UBER EATS",
+"sim": 0.5,
+"ratio": 0.4166666666666667
+},
+{
+"a": "TRADER JOES 552",
+"b": "CHIPOTLE 2231",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "TRADER JOES 552",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.38461538461538464,
+"ratio": 0.3333333333333333
+},
+{
+"a": "TRADER JOES 552",
+"b": "PANERA BREAD #44",
+"sim": 0.2608695652173913,
+"ratio": 0.25806451612903225
+},
+{
+"a": "TRADER JOES 552",
+"b": "Panera",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "TRADER JOES 552",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2545454545454545,
+"ratio": 0.2545454545454545
+},
+{
+"a": "TRADER JOES 552",
+"b": "KROGER",
+"sim": 0.35294117647058826,
+"ratio": 0.2857142857142857
+},
+{
+"a": "TRADER JOES 552",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "TRADER JOES 552",
+"b": " ",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": "TRADER JOES 552",
+"b": "a",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "TRADER JOES 552",
+"b": "ab",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "TRADER JOES 552",
+"b": "abc",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "TRADER JOES 552",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.06896551724137931,
+"ratio": 0.06060606060606061
+},
+{
+"a": "TRADER JOES 552",
+"b": "zzz unknown",
+"sim": 0.18181818181818182,
+"ratio": 0.07692307692307693
+},
+{
+"a": "TRADER JOES 552",
+"b": "Investing Transfer",
+"sim": 0.3448275862068966,
+"ratio": 0.06060606060606061
+},
+{
+"a": "TRADER JOES 552",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "TRADER JOES 552",
+"b": "VENMO",
+"sim": 0.25,
+"ratio": 0.2
+},
+{
+"a": "TRADER JOES 552",
+"b": "MCDONALD'S F1234",
+"sim": 0.34782608695652173,
+"ratio": 0.3225806451612903
+},
+{
+"a": "TRADER JOES 552",
+"b": "McDonalds",
+"sim": 0.3,
+"ratio": 0.08333333333333333
+},
+{
+"a": "TRADER JOES 552",
+"b": "NOODLES & CO",
+"sim": 0.2962962962962963,
+"ratio": 0.2962962962962963
+},
+{
+"a": "TRADER JOES 552",
+"b": "Noodles and Company",
+"sim": 0.23529411764705882,
+"ratio": 0.11764705882352941
+},
+{
+"a": "TRADER JOES 552",
+"b": "Spotify USA",
+"sim": 0.18181818181818182,
+"ratio": 0.07692307692307693
+},
+{
+"a": "TRADER JOES 552",
+"b": "SPOTIFY",
+"sim": 0.1111111111111111,
+"ratio": 0.09090909090909091
+},
+{
+"a": "TRADER JOES 552",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.23076923076923078,
+"ratio": 0.125
+},
+{
+"a": "TRADER JOES 552",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.23529411764705882,
+"ratio": 0.23529411764705882
+},
+{
+"a": "TRADER JOES 552",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2222222222222222,
+"ratio": 0.18181818181818182
+},
+{
+"a": "TRADER JOES 552",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.11764705882352941,
+"ratio": 0.09090909090909091
+},
+{
+"a": "TRADER JOES 552",
+"b": "golf galaxy",
+"sim": 0.09090909090909091,
+"ratio": 0.07692307692307693
+},
+{
+"a": "TRADER JOES 552",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.37037037037037035,
+"ratio": 0.37037037037037035
+},
+{
+"a": "TRADER JOES 552",
+"b": "café ñoño",
+"sim": 0.3333333333333333,
+"ratio": 0.08333333333333333
+},
+{
+"a": "Trader Joe's",
+"b": "WHOLE FOODS #999",
+"sim": 0.34782608695652173,
+"ratio": 0.07142857142857142
+},
+{
+"a": "Trader Joe's",
+"b": "Whole Foods Market NYC",
+"sim": 0.23529411764705882,
+"ratio": 0.17647058823529413
+},
+{
+"a": "Trader Joe's",
+"b": "TRADER JOES 552",
+"sim": 0.9565217391304348,
+"ratio": 0.2222222222222222
+},
+{
+"a": "Trader Joe's",
+"b": "Trader Joe's",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "Trader Joe's",
+"b": "SHELL OIL 5521",
+"sim": 0.2857142857142857,
+"ratio": 0.07692307692307693
+},
+{
+"a": "Trader Joe's",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.2857142857142857,
+"ratio": 0.0625
+},
+{
+"a": "Trader Joe's",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.3333333333333333,
+"ratio": 0.1111111111111111
+},
+{
+"a": "Trader Joe's",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.18181818181818182,
+"ratio": 0.12121212121212122
+},
+{
+"a": "Trader Joe's",
+"b": "NETFLIX.COM",
+"sim": 0.2608695652173913,
+"ratio": 0.08695652173913043
+},
+{
+"a": "Trader Joe's",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.15384615384615385,
+"ratio": 0.10256410256410256
+},
+{
+"a": "Trader Joe's",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.24242424242424243,
+"ratio": 0.12121212121212122
+},
+{
+"a": "Trader Joe's",
+"b": "COSTCO GAS #123",
+"sim": 0.2727272727272727,
+"ratio": 0.14814814814814814
+},
+{
+"a": "Trader Joe's",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.22857142857142856,
+"ratio": 0.16666666666666666
+},
+{
+"a": "Trader Joe's",
+"b": "UBER EATS",
+"sim": 0.47619047619047616,
+"ratio": 0.09523809523809523
+},
+{
+"a": "Trader Joe's",
+"b": "CHIPOTLE 2231",
+"sim": 0.24,
+"ratio": 0.16
+},
+{
+"a": "Trader Joe's",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.37037037037037035,
+"ratio": 0.14814814814814814
+},
+{
+"a": "Trader Joe's",
+"b": "PANERA BREAD #44",
+"sim": 0.2857142857142857,
+"ratio": 0.07142857142857142
+},
+{
+"a": "Trader Joe's",
+"b": "Panera",
+"sim": 0.2222222222222222,
+"ratio": 0.2222222222222222
+},
+{
+"a": "Trader Joe's",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.24390243902439024,
+"ratio": 0.07692307692307693
+},
+{
+"a": "Trader Joe's",
+"b": "KROGER",
+"sim": 0.3333333333333333,
+"ratio": 0.0
+},
+{
+"a": "Trader Joe's",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Trader Joe's",
+"b": " ",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "Trader Joe's",
+"b": "a",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "Trader Joe's",
+"b": "ab",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "Trader Joe's",
+"b": "abc",
+"sim": 0.13333333333333333,
+"ratio": 0.13333333333333333
+},
+{
+"a": "Trader Joe's",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.06666666666666667,
+"ratio": 0.06666666666666667
+},
+{
+"a": "Trader Joe's",
+"b": "zzz unknown",
+"sim": 0.17391304347826086,
+"ratio": 0.17391304347826086
+},
+{
+"a": "Trader Joe's",
+"b": "Investing Transfer",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "Trader Joe's",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.12121212121212122,
+"ratio": 0.12121212121212122
+},
+{
+"a": "Trader Joe's",
+"b": "VENMO",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "Trader Joe's",
+"b": "MCDONALD'S F1234",
+"sim": 0.3333333333333333,
+"ratio": 0.07142857142857142
+},
+{
+"a": "Trader Joe's",
+"b": "McDonalds",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "Trader Joe's",
+"b": "NOODLES & CO",
+"sim": 0.36363636363636365,
+"ratio": 0.08333333333333333
+},
+{
+"a": "Trader Joe's",
+"b": "Noodles and Company",
+"sim": 0.25806451612903225,
+"ratio": 0.25806451612903225
+},
+{
+"a": "Trader Joe's",
+"b": "Spotify USA",
+"sim": 0.17391304347826086,
+"ratio": 0.08695652173913043
+},
+{
+"a": "Trader Joe's",
+"b": "SPOTIFY",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Trader Joe's",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.2962962962962963,
+"ratio": 0.13793103448275862
+},
+{
+"a": "Trader Joe's",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.20689655172413793,
+"ratio": 0.06451612903225806
+},
+{
+"a": "Trader Joe's",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.21428571428571427,
+"ratio": 0.06666666666666667
+},
+{
+"a": "Trader Joe's",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.11428571428571428,
+"ratio": 0.04878048780487805
+},
+{
+"a": "Trader Joe's",
+"b": "golf galaxy",
+"sim": 0.08695652173913043,
+"ratio": 0.08695652173913043
+},
+{
+"a": "Trader Joe's",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.4444444444444444,
+"ratio": 0.08333333333333333
+},
+{
+"a": "Trader Joe's",
+"b": "café ñoño",
+"sim": 0.42105263157894735,
+"ratio": 0.2857142857142857
+},
+{
+"a": "SHELL OIL 5521",
+"b": "WHOLE FOODS #999",
+"sim": 0.13333333333333333,
+"ratio": 0.13333333333333333
+},
+{
+"a": "SHELL OIL 5521",
+"b": "Whole Foods Market NYC",
+"sim": 0.1935483870967742,
+"ratio": 0.1111111111111111
+},
+{
+"a": "SHELL OIL 5521",
+"b": "TRADER JOES 552",
+"sim": 0.3448275862068966,
+"ratio": 0.3448275862068966
+},
+{
+"a": "SHELL OIL 5521",
+"b": "Trader Joe's",
+"sim": 0.09523809523809523,
+"ratio": 0.07692307692307693
+},
+{
+"a": "SHELL OIL 5521",
+"b": "SHELL OIL 5521",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "SHELL OIL 5521",
+"b": "SHELL OIL 5521 10/05",
+"sim": 1.0,
+"ratio": 0.8235294117647058
+},
+{
+"a": "SHELL OIL 5521",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.21052631578947367,
+"ratio": 0.21052631578947367
+},
+{
+"a": "SHELL OIL 5521",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.13333333333333333,
+"ratio": 0.11428571428571428
+},
+{
+"a": "SHELL OIL 5521",
+"b": "NETFLIX.COM",
+"sim": 0.4,
+"ratio": 0.24
+},
+{
+"a": "SHELL OIL 5521",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.34782608695652173,
+"ratio": 0.1951219512195122
+},
+{
+"a": "SHELL OIL 5521",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.34285714285714286,
+"ratio": 0.34285714285714286
+},
+{
+"a": "SHELL OIL 5521",
+"b": "COSTCO GAS #123",
+"sim": 0.27586206896551724,
+"ratio": 0.27586206896551724
+},
+{
+"a": "SHELL OIL 5521",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.3125,
+"ratio": 0.21052631578947367
+},
+{
+"a": "SHELL OIL 5521",
+"b": "UBER EATS",
+"sim": 0.1111111111111111,
+"ratio": 0.08695652173913043
+},
+{
+"a": "SHELL OIL 5521",
+"b": "CHIPOTLE 2231",
+"sim": 0.37037037037037035,
+"ratio": 0.37037037037037035
+},
+{
+"a": "SHELL OIL 5521",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.4166666666666667,
+"ratio": 0.3448275862068966
+},
+{
+"a": "SHELL OIL 5521",
+"b": "PANERA BREAD #44",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "SHELL OIL 5521",
+"b": "Panera",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2631578947368421,
+"ratio": 0.25925925925925924
+},
+{
+"a": "SHELL OIL 5521",
+"b": "KROGER",
+"sim": 0.13333333333333333,
+"ratio": 0.1
+},
+{
+"a": "SHELL OIL 5521",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521",
+"b": " ",
+"sim": 0.13333333333333333,
+"ratio": 0.13333333333333333
+},
+{
+"a": "SHELL OIL 5521",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.14814814814814814,
+"ratio": 0.125
+},
+{
+"a": "SHELL OIL 5521",
+"b": "zzz unknown",
+"sim": 0.2,
+"ratio": 0.08
+},
+{
+"a": "SHELL OIL 5521",
+"b": "Investing Transfer",
+"sim": 0.14814814814814814,
+"ratio": 0.0625
+},
+{
+"a": "SHELL OIL 5521",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.22857142857142856,
+"ratio": 0.22857142857142856
+},
+{
+"a": "SHELL OIL 5521",
+"b": "VENMO",
+"sim": 0.2857142857142857,
+"ratio": 0.21052631578947367
+},
+{
+"a": "SHELL OIL 5521",
+"b": "MCDONALD'S F1234",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "SHELL OIL 5521",
+"b": "McDonalds",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521",
+"b": "NOODLES & CO",
+"sim": 0.3157894736842105,
+"ratio": 0.23076923076923078
+},
+{
+"a": "SHELL OIL 5521",
+"b": "Noodles and Company",
+"sim": 0.21428571428571427,
+"ratio": 0.12121212121212122
+},
+{
+"a": "SHELL OIL 5521",
+"b": "Spotify USA",
+"sim": 0.2,
+"ratio": 0.16
+},
+{
+"a": "SHELL OIL 5521",
+"b": "SPOTIFY",
+"sim": 0.375,
+"ratio": 0.2857142857142857
+},
+{
+"a": "SHELL OIL 5521",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.08333333333333333,
+"ratio": 0.06451612903225806
+},
+{
+"a": "SHELL OIL 5521",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.15384615384615385,
+"ratio": 0.12121212121212122
+},
+{
+"a": "SHELL OIL 5521",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.16,
+"ratio": 0.125
+},
+{
+"a": "SHELL OIL 5521",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.3125,
+"ratio": 0.27906976744186046
+},
+{
+"a": "SHELL OIL 5521",
+"b": "golf galaxy",
+"sim": 0.2,
+"ratio": 0.08
+},
+{
+"a": "SHELL OIL 5521",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.3076923076923077,
+"ratio": 0.3076923076923077
+},
+{
+"a": "SHELL OIL 5521",
+"b": "café ñoño",
+"sim": 0.25,
+"ratio": 0.08695652173913043
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "WHOLE FOODS #999",
+"sim": 0.1111111111111111,
+"ratio": 0.1111111111111111
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "Whole Foods Market NYC",
+"sim": 0.1935483870967742,
+"ratio": 0.14285714285714285
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "TRADER JOES 552",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "Trader Joe's",
+"sim": 0.09523809523809523,
+"ratio": 0.0625
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "SHELL OIL 5521",
+"sim": 1.0,
+"ratio": 0.8235294117647058
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "SHELL OIL 5521 10/05",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.22727272727272727,
+"ratio": 0.22727272727272727
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.13333333333333333,
+"ratio": 0.0975609756097561
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "NETFLIX.COM",
+"sim": 0.4,
+"ratio": 0.1935483870967742
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.34782608695652173,
+"ratio": 0.1702127659574468
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.32,
+"ratio": 0.2926829268292683
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "COSTCO GAS #123",
+"sim": 0.22857142857142856,
+"ratio": 0.22857142857142856
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.3125,
+"ratio": 0.18181818181818182
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "UBER EATS",
+"sim": 0.1111111111111111,
+"ratio": 0.06896551724137931
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "CHIPOTLE 2231",
+"sim": 0.30303030303030304,
+"ratio": 0.30303030303030304
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.4166666666666667,
+"ratio": 0.2857142857142857
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "PANERA BREAD #44",
+"sim": 0.19047619047619047,
+"ratio": 0.16666666666666666
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "Panera",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "KROGER",
+"sim": 0.13333333333333333,
+"ratio": 0.07692307692307693
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": " ",
+"sim": 0.09523809523809523,
+"ratio": 0.09523809523809523
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.14814814814814814,
+"ratio": 0.10526315789473684
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "zzz unknown",
+"sim": 0.2,
+"ratio": 0.06451612903225806
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "Investing Transfer",
+"sim": 0.14814814814814814,
+"ratio": 0.05263157894736842
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.24390243902439024,
+"ratio": 0.24390243902439024
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "VENMO",
+"sim": 0.2857142857142857,
+"ratio": 0.16
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "MCDONALD'S F1234",
+"sim": 0.19047619047619047,
+"ratio": 0.16666666666666666
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "McDonalds",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "NOODLES & CO",
+"sim": 0.3157894736842105,
+"ratio": 0.1875
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "Noodles and Company",
+"sim": 0.21428571428571427,
+"ratio": 0.10256410256410256
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "Spotify USA",
+"sim": 0.2,
+"ratio": 0.12903225806451613
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "SPOTIFY",
+"sim": 0.375,
+"ratio": 0.2222222222222222
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.08333333333333333,
+"ratio": 0.05405405405405406
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.15384615384615385,
+"ratio": 0.10256410256410256
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.16,
+"ratio": 0.10526315789473684
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.3125,
+"ratio": 0.20408163265306123
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "golf galaxy",
+"sim": 0.2,
+"ratio": 0.06451612903225806
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.26666666666666666,
+"ratio": 0.25
+},
+{
+"a": "SHELL OIL 5521 10/05",
+"b": "café ñoño",
+"sim": 0.25,
+"ratio": 0.06896551724137931
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "WHOLE FOODS #999",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "Whole Foods Market NYC",
+"sim": 0.2608695652173913,
+"ratio": 0.043478260869565216
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "TRADER JOES 552",
+"sim": 0.2564102564102564,
+"ratio": 0.2564102564102564
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "Trader Joe's",
+"sim": 0.2777777777777778,
+"ratio": 0.1111111111111111
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "SHELL OIL 5521",
+"sim": 0.21052631578947367,
+"ratio": 0.21052631578947367
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.22727272727272727,
+"ratio": 0.22727272727272727
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.4444444444444444,
+"ratio": 0.4444444444444444
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "NETFLIX.COM",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.10526315789473684,
+"ratio": 0.0784313725490196
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.26666666666666666,
+"ratio": 0.26666666666666666
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "COSTCO GAS #123",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.1276595744680851,
+"ratio": 0.125
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "UBER EATS",
+"sim": 0.12121212121212122,
+"ratio": 0.12121212121212122
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "CHIPOTLE 2231",
+"sim": 0.32432432432432434,
+"ratio": 0.32432432432432434
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.41025641025641024,
+"ratio": 0.41025641025641024
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "PANERA BREAD #44",
+"sim": 0.3,
+"ratio": 0.3
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "Panera",
+"sim": 0.26666666666666666,
+"ratio": 0.06666666666666667
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.33962264150943394,
+"ratio": 0.28125
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "KROGER",
+"sim": 0.13333333333333333,
+"ratio": 0.13333333333333333
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": " ",
+"sim": 0.08,
+"ratio": 0.08
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "a",
+"sim": 0.08,
+"ratio": 0.0
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "ab",
+"sim": 0.07692307692307693,
+"ratio": 0.0
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "abc",
+"sim": 0.07407407407407407,
+"ratio": 0.0
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.23809523809523808,
+"ratio": 0.23809523809523808
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "zzz unknown",
+"sim": 0.17142857142857143,
+"ratio": 0.05714285714285714
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "Investing Transfer",
+"sim": 0.14285714285714285,
+"ratio": 0.09523809523809523
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.32432432432432434,
+"ratio": 0.2222222222222222
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "VENMO",
+"sim": 0.06896551724137931,
+"ratio": 0.06896551724137931
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "MCDONALD'S F1234",
+"sim": 0.2777777777777778,
+"ratio": 0.2
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "McDonalds",
+"sim": 0.18181818181818182,
+"ratio": 0.06060606060606061
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "NOODLES & CO",
+"sim": 0.11764705882352941,
+"ratio": 0.1111111111111111
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "Noodles and Company",
+"sim": 0.37209302325581395,
+"ratio": 0.046511627906976744
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "Spotify USA",
+"sim": 0.22857142857142856,
+"ratio": 0.05714285714285714
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "SPOTIFY",
+"sim": 0.1935483870967742,
+"ratio": 0.1935483870967742
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.358974358974359,
+"ratio": 0.04878048780487805
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.24390243902439024,
+"ratio": 0.18604651162790697
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.4,
+"ratio": 0.3333333333333333
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.2553191489361702,
+"ratio": 0.22641509433962265
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "golf galaxy",
+"sim": 0.22857142857142856,
+"ratio": 0.05714285714285714
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.3333333333333333,
+"ratio": 0.2222222222222222
+},
+{
+"a": "CAPITAL ONE AUTOPAY PYMT",
+"b": "café ñoño",
+"sim": 0.3870967741935484,
+"ratio": 0.06060606060606061
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "WHOLE FOODS #999",
+"sim": 0.16216216216216217,
+"ratio": 0.16216216216216217
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "Whole Foods Market NYC",
+"sim": 0.23255813953488372,
+"ratio": 0.18604651162790697
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "TRADER JOES 552",
+"sim": 0.2777777777777778,
+"ratio": 0.2777777777777778
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "Trader Joe's",
+"sim": 0.30303030303030304,
+"ratio": 0.06060606060606061
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "SHELL OIL 5521",
+"sim": 0.17142857142857143,
+"ratio": 0.17142857142857143
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.1951219512195122,
+"ratio": 0.1951219512195122
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.4444444444444444,
+"ratio": 0.4444444444444444
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "NETFLIX.COM",
+"sim": 0.25,
+"ratio": 0.0625
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.22857142857142856,
+"ratio": 0.041666666666666664
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "COSTCO GAS #123",
+"sim": 0.1111111111111111,
+"ratio": 0.1111111111111111
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.045454545454545456,
+"ratio": 0.044444444444444446
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "UBER EATS",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "CHIPOTLE 2231",
+"sim": 0.27586206896551724,
+"ratio": 0.17647058823529413
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "PANERA BREAD #44",
+"sim": 0.32432432432432434,
+"ratio": 0.32432432432432434
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "Panera",
+"sim": 0.2962962962962963,
+"ratio": 0.07407407407407407
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.24,
+"ratio": 0.19672131147540983
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "KROGER",
+"sim": 0.07407407407407407,
+"ratio": 0.07407407407407407
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": " ",
+"sim": 0.09090909090909091,
+"ratio": 0.09090909090909091
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "a",
+"sim": 0.09090909090909091,
+"ratio": 0.0
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "ab",
+"sim": 0.08695652173913043,
+"ratio": 0.0
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "abc",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "zzz unknown",
+"sim": 0.125,
+"ratio": 0.0625
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "Investing Transfer",
+"sim": 0.10256410256410256,
+"ratio": 0.10256410256410256
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.5294117647058824,
+"ratio": 0.47619047619047616
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "VENMO",
+"sim": 0.23076923076923078,
+"ratio": 0.23076923076923078
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "MCDONALD'S F1234",
+"sim": 0.18181818181818182,
+"ratio": 0.10810810810810811
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "McDonalds",
+"sim": 0.06666666666666667,
+"ratio": 0.06666666666666667
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "NOODLES & CO",
+"sim": 0.24242424242424243,
+"ratio": 0.24242424242424243
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "Noodles and Company",
+"sim": 0.25,
+"ratio": 0.15
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "Spotify USA",
+"sim": 0.0625,
+"ratio": 0.0625
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "SPOTIFY",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.3333333333333333,
+"ratio": 0.10526315789473684
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.3157894736842105,
+"ratio": 0.3
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.4864864864864865,
+"ratio": 0.358974358974359
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.2727272727272727,
+"ratio": 0.24
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "golf galaxy",
+"sim": 0.1875,
+"ratio": 0.0625
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.2222222222222222,
+"ratio": 0.18181818181818182
+},
+{
+"a": "AMEX EPAYMENT ACH PMT",
+"b": "café ñoño",
+"sim": 0.21428571428571427,
+"ratio": 0.06666666666666667
+},
+{
+"a": "NETFLIX.COM",
+"b": "WHOLE FOODS #999",
+"sim": 0.2727272727272727,
+"ratio": 0.2222222222222222
+},
+{
+"a": "NETFLIX.COM",
+"b": "Whole Foods Market NYC",
+"sim": 0.24242424242424243,
+"ratio": 0.12121212121212122
+},
+{
+"a": "NETFLIX.COM",
+"b": "TRADER JOES 552",
+"sim": 0.2727272727272727,
+"ratio": 0.15384615384615385
+},
+{
+"a": "NETFLIX.COM",
+"b": "Trader Joe's",
+"sim": 0.2608695652173913,
+"ratio": 0.08695652173913043
+},
+{
+"a": "NETFLIX.COM",
+"b": "SHELL OIL 5521",
+"sim": 0.3,
+"ratio": 0.24
+},
+{
+"a": "NETFLIX.COM",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.3,
+"ratio": 0.1935483870967742
+},
+{
+"a": "NETFLIX.COM",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "NETFLIX.COM",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.3125,
+"ratio": 0.25
+},
+{
+"a": "NETFLIX.COM",
+"b": "NETFLIX.COM",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "NETFLIX.COM",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.9,
+"ratio": 0.5789473684210527
+},
+{
+"a": "NETFLIX.COM",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.14814814814814814,
+"ratio": 0.125
+},
+{
+"a": "NETFLIX.COM",
+"b": "COSTCO GAS #123",
+"sim": 0.19047619047619047,
+"ratio": 0.15384615384615385
+},
+{
+"a": "NETFLIX.COM",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.45,
+"ratio": 0.34285714285714286
+},
+{
+"a": "NETFLIX.COM",
+"b": "UBER EATS",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "NETFLIX.COM",
+"b": "CHIPOTLE 2231",
+"sim": 0.10526315789473684,
+"ratio": 0.08333333333333333
+},
+{
+"a": "NETFLIX.COM",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "NETFLIX.COM",
+"b": "PANERA BREAD #44",
+"sim": 0.2608695652173913,
+"ratio": 0.14814814814814814
+},
+{
+"a": "NETFLIX.COM",
+"b": "Panera",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.1,
+"ratio": 0.0784313725490196
+},
+{
+"a": "NETFLIX.COM",
+"b": "KROGER",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": "NETFLIX.COM",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM",
+"b": "abc",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.20689655172413793,
+"ratio": 0.20689655172413793
+},
+{
+"a": "NETFLIX.COM",
+"b": "zzz unknown",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM",
+"b": "Investing Transfer",
+"sim": 0.27586206896551724,
+"ratio": 0.06896551724137931
+},
+{
+"a": "NETFLIX.COM",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.25,
+"ratio": 0.1875
+},
+{
+"a": "NETFLIX.COM",
+"b": "VENMO",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "NETFLIX.COM",
+"b": "MCDONALD'S F1234",
+"sim": 0.17391304347826086,
+"ratio": 0.14814814814814814
+},
+{
+"a": "NETFLIX.COM",
+"b": "McDonalds",
+"sim": 0.2,
+"ratio": 0.1
+},
+{
+"a": "NETFLIX.COM",
+"b": "NOODLES & CO",
+"sim": 0.47619047619047616,
+"ratio": 0.34782608695652173
+},
+{
+"a": "NETFLIX.COM",
+"b": "Noodles and Company",
+"sim": 0.4,
+"ratio": 0.13333333333333333
+},
+{
+"a": "NETFLIX.COM",
+"b": "Spotify USA",
+"sim": 0.2727272727272727,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM",
+"b": "SPOTIFY",
+"sim": 0.2222222222222222,
+"ratio": 0.2222222222222222
+},
+{
+"a": "NETFLIX.COM",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.45,
+"ratio": 0.07142857142857142
+},
+{
+"a": "NETFLIX.COM",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.21428571428571427,
+"ratio": 0.13333333333333333
+},
+{
+"a": "NETFLIX.COM",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2222222222222222,
+"ratio": 0.13793103448275862
+},
+{
+"a": "NETFLIX.COM",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.11764705882352941,
+"ratio": 0.05
+},
+{
+"a": "NETFLIX.COM",
+"b": "golf galaxy",
+"sim": 0.2727272727272727,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.35294117647058826,
+"ratio": 0.17391304347826086
+},
+{
+"a": "NETFLIX.COM",
+"b": "café ñoño",
+"sim": 0.3333333333333333,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "WHOLE FOODS #999",
+"sim": 0.24,
+"ratio": 0.23255813953488372
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "Whole Foods Market NYC",
+"sim": 0.2222222222222222,
+"ratio": 0.08163265306122448
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "TRADER JOES 552",
+"sim": 0.24,
+"ratio": 0.23809523809523808
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "Trader Joe's",
+"sim": 0.3076923076923077,
+"ratio": 0.10256410256410256
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "SHELL OIL 5521",
+"sim": 0.2926829268292683,
+"ratio": 0.2926829268292683
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.2978723404255319,
+"ratio": 0.2978723404255319
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.2631578947368421,
+"ratio": 0.19607843137254902
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.2857142857142857,
+"ratio": 0.16666666666666666
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "NETFLIX.COM",
+"sim": 0.9,
+"ratio": 0.5789473684210527
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.26666666666666666,
+"ratio": 0.20833333333333334
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "COSTCO GAS #123",
+"sim": 0.3333333333333333,
+"ratio": 0.23809523809523808
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.3783783783783784,
+"ratio": 0.23529411764705882
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "UBER EATS",
+"sim": 0.17391304347826086,
+"ratio": 0.1111111111111111
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "CHIPOTLE 2231",
+"sim": 0.15,
+"ratio": 0.15
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.13793103448275862,
+"ratio": 0.09523809523809523
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "PANERA BREAD #44",
+"sim": 0.3076923076923077,
+"ratio": 0.18604651162790697
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "Panera",
+"sim": 0.3,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.14925373134328357,
+"ratio": 0.14925373134328357
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "KROGER",
+"sim": 0.1,
+"ratio": 0.06060606060606061
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": " ",
+"sim": 0.07142857142857142,
+"ratio": 0.07142857142857142
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "a",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "ab",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "abc",
+"sim": 0.11764705882352941,
+"ratio": 0.0
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.1875,
+"ratio": 0.13333333333333333
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "zzz unknown",
+"sim": 0.16,
+"ratio": 0.05263157894736842
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "Investing Transfer",
+"sim": 0.25,
+"ratio": 0.044444444444444446
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "VENMO",
+"sim": 0.21052631578947367,
+"ratio": 0.125
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "MCDONALD'S F1234",
+"sim": 0.18604651162790697,
+"ratio": 0.18604651162790697
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "McDonalds",
+"sim": 0.17391304347826086,
+"ratio": 0.05555555555555555
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "NOODLES & CO",
+"sim": 0.4166666666666667,
+"ratio": 0.20512820512820512
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "Noodles and Company",
+"sim": 0.42424242424242425,
+"ratio": 0.17391304347826086
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "Spotify USA",
+"sim": 0.32,
+"ratio": 0.10526315789473684
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "SPOTIFY",
+"sim": 0.19047619047619047,
+"ratio": 0.11764705882352941
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.41379310344827586,
+"ratio": 0.09090909090909091
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.25806451612903225,
+"ratio": 0.17391304347826086
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.26666666666666666,
+"ratio": 0.17777777777777778
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.10810810810810811,
+"ratio": 0.07142857142857142
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "golf galaxy",
+"sim": 0.24,
+"ratio": 0.05263157894736842
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.4,
+"ratio": 0.2564102564102564
+},
+{
+"a": "NETFLIX.COM 866-579-7172 CA",
+"b": "café ñoño",
+"sim": 0.19047619047619047,
+"ratio": 0.05555555555555555
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "WHOLE FOODS #999",
+"sim": 0.4444444444444444,
+"ratio": 0.43243243243243246
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "Whole Foods Market NYC",
+"sim": 0.42105263157894735,
+"ratio": 0.046511627906976744
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "TRADER JOES 552",
+"sim": 0.2777777777777778,
+"ratio": 0.2777777777777778
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "Trader Joe's",
+"sim": 0.14285714285714285,
+"ratio": 0.12121212121212122
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "SHELL OIL 5521",
+"sim": 0.17142857142857143,
+"ratio": 0.17142857142857143
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.1951219512195122,
+"ratio": 0.1951219512195122
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.26666666666666666,
+"ratio": 0.26666666666666666
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.10810810810810811,
+"ratio": 0.09523809523809523
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "NETFLIX.COM",
+"sim": 0.14814814814814814,
+"ratio": 0.125
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.26666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "COSTCO WHOLESALE #123",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "COSTCO GAS #123",
+"sim": 0.7222222222222222,
+"ratio": 0.7222222222222222
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.10256410256410256,
+"ratio": 0.08888888888888889
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "UBER EATS",
+"sim": 0.08,
+"ratio": 0.06666666666666667
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "CHIPOTLE 2231",
+"sim": 0.47058823529411764,
+"ratio": 0.47058823529411764
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.45161290322580644,
+"ratio": 0.3333333333333333
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "PANERA BREAD #44",
+"sim": 0.2702702702702703,
+"ratio": 0.2702702702702703
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "Panera",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.3111111111111111,
+"ratio": 0.29508196721311475
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "KROGER",
+"sim": 0.18181818181818182,
+"ratio": 0.14814814814814814
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": " ",
+"sim": 0.09090909090909091,
+"ratio": 0.09090909090909091
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "a",
+"sim": 0.11764705882352941,
+"ratio": 0.0
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "ab",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "abc",
+"sim": 0.10526315789473684,
+"ratio": 0.0
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.11764705882352941,
+"ratio": 0.10256410256410256
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "zzz unknown",
+"sim": 0.14814814814814814,
+"ratio": 0.0625
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "Investing Transfer",
+"sim": 0.23529411764705882,
+"ratio": 0.05128205128205128
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "VENMO",
+"sim": 0.09523809523809523,
+"ratio": 0.07692307692307693
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "MCDONALD'S F1234",
+"sim": 0.43243243243243246,
+"ratio": 0.43243243243243246
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "McDonalds",
+"sim": 0.32,
+"ratio": 0.0
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "NOODLES & CO",
+"sim": 0.38461538461538464,
+"ratio": 0.36363636363636365
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "Noodles and Company",
+"sim": 0.35,
+"ratio": 0.05
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "Spotify USA",
+"sim": 0.37037037037037035,
+"ratio": 0.25
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "SPOTIFY",
+"sim": 0.17391304347826086,
+"ratio": 0.14285714285714285
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.25806451612903225,
+"ratio": 0.05263157894736842
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.18181818181818182,
+"ratio": 0.1
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.3076923076923077,
+"ratio": 0.3076923076923077
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.28,
+"ratio": 0.28
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "golf galaxy",
+"sim": 0.2962962962962963,
+"ratio": 0.0625
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.30303030303030304,
+"ratio": 0.30303030303030304
+},
+{
+"a": "COSTCO WHOLESALE #123",
+"b": "café ñoño",
+"sim": 0.34782608695652173,
+"ratio": 0.06666666666666667
+},
+{
+"a": "COSTCO GAS #123",
+"b": "WHOLE FOODS #999",
+"sim": 0.3225806451612903,
+"ratio": 0.3225806451612903
+},
+{
+"a": "COSTCO GAS #123",
+"b": "Whole Foods Market NYC",
+"sim": 0.21621621621621623,
+"ratio": 0.05405405405405406
+},
+{
+"a": "COSTCO GAS #123",
+"b": "TRADER JOES 552",
+"sim": 0.26666666666666666,
+"ratio": 0.26666666666666666
+},
+{
+"a": "COSTCO GAS #123",
+"b": "Trader Joe's",
+"sim": 0.18181818181818182,
+"ratio": 0.14814814814814814
+},
+{
+"a": "COSTCO GAS #123",
+"b": "SHELL OIL 5521",
+"sim": 0.20689655172413793,
+"ratio": 0.20689655172413793
+},
+{
+"a": "COSTCO GAS #123",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.22857142857142856,
+"ratio": 0.22857142857142856
+},
+{
+"a": "COSTCO GAS #123",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.29411764705882354,
+"ratio": 0.2564102564102564
+},
+{
+"a": "COSTCO GAS #123",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.12903225806451613,
+"ratio": 0.1111111111111111
+},
+{
+"a": "COSTCO GAS #123",
+"b": "NETFLIX.COM",
+"sim": 0.19047619047619047,
+"ratio": 0.15384615384615385
+},
+{
+"a": "COSTCO GAS #123",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.3333333333333333,
+"ratio": 0.19047619047619047
+},
+{
+"a": "COSTCO GAS #123",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.7222222222222222,
+"ratio": 0.7222222222222222
+},
+{
+"a": "COSTCO GAS #123",
+"b": "COSTCO GAS #123",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "COSTCO GAS #123",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.12121212121212122,
+"ratio": 0.10256410256410256
+},
+{
+"a": "COSTCO GAS #123",
+"b": "UBER EATS",
+"sim": 0.10526315789473684,
+"ratio": 0.08333333333333333
+},
+{
+"a": "COSTCO GAS #123",
+"b": "CHIPOTLE 2231",
+"sim": 0.42857142857142855,
+"ratio": 0.42857142857142855
+},
+{
+"a": "COSTCO GAS #123",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.32,
+"ratio": 0.26666666666666666
+},
+{
+"a": "COSTCO GAS #123",
+"b": "PANERA BREAD #44",
+"sim": 0.25806451612903225,
+"ratio": 0.25806451612903225
+},
+{
+"a": "COSTCO GAS #123",
+"b": "Panera",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "COSTCO GAS #123",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.21818181818181817,
+"ratio": 0.21818181818181817
+},
+{
+"a": "COSTCO GAS #123",
+"b": "KROGER",
+"sim": 0.25,
+"ratio": 0.19047619047619047
+},
+{
+"a": "COSTCO GAS #123",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "COSTCO GAS #123",
+"b": " ",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": "COSTCO GAS #123",
+"b": "a",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "COSTCO GAS #123",
+"b": "ab",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "COSTCO GAS #123",
+"b": "abc",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "COSTCO GAS #123",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.14285714285714285,
+"ratio": 0.12121212121212122
+},
+{
+"a": "COSTCO GAS #123",
+"b": "zzz unknown",
+"sim": 0.09523809523809523,
+"ratio": 0.07692307692307693
+},
+{
+"a": "COSTCO GAS #123",
+"b": "Investing Transfer",
+"sim": 0.35714285714285715,
+"ratio": 0.06060606060606061
+},
+{
+"a": "COSTCO GAS #123",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.3888888888888889,
+"ratio": 0.3888888888888889
+},
+{
+"a": "COSTCO GAS #123",
+"b": "VENMO",
+"sim": 0.13333333333333333,
+"ratio": 0.1
+},
+{
+"a": "COSTCO GAS #123",
+"b": "MCDONALD'S F1234",
+"sim": 0.5161290322580645,
+"ratio": 0.5161290322580645
+},
+{
+"a": "COSTCO GAS #123",
+"b": "McDonalds",
+"sim": 0.3157894736842105,
+"ratio": 0.0
+},
+{
+"a": "COSTCO GAS #123",
+"b": "NOODLES & CO",
+"sim": 0.2,
+"ratio": 0.14814814814814814
+},
+{
+"a": "COSTCO GAS #123",
+"b": "Noodles and Company",
+"sim": 0.20689655172413793,
+"ratio": 0.058823529411764705
+},
+{
+"a": "COSTCO GAS #123",
+"b": "Spotify USA",
+"sim": 0.2857142857142857,
+"ratio": 0.23076923076923078
+},
+{
+"a": "COSTCO GAS #123",
+"b": "SPOTIFY",
+"sim": 0.23529411764705882,
+"ratio": 0.18181818181818182
+},
+{
+"a": "COSTCO GAS #123",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.32,
+"ratio": 0.0625
+},
+{
+"a": "COSTCO GAS #123",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.2222222222222222,
+"ratio": 0.11764705882352941
+},
+{
+"a": "COSTCO GAS #123",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.30303030303030304,
+"ratio": 0.30303030303030304
+},
+{
+"a": "COSTCO GAS #123",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.3181818181818182,
+"ratio": 0.3181818181818182
+},
+{
+"a": "COSTCO GAS #123",
+"b": "golf galaxy",
+"sim": 0.38095238095238093,
+"ratio": 0.07692307692307693
+},
+{
+"a": "COSTCO GAS #123",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.37037037037037035,
+"ratio": 0.37037037037037035
+},
+{
+"a": "COSTCO GAS #123",
+"b": "café ñoño",
+"sim": 0.35294117647058826,
+"ratio": 0.08333333333333333
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "WHOLE FOODS #999",
+"sim": 0.17647058823529413,
+"ratio": 0.1
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "Whole Foods Market NYC",
+"sim": 0.17777777777777778,
+"ratio": 0.17391304347826086
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "TRADER JOES 552",
+"sim": 0.23529411764705882,
+"ratio": 0.2564102564102564
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "Trader Joe's",
+"sim": 0.22857142857142856,
+"ratio": 0.16666666666666666
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "SHELL OIL 5521",
+"sim": 0.3125,
+"ratio": 0.21052631578947367
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.3125,
+"ratio": 0.18181818181818182
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.1276595744680851,
+"ratio": 0.125
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.22727272727272727,
+"ratio": 0.17777777777777778
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "NETFLIX.COM",
+"sim": 0.45,
+"ratio": 0.34285714285714286
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.3783783783783784,
+"ratio": 0.23529411764705882
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.10256410256410256,
+"ratio": 0.08888888888888889
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "COSTCO GAS #123",
+"sim": 0.12121212121212122,
+"ratio": 0.10256410256410256
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "UBER EATS",
+"sim": 0.45,
+"ratio": 0.24242424242424243
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "CHIPOTLE 2231",
+"sim": 0.1935483870967742,
+"ratio": 0.16216216216216217
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.21052631578947367,
+"ratio": 0.20512820512820512
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "PANERA BREAD #44",
+"sim": 0.2857142857142857,
+"ratio": 0.15
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "Panera",
+"sim": 0.13793103448275862,
+"ratio": 0.13333333333333333
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.125,
+"ratio": 0.25
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "KROGER",
+"sim": 0.13793103448275862,
+"ratio": 0.2
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": " ",
+"sim": 0.08,
+"ratio": 0.08
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "ab",
+"sim": 0.08,
+"ratio": 0.07692307692307693
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "abc",
+"sim": 0.15384615384615385,
+"ratio": 0.07407407407407407
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.1951219512195122,
+"ratio": 0.14285714285714285
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "zzz unknown",
+"sim": 0.17647058823529413,
+"ratio": 0.05714285714285714
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "Investing Transfer",
+"sim": 0.2926829268292683,
+"ratio": 0.09523809523809523
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.17777777777777778,
+"ratio": 0.13333333333333333
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "VENMO",
+"sim": 0.14285714285714285,
+"ratio": 0.13793103448275862
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "MCDONALD'S F1234",
+"sim": 0.11428571428571428,
+"ratio": 0.05
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "McDonalds",
+"sim": 0.0625,
+"ratio": 0.06060606060606061
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "NOODLES & CO",
+"sim": 0.2777777777777778,
+"ratio": 0.2222222222222222
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "Noodles and Company",
+"sim": 0.2857142857142857,
+"ratio": 0.18604651162790697
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "Spotify USA",
+"sim": 0.23529411764705882,
+"ratio": 0.05714285714285714
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "SPOTIFY",
+"sim": 0.13333333333333333,
+"ratio": 0.12903225806451613
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.225,
+"ratio": 0.0975609756097561
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.3,
+"ratio": 0.13953488372093023
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.3076923076923077,
+"ratio": 0.23809523809523808
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.13043478260869565,
+"ratio": 0.11320754716981132
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "golf galaxy",
+"sim": 0.11764705882352941,
+"ratio": 0.05714285714285714
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.20689655172413793,
+"ratio": 0.1111111111111111
+},
+{
+"a": "Uber *TRIP HELP.UBER.COM",
+"b": "café ñoño",
+"sim": 0.2,
+"ratio": 0.06060606060606061
+},
+{
+"a": "UBER EATS",
+"b": "WHOLE FOODS #999",
+"sim": 0.3,
+"ratio": 0.24
+},
+{
+"a": "UBER EATS",
+"b": "Whole Foods Market NYC",
+"sim": 0.1935483870967742,
+"ratio": 0.06451612903225806
+},
+{
+"a": "UBER EATS",
+"b": "TRADER JOES 552",
+"sim": 0.5,
+"ratio": 0.4166666666666667
+},
+{
+"a": "UBER EATS",
+"b": "Trader Joe's",
+"sim": 0.47619047619047616,
+"ratio": 0.09523809523809523
+},
+{
+"a": "UBER EATS",
+"b": "SHELL OIL 5521",
+"sim": 0.2222222222222222,
+"ratio": 0.17391304347826086
+},
+{
+"a": "UBER EATS",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.2222222222222222,
+"ratio": 0.13793103448275862
+},
+{
+"a": "UBER EATS",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.18181818181818182,
+"ratio": 0.18181818181818182
+},
+{
+"a": "UBER EATS",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "UBER EATS",
+"b": "NETFLIX.COM",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "UBER EATS",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.2608695652173913,
+"ratio": 0.16666666666666666
+},
+{
+"a": "UBER EATS",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.16,
+"ratio": 0.13333333333333333
+},
+{
+"a": "UBER EATS",
+"b": "COSTCO GAS #123",
+"sim": 0.3157894736842105,
+"ratio": 0.25
+},
+{
+"a": "UBER EATS",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.45,
+"ratio": 0.24242424242424243
+},
+{
+"a": "UBER EATS",
+"b": "UBER EATS",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "UBER EATS",
+"b": "CHIPOTLE 2231",
+"sim": 0.18181818181818182,
+"ratio": 0.18181818181818182
+},
+{
+"a": "UBER EATS",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "UBER EATS",
+"b": "PANERA BREAD #44",
+"sim": 0.47619047619047616,
+"ratio": 0.4
+},
+{
+"a": "UBER EATS",
+"b": "Panera",
+"sim": 0.4,
+"ratio": 0.0
+},
+{
+"a": "UBER EATS",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.16326530612244897,
+"ratio": 0.16326530612244897
+},
+{
+"a": "UBER EATS",
+"b": "KROGER",
+"sim": 0.26666666666666666,
+"ratio": 0.26666666666666666
+},
+{
+"a": "UBER EATS",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "UBER EATS",
+"b": " ",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "UBER EATS",
+"b": "a",
+"sim": 0.2,
+"ratio": 0.0
+},
+{
+"a": "UBER EATS",
+"b": "ab",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "UBER EATS",
+"b": "abc",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "UBER EATS",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.2222222222222222,
+"ratio": 0.2222222222222222
+},
+{
+"a": "UBER EATS",
+"b": "zzz unknown",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "UBER EATS",
+"b": "Investing Transfer",
+"sim": 0.14814814814814814,
+"ratio": 0.14814814814814814
+},
+{
+"a": "UBER EATS",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.36363636363636365,
+"ratio": 0.26666666666666666
+},
+{
+"a": "UBER EATS",
+"b": "VENMO",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "UBER EATS",
+"b": "MCDONALD'S F1234",
+"sim": 0.19047619047619047,
+"ratio": 0.08
+},
+{
+"a": "UBER EATS",
+"b": "McDonalds",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "UBER EATS",
+"b": "NOODLES & CO",
+"sim": 0.21052631578947367,
+"ratio": 0.19047619047619047
+},
+{
+"a": "UBER EATS",
+"b": "Noodles and Company",
+"sim": 0.21428571428571427,
+"ratio": 0.07142857142857142
+},
+{
+"a": "UBER EATS",
+"b": "Spotify USA",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "UBER EATS",
+"b": "SPOTIFY",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": "UBER EATS",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.08333333333333333,
+"ratio": 0.07692307692307693
+},
+{
+"a": "UBER EATS",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.15384615384615385,
+"ratio": 0.14285714285714285
+},
+{
+"a": "UBER EATS",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.08,
+"ratio": 0.07407407407407407
+},
+{
+"a": "UBER EATS",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.1875,
+"ratio": 0.15789473684210525
+},
+{
+"a": "UBER EATS",
+"b": "golf galaxy",
+"sim": 0.2,
+"ratio": 0.1
+},
+{
+"a": "UBER EATS",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.13333333333333333,
+"ratio": 0.09523809523809523
+},
+{
+"a": "UBER EATS",
+"b": "café ñoño",
+"sim": 0.125,
+"ratio": 0.1111111111111111
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "WHOLE FOODS #999",
+"sim": 0.42105263157894735,
+"ratio": 0.3448275862068966
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "Whole Foods Market NYC",
+"sim": 0.2857142857142857,
+"ratio": 0.05714285714285714
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "TRADER JOES 552",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "Trader Joe's",
+"sim": 0.2,
+"ratio": 0.16
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "SHELL OIL 5521",
+"sim": 0.4444444444444444,
+"ratio": 0.4444444444444444
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.36363636363636365,
+"ratio": 0.36363636363636365
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.2702702702702703,
+"ratio": 0.2702702702702703
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.27586206896551724,
+"ratio": 0.23529411764705882
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "NETFLIX.COM",
+"sim": 0.21052631578947367,
+"ratio": 0.16666666666666666
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.47058823529411764,
+"ratio": 0.47058823529411764
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "COSTCO GAS #123",
+"sim": 0.42857142857142855,
+"ratio": 0.42857142857142855
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.1935483870967742,
+"ratio": 0.16216216216216217
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "UBER EATS",
+"sim": 0.11764705882352941,
+"ratio": 0.09090909090909091
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "CHIPOTLE 2231",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.9,
+"ratio": 0.6428571428571429
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "PANERA BREAD #44",
+"sim": 0.20689655172413793,
+"ratio": 0.20689655172413793
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "Panera",
+"sim": 0.2857142857142857,
+"ratio": 0.10526315789473684
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2702702702702703,
+"ratio": 0.18867924528301888
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "KROGER",
+"sim": 0.2857142857142857,
+"ratio": 0.21052631578947367
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE 2231",
+"b": " ",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "abc",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.15384615384615385,
+"ratio": 0.12903225806451613
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "zzz unknown",
+"sim": 0.10526315789473684,
+"ratio": 0.08333333333333333
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "Investing Transfer",
+"sim": 0.23076923076923078,
+"ratio": 0.12903225806451613
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.29411764705882354,
+"ratio": 0.29411764705882354
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "VENMO",
+"sim": 0.15384615384615385,
+"ratio": 0.1111111111111111
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "MCDONALD'S F1234",
+"sim": 0.41379310344827586,
+"ratio": 0.41379310344827586
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "McDonalds",
+"sim": 0.35294117647058826,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "NOODLES & CO",
+"sim": 0.3333333333333333,
+"ratio": 0.32
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "Noodles and Company",
+"sim": 0.25,
+"ratio": 0.0625
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "Spotify USA",
+"sim": 0.3333333333333333,
+"ratio": 0.08333333333333333
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "SPOTIFY",
+"sim": 0.4,
+"ratio": 0.3
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.17391304347826086,
+"ratio": 0.06666666666666667
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.08,
+"ratio": 0.0625
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.25806451612903225,
+"ratio": 0.25806451612903225
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.19047619047619047,
+"ratio": 0.19047619047619047
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "golf galaxy",
+"sim": 0.25,
+"ratio": 0.08333333333333333
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.24,
+"ratio": 0.24
+},
+{
+"a": "CHIPOTLE 2231",
+"b": "café ñoño",
+"sim": 0.26666666666666666,
+"ratio": 0.09090909090909091
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "WHOLE FOODS #999",
+"sim": 0.46153846153846156,
+"ratio": 0.3870967741935484
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "Whole Foods Market NYC",
+"sim": 0.3783783783783784,
+"ratio": 0.05405405405405406
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "TRADER JOES 552",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "Trader Joe's",
+"sim": 0.2222222222222222,
+"ratio": 0.14814814814814814
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "SHELL OIL 5521",
+"sim": 0.4166666666666667,
+"ratio": 0.3448275862068966
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.4166666666666667,
+"ratio": 0.2857142857142857
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.41025641025641024,
+"ratio": 0.41025641025641024
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.2222222222222222,
+"ratio": 0.2222222222222222
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "NETFLIX.COM",
+"sim": 0.23076923076923078,
+"ratio": 0.23076923076923078
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.20689655172413793,
+"ratio": 0.14285714285714285
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.45161290322580644,
+"ratio": 0.3333333333333333
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "COSTCO GAS #123",
+"sim": 0.32,
+"ratio": 0.26666666666666666
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.15789473684210525,
+"ratio": 0.15384615384615385
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "UBER EATS",
+"sim": 0.08333333333333333,
+"ratio": 0.08333333333333333
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "CHIPOTLE 2231",
+"sim": 0.9,
+"ratio": 0.6428571428571429
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "CHIPOTLE ONLINE",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "PANERA BREAD #44",
+"sim": 0.2222222222222222,
+"ratio": 0.1935483870967742
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "Panera",
+"sim": 0.2857142857142857,
+"ratio": 0.09523809523809523
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.36363636363636365,
+"ratio": 0.2909090909090909
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "KROGER",
+"sim": 0.19047619047619047,
+"ratio": 0.19047619047619047
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": " ",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "abc",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.18181818181818182,
+"ratio": 0.18181818181818182
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "zzz unknown",
+"sim": 0.15384615384615385,
+"ratio": 0.07692307692307693
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "Investing Transfer",
+"sim": 0.18181818181818182,
+"ratio": 0.12121212121212122
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "VENMO",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "MCDONALD'S F1234",
+"sim": 0.2962962962962963,
+"ratio": 0.25806451612903225
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "McDonalds",
+"sim": 0.3333333333333333,
+"ratio": 0.0
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "NOODLES & CO",
+"sim": 0.4,
+"ratio": 0.37037037037037035
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "Noodles and Company",
+"sim": 0.35294117647058826,
+"ratio": 0.058823529411764705
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "Spotify USA",
+"sim": 0.3076923076923077,
+"ratio": 0.07692307692307693
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "SPOTIFY",
+"sim": 0.36363636363636365,
+"ratio": 0.36363636363636365
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.13333333333333333,
+"ratio": 0.0625
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.0625,
+"ratio": 0.058823529411764705
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.24242424242424243,
+"ratio": 0.24242424242424243
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.3157894736842105,
+"ratio": 0.2727272727272727
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "golf galaxy",
+"sim": 0.3076923076923077,
+"ratio": 0.07692307692307693
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.19047619047619047,
+"ratio": 0.14814814814814814
+},
+{
+"a": "CHIPOTLE ONLINE",
+"b": "café ñoño",
+"sim": 0.2727272727272727,
+"ratio": 0.08333333333333333
+},
+{
+"a": "PANERA BREAD #44",
+"b": "WHOLE FOODS #999",
+"sim": 0.3125,
+"ratio": 0.3125
+},
+{
+"a": "PANERA BREAD #44",
+"b": "Whole Foods Market NYC",
+"sim": 0.11764705882352941,
+"ratio": 0.05263157894736842
+},
+{
+"a": "PANERA BREAD #44",
+"b": "TRADER JOES 552",
+"sim": 0.43478260869565216,
+"ratio": 0.3870967741935484
+},
+{
+"a": "PANERA BREAD #44",
+"b": "Trader Joe's",
+"sim": 0.4166666666666667,
+"ratio": 0.07142857142857142
+},
+{
+"a": "PANERA BREAD #44",
+"b": "SHELL OIL 5521",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "PANERA BREAD #44",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.19047619047619047,
+"ratio": 0.16666666666666666
+},
+{
+"a": "PANERA BREAD #44",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.16666666666666666,
+"ratio": 0.15
+},
+{
+"a": "PANERA BREAD #44",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.30303030303030304,
+"ratio": 0.2702702702702703
+},
+{
+"a": "PANERA BREAD #44",
+"b": "NETFLIX.COM",
+"sim": 0.2608695652173913,
+"ratio": 0.14814814814814814
+},
+{
+"a": "PANERA BREAD #44",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.23076923076923078,
+"ratio": 0.13953488372093023
+},
+{
+"a": "PANERA BREAD #44",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.21621621621621623,
+"ratio": 0.21621621621621623
+},
+{
+"a": "PANERA BREAD #44",
+"b": "COSTCO GAS #123",
+"sim": 0.1935483870967742,
+"ratio": 0.1935483870967742
+},
+{
+"a": "PANERA BREAD #44",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.2857142857142857,
+"ratio": 0.15
+},
+{
+"a": "PANERA BREAD #44",
+"b": "UBER EATS",
+"sim": 0.47619047619047616,
+"ratio": 0.4
+},
+{
+"a": "PANERA BREAD #44",
+"b": "CHIPOTLE 2231",
+"sim": 0.20689655172413793,
+"ratio": 0.20689655172413793
+},
+{
+"a": "PANERA BREAD #44",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.2222222222222222,
+"ratio": 0.1935483870967742
+},
+{
+"a": "PANERA BREAD #44",
+"b": "PANERA BREAD #44",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "PANERA BREAD #44",
+"b": "Panera",
+"sim": 0.9,
+"ratio": 0.09090909090909091
+},
+{
+"a": "PANERA BREAD #44",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.24390243902439024,
+"ratio": 0.21428571428571427
+},
+{
+"a": "PANERA BREAD #44",
+"b": "KROGER",
+"sim": 0.2222222222222222,
+"ratio": 0.18181818181818182
+},
+{
+"a": "PANERA BREAD #44",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "PANERA BREAD #44",
+"b": " ",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": "PANERA BREAD #44",
+"b": "a",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "PANERA BREAD #44",
+"b": "ab",
+"sim": 0.2857142857142857,
+"ratio": 0.0
+},
+{
+"a": "PANERA BREAD #44",
+"b": "abc",
+"sim": 0.26666666666666666,
+"ratio": 0.0
+},
+{
+"a": "PANERA BREAD #44",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.2,
+"ratio": 0.17647058823529413
+},
+{
+"a": "PANERA BREAD #44",
+"b": "zzz unknown",
+"sim": 0.08695652173913043,
+"ratio": 0.07407407407407407
+},
+{
+"a": "PANERA BREAD #44",
+"b": "Investing Transfer",
+"sim": 0.26666666666666666,
+"ratio": 0.058823529411764705
+},
+{
+"a": "PANERA BREAD #44",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.2702702702702703,
+"ratio": 0.2702702702702703
+},
+{
+"a": "PANERA BREAD #44",
+"b": "VENMO",
+"sim": 0.11764705882352941,
+"ratio": 0.09523809523809523
+},
+{
+"a": "PANERA BREAD #44",
+"b": "MCDONALD'S F1234",
+"sim": 0.1875,
+"ratio": 0.1875
+},
+{
+"a": "PANERA BREAD #44",
+"b": "McDonalds",
+"sim": 0.19047619047619047,
+"ratio": 0.08
+},
+{
+"a": "PANERA BREAD #44",
+"b": "NOODLES & CO",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "PANERA BREAD #44",
+"b": "Noodles and Company",
+"sim": 0.1935483870967742,
+"ratio": 0.17142857142857143
+},
+{
+"a": "PANERA BREAD #44",
+"b": "Spotify USA",
+"sim": 0.17391304347826086,
+"ratio": 0.07407407407407407
+},
+{
+"a": "PANERA BREAD #44",
+"b": "SPOTIFY",
+"sim": 0.10526315789473684,
+"ratio": 0.08695652173913043
+},
+{
+"a": "PANERA BREAD #44",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.2222222222222222,
+"ratio": 0.12121212121212122
+},
+{
+"a": "PANERA BREAD #44",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.17142857142857143,
+"ratio": 0.2857142857142857
+},
+{
+"a": "PANERA BREAD #44",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.35714285714285715,
+"ratio": 0.17647058823529413
+},
+{
+"a": "PANERA BREAD #44",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.2857142857142857,
+"ratio": 0.26666666666666666
+},
+{
+"a": "PANERA BREAD #44",
+"b": "golf galaxy",
+"sim": 0.17391304347826086,
+"ratio": 0.07407407407407407
+},
+{
+"a": "PANERA BREAD #44",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.2222222222222222,
+"ratio": 0.21428571428571427
+},
+{
+"a": "PANERA BREAD #44",
+"b": "café ñoño",
+"sim": 0.21052631578947367,
+"ratio": 0.08
+},
+{
+"a": "Panera",
+"b": "WHOLE FOODS #999",
+"sim": 0.11764705882352941,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "Whole Foods Market NYC",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "Panera",
+"b": "TRADER JOES 552",
+"sim": 0.35294117647058826,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "Trader Joe's",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "Panera",
+"b": "SHELL OIL 5521",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.13333333333333333,
+"ratio": 0.06666666666666667
+},
+{
+"a": "Panera",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.2962962962962963,
+"ratio": 0.07407407407407407
+},
+{
+"a": "Panera",
+"b": "NETFLIX.COM",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.3,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "COSTCO GAS #123",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.13793103448275862,
+"ratio": 0.13333333333333333
+},
+{
+"a": "Panera",
+"b": "UBER EATS",
+"sim": 0.4,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "CHIPOTLE 2231",
+"sim": 0.2857142857142857,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Panera",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.2857142857142857,
+"ratio": 0.09523809523809523
+},
+{
+"a": "Panera",
+"b": "PANERA BREAD #44",
+"sim": 0.9,
+"ratio": 0.09090909090909091
+},
+{
+"a": "Panera",
+"b": "Panera",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "Panera",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2857142857142857,
+"ratio": 0.043478260869565216
+},
+{
+"a": "Panera",
+"b": "KROGER",
+"sim": 0.3333333333333333,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "a",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "Panera",
+"b": "ab",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "Panera",
+"b": "abc",
+"sim": 0.2222222222222222,
+"ratio": 0.2222222222222222
+},
+{
+"a": "Panera",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "zzz unknown",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": "Panera",
+"b": "Investing Transfer",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "Panera",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.3157894736842105,
+"ratio": 0.07407407407407407
+},
+{
+"a": "Panera",
+"b": "VENMO",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "MCDONALD'S F1234",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "McDonalds",
+"sim": 0.13333333333333333,
+"ratio": 0.13333333333333333
+},
+{
+"a": "Panera",
+"b": "NOODLES & CO",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "Noodles and Company",
+"sim": 0.24,
+"ratio": 0.24
+},
+{
+"a": "Panera",
+"b": "Spotify USA",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "SPOTIFY",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "Panera",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.19047619047619047,
+"ratio": 0.17391304347826086
+},
+{
+"a": "Panera",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.08695652173913043,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.18181818181818182,
+"ratio": 0.08333333333333333
+},
+{
+"a": "Panera",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.13793103448275862,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "golf galaxy",
+"sim": 0.23529411764705882,
+"ratio": 0.23529411764705882
+},
+{
+"a": "Panera",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "Panera",
+"b": "café ñoño",
+"sim": 0.15384615384615385,
+"ratio": 0.13333333333333333
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "WHOLE FOODS #999",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "Whole Foods Market NYC",
+"sim": 0.27450980392156865,
+"ratio": 0.03225806451612903
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "TRADER JOES 552",
+"sim": 0.2545454545454545,
+"ratio": 0.2545454545454545
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "Trader Joe's",
+"sim": 0.23076923076923078,
+"ratio": 0.038461538461538464
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "SHELL OIL 5521",
+"sim": 0.2222222222222222,
+"ratio": 0.2222222222222222
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.3,
+"ratio": 0.3
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.33962264150943394,
+"ratio": 0.28125
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.2,
+"ratio": 0.16393442622950818
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "NETFLIX.COM",
+"sim": 0.1,
+"ratio": 0.0784313725490196
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.09302325581395349,
+"ratio": 0.05970149253731343
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.3111111111111111,
+"ratio": 0.22950819672131148
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "COSTCO GAS #123",
+"sim": 0.21818181818181817,
+"ratio": 0.21818181818181817
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.38461538461538464,
+"ratio": 0.25
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "UBER EATS",
+"sim": 0.16326530612244897,
+"ratio": 0.16326530612244897
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "CHIPOTLE 2231",
+"sim": 0.18867924528301888,
+"ratio": 0.18867924528301888
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.3181818181818182,
+"ratio": 0.2545454545454545
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "PANERA BREAD #44",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "Panera",
+"sim": 0.2857142857142857,
+"ratio": 0.043478260869565216
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "KROGER",
+"sim": 0.9,
+"ratio": 0.2608695652173913
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": " ",
+"sim": 0.04878048780487805,
+"ratio": 0.04878048780487805
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "a",
+"sim": 0.06666666666666667,
+"ratio": 0.0
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "ab",
+"sim": 0.06451612903225806,
+"ratio": 0.0
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "abc",
+"sim": 0.0625,
+"ratio": 0.0
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.1702127659574468,
+"ratio": 0.13793103448275862
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "zzz unknown",
+"sim": 0.15,
+"ratio": 0.0392156862745098
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "Investing Transfer",
+"sim": 0.2127659574468085,
+"ratio": 0.06896551724137931
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.22950819672131148,
+"ratio": 0.22950819672131148
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "VENMO",
+"sim": 0.11764705882352941,
+"ratio": 0.08888888888888889
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "MCDONALD'S F1234",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "McDonalds",
+"sim": 0.21052631578947367,
+"ratio": 0.04081632653061224
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "NOODLES & CO",
+"sim": 0.10256410256410256,
+"ratio": 0.07692307692307693
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "Noodles and Company",
+"sim": 0.2916666666666667,
+"ratio": 0.03389830508474576
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "Spotify USA",
+"sim": 0.15,
+"ratio": 0.0784313725490196
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "SPOTIFY",
+"sim": 0.16666666666666666,
+"ratio": 0.1276595744680851
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.36363636363636365,
+"ratio": 0.10526315789473684
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.2608695652173913,
+"ratio": 0.23728813559322035
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.27586206896551724,
+"ratio": 0.27586206896551724
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.19230769230769232,
+"ratio": 0.14492753623188406
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "golf galaxy",
+"sim": 0.1,
+"ratio": 0.0392156862745098
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.2857142857142857,
+"ratio": 0.2692307692307692
+},
+{
+"a": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"b": "café ñoño",
+"sim": 0.3333333333333333,
+"ratio": 0.04081632653061224
+},
+{
+"a": "KROGER",
+"b": "WHOLE FOODS #999",
+"sim": 0.23529411764705882,
+"ratio": 0.18181818181818182
+},
+{
+"a": "KROGER",
+"b": "Whole Foods Market NYC",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "TRADER JOES 552",
+"sim": 0.35294117647058826,
+"ratio": 0.2857142857142857
+},
+{
+"a": "KROGER",
+"b": "Trader Joe's",
+"sim": 0.3333333333333333,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "SHELL OIL 5521",
+"sim": 0.13333333333333333,
+"ratio": 0.1
+},
+{
+"a": "KROGER",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.13333333333333333,
+"ratio": 0.07692307692307693
+},
+{
+"a": "KROGER",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.13333333333333333,
+"ratio": 0.13333333333333333
+},
+{
+"a": "KROGER",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.07407407407407407,
+"ratio": 0.07407407407407407
+},
+{
+"a": "KROGER",
+"b": "NETFLIX.COM",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": "KROGER",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.1,
+"ratio": 0.06060606060606061
+},
+{
+"a": "KROGER",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.18181818181818182,
+"ratio": 0.14814814814814814
+},
+{
+"a": "KROGER",
+"b": "COSTCO GAS #123",
+"sim": 0.25,
+"ratio": 0.19047619047619047
+},
+{
+"a": "KROGER",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.13793103448275862,
+"ratio": 0.2
+},
+{
+"a": "KROGER",
+"b": "UBER EATS",
+"sim": 0.26666666666666666,
+"ratio": 0.26666666666666666
+},
+{
+"a": "KROGER",
+"b": "CHIPOTLE 2231",
+"sim": 0.2857142857142857,
+"ratio": 0.21052631578947367
+},
+{
+"a": "KROGER",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.19047619047619047,
+"ratio": 0.19047619047619047
+},
+{
+"a": "KROGER",
+"b": "PANERA BREAD #44",
+"sim": 0.2222222222222222,
+"ratio": 0.18181818181818182
+},
+{
+"a": "KROGER",
+"b": "Panera",
+"sim": 0.3333333333333333,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.9,
+"ratio": 0.2608695652173913
+},
+{
+"a": "KROGER",
+"b": "KROGER",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "KROGER",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "KROGER",
+"b": "zzz unknown",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "Investing Transfer",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.21052631578947367,
+"ratio": 0.14814814814814814
+},
+{
+"a": "KROGER",
+"b": "VENMO",
+"sim": 0.18181818181818182,
+"ratio": 0.18181818181818182
+},
+{
+"a": "KROGER",
+"b": "MCDONALD'S F1234",
+"sim": 0.1111111111111111,
+"ratio": 0.09090909090909091
+},
+{
+"a": "KROGER",
+"b": "McDonalds",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "NOODLES & CO",
+"sim": 0.25,
+"ratio": 0.2222222222222222
+},
+{
+"a": "KROGER",
+"b": "Noodles and Company",
+"sim": 0.16,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "Spotify USA",
+"sim": 0.11764705882352941,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "SPOTIFY",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "KROGER",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.19047619047619047,
+"ratio": 0.17391304347826086
+},
+{
+"a": "KROGER",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.17391304347826086,
+"ratio": 0.16
+},
+{
+"a": "KROGER",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.18181818181818182,
+"ratio": 0.16666666666666666
+},
+{
+"a": "KROGER",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.13793103448275862,
+"ratio": 0.11428571428571428
+},
+{
+"a": "KROGER",
+"b": "golf galaxy",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "KROGER",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.16666666666666666,
+"ratio": 0.1111111111111111
+},
+{
+"a": "KROGER",
+"b": "café ñoño",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "WHOLE FOODS #999",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "Whole Foods Market NYC",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "TRADER JOES 552",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "Trader Joe's",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "SHELL OIL 5521",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "NETFLIX.COM",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "COSTCO GAS #123",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "UBER EATS",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "CHIPOTLE 2231",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "PANERA BREAD #44",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "Panera",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "KROGER",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "zzz unknown",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "Investing Transfer",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "VENMO",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "MCDONALD'S F1234",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "McDonalds",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "NOODLES & CO",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "Noodles and Company",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "Spotify USA",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "SPOTIFY",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "golf galaxy",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "",
+"b": "café ñoño",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "WHOLE FOODS #999",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": " ",
+"b": "Whole Foods Market NYC",
+"sim": 0.08695652173913043,
+"ratio": 0.08695652173913043
+},
+{
+"a": " ",
+"b": "TRADER JOES 552",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": " ",
+"b": "Trader Joe's",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": " ",
+"b": "SHELL OIL 5521",
+"sim": 0.13333333333333333,
+"ratio": 0.13333333333333333
+},
+{
+"a": " ",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.09523809523809523,
+"ratio": 0.09523809523809523
+},
+{
+"a": " ",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.08,
+"ratio": 0.08
+},
+{
+"a": " ",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.09090909090909091,
+"ratio": 0.09090909090909091
+},
+{
+"a": " ",
+"b": "NETFLIX.COM",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.07142857142857142,
+"ratio": 0.07142857142857142
+},
+{
+"a": " ",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.09090909090909091,
+"ratio": 0.09090909090909091
+},
+{
+"a": " ",
+"b": "COSTCO GAS #123",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": " ",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.08,
+"ratio": 0.08
+},
+{
+"a": " ",
+"b": "UBER EATS",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": " ",
+"b": "CHIPOTLE 2231",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": " ",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": " ",
+"b": "PANERA BREAD #44",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": " ",
+"b": "Panera",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.04878048780487805,
+"ratio": 0.04878048780487805
+},
+{
+"a": " ",
+"b": "KROGER",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": " ",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": " ",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": " ",
+"b": "zzz unknown",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": " ",
+"b": "Investing Transfer",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": " ",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.09090909090909091,
+"ratio": 0.09090909090909091
+},
+{
+"a": " ",
+"b": "VENMO",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "MCDONALD'S F1234",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": " ",
+"b": "McDonalds",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "NOODLES & CO",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": " ",
+"b": "Noodles and Company",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": " ",
+"b": "Spotify USA",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": " ",
+"b": "SPOTIFY",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": " ",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": " ",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": " ",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.06666666666666667,
+"ratio": 0.06666666666666667
+},
+{
+"a": " ",
+"b": "golf galaxy",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": " ",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": " ",
+"b": "café ñoño",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "a",
+"b": "WHOLE FOODS #999",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "Whole Foods Market NYC",
+"sim": 0.08695652173913043,
+"ratio": 0.08695652173913043
+},
+{
+"a": "a",
+"b": "TRADER JOES 552",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "Trader Joe's",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "a",
+"b": "SHELL OIL 5521",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.08,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.09090909090909091,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "NETFLIX.COM",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.11764705882352941,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "COSTCO GAS #123",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "UBER EATS",
+"sim": 0.2,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "CHIPOTLE 2231",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "PANERA BREAD #44",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "Panera",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "a",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.06666666666666667,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "KROGER",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "a",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "a",
+"b": "ab",
+"sim": 0.6666666666666666,
+"ratio": 0.6666666666666666
+},
+{
+"a": "a",
+"b": "abc",
+"sim": 0.5,
+"ratio": 0.5
+},
+{
+"a": "a",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "zzz unknown",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "Investing Transfer",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": "a",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "VENMO",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "MCDONALD'S F1234",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "McDonalds",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "a",
+"b": "NOODLES & CO",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "Noodles and Company",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "a",
+"b": "Spotify USA",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "SPOTIFY",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.125,
+"ratio": 0.1111111111111111
+},
+{
+"a": "a",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.9,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.08333333333333333,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "golf galaxy",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "a",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.2857142857142857,
+"ratio": 0.0
+},
+{
+"a": "a",
+"b": "café ñoño",
+"sim": 0.25,
+"ratio": 0.2
+},
+{
+"a": "ab",
+"b": "WHOLE FOODS #999",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "Whole Foods Market NYC",
+"sim": 0.08333333333333333,
+"ratio": 0.08333333333333333
+},
+{
+"a": "ab",
+"b": "TRADER JOES 552",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "Trader Joe's",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "ab",
+"b": "SHELL OIL 5521",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.07692307692307693,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.08695652173913043,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "NETFLIX.COM",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "COSTCO GAS #123",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.08,
+"ratio": 0.07692307692307693
+},
+{
+"a": "ab",
+"b": "UBER EATS",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "CHIPOTLE 2231",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "PANERA BREAD #44",
+"sim": 0.2857142857142857,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "Panera",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "ab",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.06451612903225806,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "KROGER",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "a",
+"sim": 0.6666666666666666,
+"ratio": 0.6666666666666666
+},
+{
+"a": "ab",
+"b": "ab",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "ab",
+"b": "abc",
+"sim": 0.8,
+"ratio": 0.8
+},
+{
+"a": "ab",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "zzz unknown",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "Investing Transfer",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "ab",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "VENMO",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "MCDONALD'S F1234",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "McDonalds",
+"sim": 0.18181818181818182,
+"ratio": 0.18181818181818182
+},
+{
+"a": "ab",
+"b": "NOODLES & CO",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "Noodles and Company",
+"sim": 0.09523809523809523,
+"ratio": 0.09523809523809523
+},
+{
+"a": "ab",
+"b": "Spotify USA",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "SPOTIFY",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.11764705882352941,
+"ratio": 0.10526315789473684
+},
+{
+"a": "ab",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.10526315789473684,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.16,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "golf galaxy",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "ab",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "ab",
+"b": "café ñoño",
+"sim": 0.2222222222222222,
+"ratio": 0.18181818181818182
+},
+{
+"a": "abc",
+"b": "WHOLE FOODS #999",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "Whole Foods Market NYC",
+"sim": 0.16,
+"ratio": 0.08
+},
+{
+"a": "abc",
+"b": "TRADER JOES 552",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "Trader Joe's",
+"sim": 0.13333333333333333,
+"ratio": 0.13333333333333333
+},
+{
+"a": "abc",
+"b": "SHELL OIL 5521",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.07407407407407407,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "NETFLIX.COM",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.11764705882352941,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.10526315789473684,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "COSTCO GAS #123",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.15384615384615385,
+"ratio": 0.07407407407407407
+},
+{
+"a": "abc",
+"b": "UBER EATS",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "CHIPOTLE 2231",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "PANERA BREAD #44",
+"sim": 0.26666666666666666,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "Panera",
+"sim": 0.2222222222222222,
+"ratio": 0.2222222222222222
+},
+{
+"a": "abc",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.0625,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "KROGER",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "a",
+"sim": 0.5,
+"ratio": 0.5
+},
+{
+"a": "abc",
+"b": "ab",
+"sim": 0.8,
+"ratio": 0.8
+},
+{
+"a": "abc",
+"b": "abc",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "abc",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "zzz unknown",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "Investing Transfer",
+"sim": 0.09523809523809523,
+"ratio": 0.09523809523809523
+},
+{
+"a": "abc",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "VENMO",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "MCDONALD'S F1234",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "McDonalds",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "abc",
+"b": "NOODLES & CO",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "Noodles and Company",
+"sim": 0.18181818181818182,
+"ratio": 0.09090909090909091
+},
+{
+"a": "abc",
+"b": "Spotify USA",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "SPOTIFY",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.2222222222222222,
+"ratio": 0.2
+},
+{
+"a": "abc",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.1,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.21052631578947367,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "golf galaxy",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "abc",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "abc",
+"b": "café ñoño",
+"sim": 0.2,
+"ratio": 0.16666666666666666
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "WHOLE FOODS #999",
+"sim": 0.20689655172413793,
+"ratio": 0.17647058823529413
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "Whole Foods Market NYC",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "TRADER JOES 552",
+"sim": 0.20689655172413793,
+"ratio": 0.18181818181818182
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "Trader Joe's",
+"sim": 0.2,
+"ratio": 0.06666666666666667
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "SHELL OIL 5521",
+"sim": 0.1875,
+"ratio": 0.1875
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.15789473684210525,
+"ratio": 0.15789473684210525
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.19047619047619047,
+"ratio": 0.19047619047619047
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "NETFLIX.COM",
+"sim": 0.13793103448275862,
+"ratio": 0.13793103448275862
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.1875,
+"ratio": 0.08888888888888889
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.17647058823529413,
+"ratio": 0.15384615384615385
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "COSTCO GAS #123",
+"sim": 0.12121212121212122,
+"ratio": 0.12121212121212122
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.14634146341463414,
+"ratio": 0.14285714285714285
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "UBER EATS",
+"sim": 0.14814814814814814,
+"ratio": 0.14814814814814814
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "CHIPOTLE 2231",
+"sim": 0.15384615384615385,
+"ratio": 0.06451612903225806
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.24242424242424243,
+"ratio": 0.24242424242424243
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "PANERA BREAD #44",
+"sim": 0.2,
+"ratio": 0.11764705882352941
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "Panera",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2978723404255319,
+"ratio": 0.2413793103448276
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "KROGER",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": " ",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "zzz unknown",
+"sim": 0.9,
+"ratio": 0.06896551724137931
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "Investing Transfer",
+"sim": 0.2777777777777778,
+"ratio": 0.05555555555555555
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.25806451612903225,
+"ratio": 0.20512820512820512
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "VENMO",
+"sim": 0.34782608695652173,
+"ratio": 0.34782608695652173
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "MCDONALD'S F1234",
+"sim": 0.13333333333333333,
+"ratio": 0.11764705882352941
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "McDonalds",
+"sim": 0.14814814814814814,
+"ratio": 0.07407407407407407
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "NOODLES & CO",
+"sim": 0.2857142857142857,
+"ratio": 0.26666666666666666
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "Noodles and Company",
+"sim": 0.32432432432432434,
+"ratio": 0.10810810810810811
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "Spotify USA",
+"sim": 0.13793103448275862,
+"ratio": 0.13793103448275862
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "SPOTIFY",
+"sim": 0.08,
+"ratio": 0.08
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.30303030303030304,
+"ratio": 0.05714285714285714
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.2857142857142857,
+"ratio": 0.21621621621621623
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.29411764705882354,
+"ratio": 0.2777777777777778
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.24390243902439024,
+"ratio": 0.2127659574468085
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "golf galaxy",
+"sim": 0.06896551724137931,
+"ratio": 0.06896551724137931
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.3333333333333333,
+"ratio": 0.2
+},
+{
+"a": "ZZZ UNKNOWN VENDOR",
+"b": "café ñoño",
+"sim": 0.32,
+"ratio": 0.07407407407407407
+},
+{
+"a": "zzz unknown",
+"b": "WHOLE FOODS #999",
+"sim": 0.18181818181818182,
+"ratio": 0.07407407407407407
+},
+{
+"a": "zzz unknown",
+"b": "Whole Foods Market NYC",
+"sim": 0.12121212121212122,
+"ratio": 0.12121212121212122
+},
+{
+"a": "zzz unknown",
+"b": "TRADER JOES 552",
+"sim": 0.18181818181818182,
+"ratio": 0.07692307692307693
+},
+{
+"a": "zzz unknown",
+"b": "Trader Joe's",
+"sim": 0.17391304347826086,
+"ratio": 0.17391304347826086
+},
+{
+"a": "zzz unknown",
+"b": "SHELL OIL 5521",
+"sim": 0.2,
+"ratio": 0.08
+},
+{
+"a": "zzz unknown",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.2,
+"ratio": 0.06451612903225806
+},
+{
+"a": "zzz unknown",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.17142857142857143,
+"ratio": 0.05714285714285714
+},
+{
+"a": "zzz unknown",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.125,
+"ratio": 0.0625
+},
+{
+"a": "zzz unknown",
+"b": "NETFLIX.COM",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "zzz unknown",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.16,
+"ratio": 0.05263157894736842
+},
+{
+"a": "zzz unknown",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.14814814814814814,
+"ratio": 0.0625
+},
+{
+"a": "zzz unknown",
+"b": "COSTCO GAS #123",
+"sim": 0.09523809523809523,
+"ratio": 0.07692307692307693
+},
+{
+"a": "zzz unknown",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.17647058823529413,
+"ratio": 0.05714285714285714
+},
+{
+"a": "zzz unknown",
+"b": "UBER EATS",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "zzz unknown",
+"b": "CHIPOTLE 2231",
+"sim": 0.10526315789473684,
+"ratio": 0.08333333333333333
+},
+{
+"a": "zzz unknown",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.23076923076923078,
+"ratio": 0.07692307692307693
+},
+{
+"a": "zzz unknown",
+"b": "PANERA BREAD #44",
+"sim": 0.08695652173913043,
+"ratio": 0.07407407407407407
+},
+{
+"a": "zzz unknown",
+"b": "Panera",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": "zzz unknown",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.25,
+"ratio": 0.0392156862745098
+},
+{
+"a": "zzz unknown",
+"b": "KROGER",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "zzz unknown",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "zzz unknown",
+"b": " ",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "zzz unknown",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "zzz unknown",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "zzz unknown",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "zzz unknown",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.9,
+"ratio": 0.06896551724137931
+},
+{
+"a": "zzz unknown",
+"b": "zzz unknown",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "zzz unknown",
+"b": "Investing Transfer",
+"sim": 0.13793103448275862,
+"ratio": 0.13793103448275862
+},
+{
+"a": "zzz unknown",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.16666666666666666,
+"ratio": 0.0625
+},
+{
+"a": "zzz unknown",
+"b": "VENMO",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "zzz unknown",
+"b": "MCDONALD'S F1234",
+"sim": 0.08695652173913043,
+"ratio": 0.07407407407407407
+},
+{
+"a": "zzz unknown",
+"b": "McDonalds",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "zzz unknown",
+"b": "NOODLES & CO",
+"sim": 0.19047619047619047,
+"ratio": 0.08695652173913043
+},
+{
+"a": "zzz unknown",
+"b": "Noodles and Company",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "zzz unknown",
+"b": "Spotify USA",
+"sim": 0.18181818181818182,
+"ratio": 0.09090909090909091
+},
+{
+"a": "zzz unknown",
+"b": "SPOTIFY",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "zzz unknown",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.23076923076923078,
+"ratio": 0.21428571428571427
+},
+{
+"a": "zzz unknown",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.2857142857142857,
+"ratio": 0.13333333333333333
+},
+{
+"a": "zzz unknown",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.14814814814814814,
+"ratio": 0.06896551724137931
+},
+{
+"a": "zzz unknown",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.17647058823529413,
+"ratio": 0.05
+},
+{
+"a": "zzz unknown",
+"b": "golf galaxy",
+"sim": 0.09090909090909091,
+"ratio": 0.09090909090909091
+},
+{
+"a": "zzz unknown",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.23529411764705882,
+"ratio": 0.08695652173913043
+},
+{
+"a": "zzz unknown",
+"b": "café ñoño",
+"sim": 0.2222222222222222,
+"ratio": 0.2
+},
+{
+"a": "Investing Transfer",
+"b": "WHOLE FOODS #999",
+"sim": 0.17647058823529413,
+"ratio": 0.058823529411764705
+},
+{
+"a": "Investing Transfer",
+"b": "Whole Foods Market NYC",
+"sim": 0.05,
+"ratio": 0.2
+},
+{
+"a": "Investing Transfer",
+"b": "TRADER JOES 552",
+"sim": 0.3448275862068966,
+"ratio": 0.06060606060606061
+},
+{
+"a": "Investing Transfer",
+"b": "Trader Joe's",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "Investing Transfer",
+"b": "SHELL OIL 5521",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": "Investing Transfer",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Investing Transfer",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.2857142857142857,
+"ratio": 0.14285714285714285
+},
+{
+"a": "Investing Transfer",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.20512820512820512,
+"ratio": 0.10256410256410256
+},
+{
+"a": "Investing Transfer",
+"b": "NETFLIX.COM",
+"sim": 0.13793103448275862,
+"ratio": 0.06896551724137931
+},
+{
+"a": "Investing Transfer",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.1875,
+"ratio": 0.08888888888888889
+},
+{
+"a": "Investing Transfer",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.23529411764705882,
+"ratio": 0.05128205128205128
+},
+{
+"a": "Investing Transfer",
+"b": "COSTCO GAS #123",
+"sim": 0.35714285714285715,
+"ratio": 0.06060606060606061
+},
+{
+"a": "Investing Transfer",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.2926829268292683,
+"ratio": 0.09523809523809523
+},
+{
+"a": "Investing Transfer",
+"b": "UBER EATS",
+"sim": 0.14814814814814814,
+"ratio": 0.14814814814814814
+},
+{
+"a": "Investing Transfer",
+"b": "CHIPOTLE 2231",
+"sim": 0.1935483870967742,
+"ratio": 0.12903225806451613
+},
+{
+"a": "Investing Transfer",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.18181818181818182,
+"ratio": 0.12121212121212122
+},
+{
+"a": "Investing Transfer",
+"b": "PANERA BREAD #44",
+"sim": 0.3333333333333333,
+"ratio": 0.058823529411764705
+},
+{
+"a": "Investing Transfer",
+"b": "Panera",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "Investing Transfer",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2127659574468085,
+"ratio": 0.06896551724137931
+},
+{
+"a": "Investing Transfer",
+"b": "KROGER",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "Investing Transfer",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Investing Transfer",
+"b": " ",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Investing Transfer",
+"b": "a",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Investing Transfer",
+"b": "ab",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "Investing Transfer",
+"b": "abc",
+"sim": 0.09523809523809523,
+"ratio": 0.09523809523809523
+},
+{
+"a": "Investing Transfer",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.2777777777777778,
+"ratio": 0.05555555555555555
+},
+{
+"a": "Investing Transfer",
+"b": "zzz unknown",
+"sim": 0.20689655172413793,
+"ratio": 0.20689655172413793
+},
+{
+"a": "Investing Transfer",
+"b": "Investing Transfer",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "Investing Transfer",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.20512820512820512,
+"ratio": 0.10256410256410256
+},
+{
+"a": "Investing Transfer",
+"b": "VENMO",
+"sim": 0.2608695652173913,
+"ratio": 0.0
+},
+{
+"a": "Investing Transfer",
+"b": "MCDONALD'S F1234",
+"sim": 0.26666666666666666,
+"ratio": 0.058823529411764705
+},
+{
+"a": "Investing Transfer",
+"b": "McDonalds",
+"sim": 0.14814814814814814,
+"ratio": 0.14814814814814814
+},
+{
+"a": "Investing Transfer",
+"b": "NOODLES & CO",
+"sim": 0.2857142857142857,
+"ratio": 0.06666666666666667
+},
+{
+"a": "Investing Transfer",
+"b": "Noodles and Company",
+"sim": 0.32432432432432434,
+"ratio": 0.2702702702702703
+},
+{
+"a": "Investing Transfer",
+"b": "Spotify USA",
+"sim": 0.3448275862068966,
+"ratio": 0.20689655172413793
+},
+{
+"a": "Investing Transfer",
+"b": "SPOTIFY",
+"sim": 0.32,
+"ratio": 0.08
+},
+{
+"a": "Investing Transfer",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.12121212121212122,
+"ratio": 0.05714285714285714
+},
+{
+"a": "Investing Transfer",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.17142857142857143,
+"ratio": 0.10810810810810811
+},
+{
+"a": "Investing Transfer",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.23529411764705882,
+"ratio": 0.05555555555555555
+},
+{
+"a": "Investing Transfer",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.0975609756097561,
+"ratio": 0.0425531914893617
+},
+{
+"a": "Investing Transfer",
+"b": "golf galaxy",
+"sim": 0.20689655172413793,
+"ratio": 0.20689655172413793
+},
+{
+"a": "Investing Transfer",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.08333333333333333,
+"ratio": 0.06666666666666667
+},
+{
+"a": "Investing Transfer",
+"b": "café ñoño",
+"sim": 0.08,
+"ratio": 0.07407407407407407
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "WHOLE FOODS #999",
+"sim": 0.16666666666666666,
+"ratio": 0.16216216216216217
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "Whole Foods Market NYC",
+"sim": 0.27906976744186046,
+"ratio": 0.09302325581395349
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "TRADER JOES 552",
+"sim": 0.25,
+"ratio": 0.2222222222222222
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "Trader Joe's",
+"sim": 0.24,
+"ratio": 0.06060606060606061
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "SHELL OIL 5521",
+"sim": 0.22857142857142856,
+"ratio": 0.22857142857142856
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.2926829268292683,
+"ratio": 0.2926829268292683
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.3783783783783784,
+"ratio": 0.3111111111111111
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.5294117647058824,
+"ratio": 0.47619047619047616
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "NETFLIX.COM",
+"sim": 0.16666666666666666,
+"ratio": 0.125
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.2962962962962963,
+"ratio": 0.16666666666666666
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.38095238095238093,
+"ratio": 0.38095238095238093
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "COSTCO GAS #123",
+"sim": 0.3888888888888889,
+"ratio": 0.3888888888888889
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.1111111111111111,
+"ratio": 0.08888888888888889
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "UBER EATS",
+"sim": 0.36363636363636365,
+"ratio": 0.26666666666666666
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "CHIPOTLE 2231",
+"sim": 0.23529411764705882,
+"ratio": 0.23529411764705882
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.21428571428571427,
+"ratio": 0.16666666666666666
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "PANERA BREAD #44",
+"sim": 0.2702702702702703,
+"ratio": 0.2702702702702703
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "Panera",
+"sim": 0.3157894736842105,
+"ratio": 0.07407407407407407
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.19047619047619047,
+"ratio": 0.16393442622950818
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "KROGER",
+"sim": 0.10526315789473684,
+"ratio": 0.07407407407407407
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": " ",
+"sim": 0.09090909090909091,
+"ratio": 0.09090909090909091
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "a",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "ab",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "abc",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.25806451612903225,
+"ratio": 0.20512820512820512
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "zzz unknown",
+"sim": 0.25,
+"ratio": 0.0625
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "Investing Transfer",
+"sim": 0.3870967741935484,
+"ratio": 0.10256410256410256
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "VENMO PAYMENT 1234567",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "VENMO",
+"sim": 0.9,
+"ratio": 0.38461538461538464
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "MCDONALD'S F1234",
+"sim": 0.32432432432432434,
+"ratio": 0.32432432432432434
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "McDonalds",
+"sim": 0.18181818181818182,
+"ratio": 0.06666666666666667
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "NOODLES & CO",
+"sim": 0.17391304347826086,
+"ratio": 0.12121212121212122
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "Noodles and Company",
+"sim": 0.375,
+"ratio": 0.15
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "Spotify USA",
+"sim": 0.25,
+"ratio": 0.125
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "SPOTIFY",
+"sim": 0.2,
+"ratio": 0.14285714285714285
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.21428571428571427,
+"ratio": 0.15789473684210525
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.41025641025641024,
+"ratio": 0.41025641025641024
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.16666666666666666,
+"ratio": 0.12
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "golf galaxy",
+"sim": 0.3333333333333333,
+"ratio": 0.0625
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.24242424242424243,
+"ratio": 0.24242424242424243
+},
+{
+"a": "VENMO PAYMENT 1234567",
+"b": "café ñoño",
+"sim": 0.2,
+"ratio": 0.06666666666666667
+},
+{
+"a": "VENMO",
+"b": "WHOLE FOODS #999",
+"sim": 0.25,
+"ratio": 0.19047619047619047
+},
+{
+"a": "VENMO",
+"b": "Whole Foods Market NYC",
+"sim": 0.14814814814814814,
+"ratio": 0.07407407407407407
+},
+{
+"a": "VENMO",
+"b": "TRADER JOES 552",
+"sim": 0.25,
+"ratio": 0.2
+},
+{
+"a": "VENMO",
+"b": "Trader Joe's",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "SHELL OIL 5521",
+"sim": 0.2857142857142857,
+"ratio": 0.21052631578947367
+},
+{
+"a": "VENMO",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.2857142857142857,
+"ratio": 0.16
+},
+{
+"a": "VENMO",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.13793103448275862,
+"ratio": 0.13793103448275862
+},
+{
+"a": "VENMO",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.23076923076923078,
+"ratio": 0.23076923076923078
+},
+{
+"a": "VENMO",
+"b": "NETFLIX.COM",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "VENMO",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.21052631578947367,
+"ratio": 0.125
+},
+{
+"a": "VENMO",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.09523809523809523,
+"ratio": 0.07692307692307693
+},
+{
+"a": "VENMO",
+"b": "COSTCO GAS #123",
+"sim": 0.13333333333333333,
+"ratio": 0.1
+},
+{
+"a": "VENMO",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.14285714285714285,
+"ratio": 0.13793103448275862
+},
+{
+"a": "VENMO",
+"b": "UBER EATS",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "VENMO",
+"b": "CHIPOTLE 2231",
+"sim": 0.15384615384615385,
+"ratio": 0.1111111111111111
+},
+{
+"a": "VENMO",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "VENMO",
+"b": "PANERA BREAD #44",
+"sim": 0.11764705882352941,
+"ratio": 0.09523809523809523
+},
+{
+"a": "VENMO",
+"b": "Panera",
+"sim": 0.18181818181818182,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.17647058823529413,
+"ratio": 0.13333333333333333
+},
+{
+"a": "VENMO",
+"b": "KROGER",
+"sim": 0.18181818181818182,
+"ratio": 0.18181818181818182
+},
+{
+"a": "VENMO",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.34782608695652173,
+"ratio": 0.34782608695652173
+},
+{
+"a": "VENMO",
+"b": "zzz unknown",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "Investing Transfer",
+"sim": 0.2608695652173913,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.9,
+"ratio": 0.38461538461538464
+},
+{
+"a": "VENMO",
+"b": "VENMO",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "VENMO",
+"b": "MCDONALD'S F1234",
+"sim": 0.11764705882352941,
+"ratio": 0.09523809523809523
+},
+{
+"a": "VENMO",
+"b": "McDonalds",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "VENMO",
+"b": "NOODLES & CO",
+"sim": 0.26666666666666666,
+"ratio": 0.23529411764705882
+},
+{
+"a": "VENMO",
+"b": "Noodles and Company",
+"sim": 0.25,
+"ratio": 0.08333333333333333
+},
+{
+"a": "VENMO",
+"b": "Spotify USA",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "SPOTIFY",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "VENMO",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.2,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.18181818181818182,
+"ratio": 0.16666666666666666
+},
+{
+"a": "VENMO",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.09523809523809523,
+"ratio": 0.08695652173913043
+},
+{
+"a": "VENMO",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.07142857142857142,
+"ratio": 0.058823529411764705
+},
+{
+"a": "VENMO",
+"b": "golf galaxy",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "VENMO",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.18181818181818182,
+"ratio": 0.11764705882352941
+},
+{
+"a": "VENMO",
+"b": "café ñoño",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "WHOLE FOODS #999",
+"sim": 0.34782608695652173,
+"ratio": 0.1875
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "Whole Foods Market NYC",
+"sim": 0.17647058823529413,
+"ratio": 0.10526315789473684
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "TRADER JOES 552",
+"sim": 0.3225806451612903,
+"ratio": 0.3225806451612903
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "Trader Joe's",
+"sim": 0.3333333333333333,
+"ratio": 0.07142857142857142
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "SHELL OIL 5521",
+"sim": 0.26666666666666666,
+"ratio": 0.26666666666666666
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.2222222222222222,
+"ratio": 0.2222222222222222
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.2777777777777778,
+"ratio": 0.25
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.18181818181818182,
+"ratio": 0.16216216216216217
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "NETFLIX.COM",
+"sim": 0.08695652173913043,
+"ratio": 0.07407407407407407
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.23076923076923078,
+"ratio": 0.13953488372093023
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.43243243243243246,
+"ratio": 0.43243243243243246
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "COSTCO GAS #123",
+"sim": 0.5161290322580645,
+"ratio": 0.5161290322580645
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.05714285714285714,
+"ratio": 0.05
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "UBER EATS",
+"sim": 0.19047619047619047,
+"ratio": 0.16
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "CHIPOTLE 2231",
+"sim": 0.41379310344827586,
+"ratio": 0.41379310344827586
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.2962962962962963,
+"ratio": 0.25806451612903225
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "PANERA BREAD #44",
+"sim": 0.1875,
+"ratio": 0.1875
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "Panera",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "KROGER",
+"sim": 0.1111111111111111,
+"ratio": 0.09090909090909091
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "MCDONALD'S F1234",
+"b": " ",
+"sim": 0.11764705882352941,
+"ratio": 0.11764705882352941
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "a",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "ab",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "abc",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.13333333333333333,
+"ratio": 0.11764705882352941
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "zzz unknown",
+"sim": 0.17391304347826086,
+"ratio": 0.07407407407407407
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "Investing Transfer",
+"sim": 0.26666666666666666,
+"ratio": 0.058823529411764705
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.43243243243243246,
+"ratio": 0.43243243243243246
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "VENMO",
+"sim": 0.23529411764705882,
+"ratio": 0.19047619047619047
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "MCDONALD'S F1234",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "McDonalds",
+"sim": 0.8571428571428571,
+"ratio": 0.16
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "NOODLES & CO",
+"sim": 0.36363636363636365,
+"ratio": 0.2857142857142857
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "Noodles and Company",
+"sim": 0.25806451612903225,
+"ratio": 0.05714285714285714
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "Spotify USA",
+"sim": 0.17391304347826086,
+"ratio": 0.07407407407407407
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "SPOTIFY",
+"sim": 0.21052631578947367,
+"ratio": 0.17391304347826086
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.37037037037037035,
+"ratio": 0.18181818181818182
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.3448275862068966,
+"ratio": 0.2857142857142857
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.35714285714285715,
+"ratio": 0.35294117647058826
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.2857142857142857,
+"ratio": 0.2222222222222222
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "golf galaxy",
+"sim": 0.2608695652173913,
+"ratio": 0.07407407407407407
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "MCDONALD'S F1234",
+"b": "café ñoño",
+"sim": 0.3157894736842105,
+"ratio": 0.08
+},
+{
+"a": "McDonalds",
+"b": "WHOLE FOODS #999",
+"sim": 0.4,
+"ratio": 0.08
+},
+{
+"a": "McDonalds",
+"b": "Whole Foods Market NYC",
+"sim": 0.25806451612903225,
+"ratio": 0.25806451612903225
+},
+{
+"a": "McDonalds",
+"b": "TRADER JOES 552",
+"sim": 0.3,
+"ratio": 0.08333333333333333
+},
+{
+"a": "McDonalds",
+"b": "Trader Joe's",
+"sim": 0.2857142857142857,
+"ratio": 0.19047619047619047
+},
+{
+"a": "McDonalds",
+"b": "SHELL OIL 5521",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.24242424242424243,
+"ratio": 0.06060606060606061
+},
+{
+"a": "McDonalds",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.13333333333333333,
+"ratio": 0.06666666666666667
+},
+{
+"a": "McDonalds",
+"b": "NETFLIX.COM",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "McDonalds",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.2608695652173913,
+"ratio": 0.05555555555555555
+},
+{
+"a": "McDonalds",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.32,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "COSTCO GAS #123",
+"sim": 0.42105263157894735,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.0625,
+"ratio": 0.06060606060606061
+},
+{
+"a": "McDonalds",
+"b": "UBER EATS",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "CHIPOTLE 2231",
+"sim": 0.35294117647058826,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.3333333333333333,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "PANERA BREAD #44",
+"sim": 0.09523809523809523,
+"ratio": 0.08
+},
+{
+"a": "McDonalds",
+"b": "Panera",
+"sim": 0.26666666666666666,
+"ratio": 0.26666666666666666
+},
+{
+"a": "McDonalds",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.21052631578947367,
+"ratio": 0.04081632653061224
+},
+{
+"a": "McDonalds",
+"b": "KROGER",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "a",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "McDonalds",
+"b": "ab",
+"sim": 0.18181818181818182,
+"ratio": 0.18181818181818182
+},
+{
+"a": "McDonalds",
+"b": "abc",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "McDonalds",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.14814814814814814,
+"ratio": 0.07407407407407407
+},
+{
+"a": "McDonalds",
+"b": "zzz unknown",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "McDonalds",
+"b": "Investing Transfer",
+"sim": 0.2222222222222222,
+"ratio": 0.2222222222222222
+},
+{
+"a": "McDonalds",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.2727272727272727,
+"ratio": 0.06666666666666667
+},
+{
+"a": "McDonalds",
+"b": "VENMO",
+"sim": 0.2857142857142857,
+"ratio": 0.14285714285714285
+},
+{
+"a": "McDonalds",
+"b": "MCDONALD'S F1234",
+"sim": 0.8571428571428571,
+"ratio": 0.16
+},
+{
+"a": "McDonalds",
+"b": "McDonalds",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "McDonalds",
+"b": "NOODLES & CO",
+"sim": 0.21052631578947367,
+"ratio": 0.09523809523809523
+},
+{
+"a": "McDonalds",
+"b": "Noodles and Company",
+"sim": 0.14285714285714285,
+"ratio": 0.21428571428571427
+},
+{
+"a": "McDonalds",
+"b": "Spotify USA",
+"sim": 0.2,
+"ratio": 0.1
+},
+{
+"a": "McDonalds",
+"b": "SPOTIFY",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.25,
+"ratio": 0.15384615384615385
+},
+{
+"a": "McDonalds",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.23076923076923078,
+"ratio": 0.07142857142857142
+},
+{
+"a": "McDonalds",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.32,
+"ratio": 0.07407407407407407
+},
+{
+"a": "McDonalds",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.1875,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "golf galaxy",
+"sim": 0.3,
+"ratio": 0.3
+},
+{
+"a": "McDonalds",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "McDonalds",
+"b": "café ñoño",
+"sim": 0.25,
+"ratio": 0.2222222222222222
+},
+{
+"a": "NOODLES & CO",
+"b": "WHOLE FOODS #999",
+"sim": 0.38095238095238093,
+"ratio": 0.35714285714285715
+},
+{
+"a": "NOODLES & CO",
+"b": "Whole Foods Market NYC",
+"sim": 0.4117647058823529,
+"ratio": 0.11764705882352941
+},
+{
+"a": "NOODLES & CO",
+"b": "TRADER JOES 552",
+"sim": 0.2962962962962963,
+"ratio": 0.2962962962962963
+},
+{
+"a": "NOODLES & CO",
+"b": "Trader Joe's",
+"sim": 0.2727272727272727,
+"ratio": 0.08333333333333333
+},
+{
+"a": "NOODLES & CO",
+"b": "SHELL OIL 5521",
+"sim": 0.23076923076923078,
+"ratio": 0.23076923076923078
+},
+{
+"a": "NOODLES & CO",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "NOODLES & CO",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.17647058823529413,
+"ratio": 0.16666666666666666
+},
+{
+"a": "NOODLES & CO",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.1935483870967742,
+"ratio": 0.18181818181818182
+},
+{
+"a": "NOODLES & CO",
+"b": "NETFLIX.COM",
+"sim": 0.47619047619047616,
+"ratio": 0.34782608695652173
+},
+{
+"a": "NOODLES & CO",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.4166666666666667,
+"ratio": 0.2564102564102564
+},
+{
+"a": "NOODLES & CO",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.38461538461538464,
+"ratio": 0.36363636363636365
+},
+{
+"a": "NOODLES & CO",
+"b": "COSTCO GAS #123",
+"sim": 0.2962962962962963,
+"ratio": 0.2962962962962963
+},
+{
+"a": "NOODLES & CO",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.30303030303030304,
+"ratio": 0.2222222222222222
+},
+{
+"a": "NOODLES & CO",
+"b": "UBER EATS",
+"sim": 0.21052631578947367,
+"ratio": 0.19047619047619047
+},
+{
+"a": "NOODLES & CO",
+"b": "CHIPOTLE 2231",
+"sim": 0.3333333333333333,
+"ratio": 0.32
+},
+{
+"a": "NOODLES & CO",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.4,
+"ratio": 0.37037037037037035
+},
+{
+"a": "NOODLES & CO",
+"b": "PANERA BREAD #44",
+"sim": 0.21428571428571427,
+"ratio": 0.21428571428571427
+},
+{
+"a": "NOODLES & CO",
+"b": "Panera",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "NOODLES & CO",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "NOODLES & CO",
+"b": "KROGER",
+"sim": 0.25,
+"ratio": 0.2222222222222222
+},
+{
+"a": "NOODLES & CO",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "NOODLES & CO",
+"b": " ",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "NOODLES & CO",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "NOODLES & CO",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "NOODLES & CO",
+"b": "abc",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "NOODLES & CO",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.21428571428571427,
+"ratio": 0.2
+},
+{
+"a": "NOODLES & CO",
+"b": "zzz unknown",
+"sim": 0.19047619047619047,
+"ratio": 0.08695652173913043
+},
+{
+"a": "NOODLES & CO",
+"b": "Investing Transfer",
+"sim": 0.2857142857142857,
+"ratio": 0.06666666666666667
+},
+{
+"a": "NOODLES & CO",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.2608695652173913,
+"ratio": 0.24242424242424243
+},
+{
+"a": "NOODLES & CO",
+"b": "VENMO",
+"sim": 0.26666666666666666,
+"ratio": 0.23529411764705882
+},
+{
+"a": "NOODLES & CO",
+"b": "MCDONALD'S F1234",
+"sim": 0.36363636363636365,
+"ratio": 0.2857142857142857
+},
+{
+"a": "NOODLES & CO",
+"b": "McDonalds",
+"sim": 0.3157894736842105,
+"ratio": 0.09523809523809523
+},
+{
+"a": "NOODLES & CO",
+"b": "NOODLES & CO",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "NOODLES & CO",
+"b": "Noodles and Company",
+"sim": 0.7096774193548387,
+"ratio": 0.25806451612903225
+},
+{
+"a": "NOODLES & CO",
+"b": "Spotify USA",
+"sim": 0.19047619047619047,
+"ratio": 0.17391304347826086
+},
+{
+"a": "NOODLES & CO",
+"b": "SPOTIFY",
+"sim": 0.11764705882352941,
+"ratio": 0.10526315789473684
+},
+{
+"a": "NOODLES & CO",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.32,
+"ratio": 0.0
+},
+{
+"a": "NOODLES & CO",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.2222222222222222,
+"ratio": 0.12903225806451613
+},
+{
+"a": "NOODLES & CO",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.23076923076923078,
+"ratio": 0.13333333333333333
+},
+{
+"a": "NOODLES & CO",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.24242424242424243,
+"ratio": 0.1951219512195122
+},
+{
+"a": "NOODLES & CO",
+"b": "golf galaxy",
+"sim": 0.2857142857142857,
+"ratio": 0.08695652173913043
+},
+{
+"a": "NOODLES & CO",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.25,
+"ratio": 0.25
+},
+{
+"a": "NOODLES & CO",
+"b": "café ñoño",
+"sim": 0.23529411764705882,
+"ratio": 0.09523809523809523
+},
+{
+"a": "Noodles and Company",
+"b": "WHOLE FOODS #999",
+"sim": 0.2857142857142857,
+"ratio": 0.11428571428571428
+},
+{
+"a": "Noodles and Company",
+"b": "Whole Foods Market NYC",
+"sim": 0.43902439024390244,
+"ratio": 0.3902439024390244
+},
+{
+"a": "Noodles and Company",
+"b": "TRADER JOES 552",
+"sim": 0.23529411764705882,
+"ratio": 0.11764705882352941
+},
+{
+"a": "Noodles and Company",
+"b": "Trader Joe's",
+"sim": 0.1935483870967742,
+"ratio": 0.1935483870967742
+},
+{
+"a": "Noodles and Company",
+"b": "SHELL OIL 5521",
+"sim": 0.18181818181818182,
+"ratio": 0.12121212121212122
+},
+{
+"a": "Noodles and Company",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.20512820512820512,
+"ratio": 0.10256410256410256
+},
+{
+"a": "Noodles and Company",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.37209302325581395,
+"ratio": 0.13953488372093023
+},
+{
+"a": "Noodles and Company",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.25,
+"ratio": 0.15
+},
+{
+"a": "Noodles and Company",
+"b": "NETFLIX.COM",
+"sim": 0.4,
+"ratio": 0.13333333333333333
+},
+{
+"a": "Noodles and Company",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.42424242424242425,
+"ratio": 0.17391304347826086
+},
+{
+"a": "Noodles and Company",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.34285714285714286,
+"ratio": 0.1
+},
+{
+"a": "Noodles and Company",
+"b": "COSTCO GAS #123",
+"sim": 0.23529411764705882,
+"ratio": 0.11764705882352941
+},
+{
+"a": "Noodles and Company",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.2857142857142857,
+"ratio": 0.18604651162790697
+},
+{
+"a": "Noodles and Company",
+"b": "UBER EATS",
+"sim": 0.14285714285714285,
+"ratio": 0.07142857142857142
+},
+{
+"a": "Noodles and Company",
+"b": "CHIPOTLE 2231",
+"sim": 0.25,
+"ratio": 0.0625
+},
+{
+"a": "Noodles and Company",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.35294117647058826,
+"ratio": 0.058823529411764705
+},
+{
+"a": "Noodles and Company",
+"b": "PANERA BREAD #44",
+"sim": 0.1935483870967742,
+"ratio": 0.17142857142857143
+},
+{
+"a": "Noodles and Company",
+"b": "Panera",
+"sim": 0.24,
+"ratio": 0.24
+},
+{
+"a": "Noodles and Company",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2916666666666667,
+"ratio": 0.1016949152542373
+},
+{
+"a": "Noodles and Company",
+"b": "KROGER",
+"sim": 0.16,
+"ratio": 0.0
+},
+{
+"a": "Noodles and Company",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Noodles and Company",
+"b": " ",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "Noodles and Company",
+"b": "a",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "Noodles and Company",
+"b": "ab",
+"sim": 0.09523809523809523,
+"ratio": 0.09523809523809523
+},
+{
+"a": "Noodles and Company",
+"b": "abc",
+"sim": 0.18181818181818182,
+"ratio": 0.09090909090909091
+},
+{
+"a": "Noodles and Company",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.32432432432432434,
+"ratio": 0.10810810810810811
+},
+{
+"a": "Noodles and Company",
+"b": "zzz unknown",
+"sim": 0.2,
+"ratio": 0.13333333333333333
+},
+{
+"a": "Noodles and Company",
+"b": "Investing Transfer",
+"sim": 0.32432432432432434,
+"ratio": 0.2702702702702703
+},
+{
+"a": "Noodles and Company",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.375,
+"ratio": 0.15
+},
+{
+"a": "Noodles and Company",
+"b": "VENMO",
+"sim": 0.16666666666666666,
+"ratio": 0.08333333333333333
+},
+{
+"a": "Noodles and Company",
+"b": "MCDONALD'S F1234",
+"sim": 0.25806451612903225,
+"ratio": 0.11428571428571428
+},
+{
+"a": "Noodles and Company",
+"b": "McDonalds",
+"sim": 0.21428571428571427,
+"ratio": 0.21428571428571427
+},
+{
+"a": "Noodles and Company",
+"b": "NOODLES & CO",
+"sim": 0.7096774193548387,
+"ratio": 0.25806451612903225
+},
+{
+"a": "Noodles and Company",
+"b": "Noodles and Company",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "Noodles and Company",
+"b": "Spotify USA",
+"sim": 0.2,
+"ratio": 0.13333333333333333
+},
+{
+"a": "Noodles and Company",
+"b": "SPOTIFY",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "Noodles and Company",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.29411764705882354,
+"ratio": 0.2222222222222222
+},
+{
+"a": "Noodles and Company",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.2222222222222222,
+"ratio": 0.15789473684210525
+},
+{
+"a": "Noodles and Company",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2857142857142857,
+"ratio": 0.10810810810810811
+},
+{
+"a": "Noodles and Company",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.2857142857142857,
+"ratio": 0.08333333333333333
+},
+{
+"a": "Noodles and Company",
+"b": "golf galaxy",
+"sim": 0.4,
+"ratio": 0.4
+},
+{
+"a": "Noodles and Company",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.1935483870967742,
+"ratio": 0.12903225806451613
+},
+{
+"a": "Noodles and Company",
+"b": "café ñoño",
+"sim": 0.15384615384615385,
+"ratio": 0.14285714285714285
+},
+{
+"a": "Spotify USA",
+"b": "WHOLE FOODS #999",
+"sim": 0.14814814814814814,
+"ratio": 0.14814814814814814
+},
+{
+"a": "Spotify USA",
+"b": "Whole Foods Market NYC",
+"sim": 0.18181818181818182,
+"ratio": 0.18181818181818182
+},
+{
+"a": "Spotify USA",
+"b": "TRADER JOES 552",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "Spotify USA",
+"b": "Trader Joe's",
+"sim": 0.08695652173913043,
+"ratio": 0.08695652173913043
+},
+{
+"a": "Spotify USA",
+"b": "SHELL OIL 5521",
+"sim": 0.32,
+"ratio": 0.16
+},
+{
+"a": "Spotify USA",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.3,
+"ratio": 0.12903225806451613
+},
+{
+"a": "Spotify USA",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.2857142857142857,
+"ratio": 0.17142857142857143
+},
+{
+"a": "Spotify USA",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.25,
+"ratio": 0.125
+},
+{
+"a": "Spotify USA",
+"b": "NETFLIX.COM",
+"sim": 0.09090909090909091,
+"ratio": 0.0
+},
+{
+"a": "Spotify USA",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.24,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Spotify USA",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.37037037037037035,
+"ratio": 0.25
+},
+{
+"a": "Spotify USA",
+"b": "COSTCO GAS #123",
+"sim": 0.38095238095238093,
+"ratio": 0.23076923076923078
+},
+{
+"a": "Spotify USA",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.17647058823529413,
+"ratio": 0.11428571428571428
+},
+{
+"a": "Spotify USA",
+"b": "UBER EATS",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "Spotify USA",
+"b": "CHIPOTLE 2231",
+"sim": 0.3333333333333333,
+"ratio": 0.08333333333333333
+},
+{
+"a": "Spotify USA",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.3076923076923077,
+"ratio": 0.07692307692307693
+},
+{
+"a": "Spotify USA",
+"b": "PANERA BREAD #44",
+"sim": 0.2608695652173913,
+"ratio": 0.14814814814814814
+},
+{
+"a": "Spotify USA",
+"b": "Panera",
+"sim": 0.23529411764705882,
+"ratio": 0.0
+},
+{
+"a": "Spotify USA",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2,
+"ratio": 0.11764705882352941
+},
+{
+"a": "Spotify USA",
+"b": "KROGER",
+"sim": 0.11764705882352941,
+"ratio": 0.0
+},
+{
+"a": "Spotify USA",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Spotify USA",
+"b": " ",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "Spotify USA",
+"b": "a",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "Spotify USA",
+"b": "ab",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "Spotify USA",
+"b": "abc",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "Spotify USA",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.13793103448275862,
+"ratio": 0.13793103448275862
+},
+{
+"a": "Spotify USA",
+"b": "zzz unknown",
+"sim": 0.18181818181818182,
+"ratio": 0.09090909090909091
+},
+{
+"a": "Spotify USA",
+"b": "Investing Transfer",
+"sim": 0.27586206896551724,
+"ratio": 0.20689655172413793
+},
+{
+"a": "Spotify USA",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.1875,
+"ratio": 0.125
+},
+{
+"a": "Spotify USA",
+"b": "VENMO",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "Spotify USA",
+"b": "MCDONALD'S F1234",
+"sim": 0.17391304347826086,
+"ratio": 0.14814814814814814
+},
+{
+"a": "Spotify USA",
+"b": "McDonalds",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "Spotify USA",
+"b": "NOODLES & CO",
+"sim": 0.19047619047619047,
+"ratio": 0.17391304347826086
+},
+{
+"a": "Spotify USA",
+"b": "Noodles and Company",
+"sim": 0.2,
+"ratio": 0.13333333333333333
+},
+{
+"a": "Spotify USA",
+"b": "Spotify USA",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "Spotify USA",
+"b": "SPOTIFY",
+"sim": 0.9,
+"ratio": 0.1111111111111111
+},
+{
+"a": "Spotify USA",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.15384615384615385,
+"ratio": 0.07142857142857142
+},
+{
+"a": "Spotify USA",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.2857142857142857,
+"ratio": 0.26666666666666666
+},
+{
+"a": "Spotify USA",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2962962962962963,
+"ratio": 0.13793103448275862
+},
+{
+"a": "Spotify USA",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.23529411764705882,
+"ratio": 0.1
+},
+{
+"a": "Spotify USA",
+"b": "golf galaxy",
+"sim": 0.2727272727272727,
+"ratio": 0.2727272727272727
+},
+{
+"a": "Spotify USA",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.23529411764705882,
+"ratio": 0.08695652173913043
+},
+{
+"a": "Spotify USA",
+"b": "café ñoño",
+"sim": 0.2222222222222222,
+"ratio": 0.1
+},
+{
+"a": "SPOTIFY",
+"b": "WHOLE FOODS #999",
+"sim": 0.1111111111111111,
+"ratio": 0.08695652173913043
+},
+{
+"a": "SPOTIFY",
+"b": "Whole Foods Market NYC",
+"sim": 0.20689655172413793,
+"ratio": 0.13793103448275862
+},
+{
+"a": "SPOTIFY",
+"b": "TRADER JOES 552",
+"sim": 0.1111111111111111,
+"ratio": 0.09090909090909091
+},
+{
+"a": "SPOTIFY",
+"b": "Trader Joe's",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": "SPOTIFY",
+"b": "SHELL OIL 5521",
+"sim": 0.375,
+"ratio": 0.2857142857142857
+},
+{
+"a": "SPOTIFY",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.375,
+"ratio": 0.2222222222222222
+},
+{
+"a": "SPOTIFY",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.25806451612903225,
+"ratio": 0.25806451612903225
+},
+{
+"a": "SPOTIFY",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "SPOTIFY",
+"b": "NETFLIX.COM",
+"sim": 0.1111111111111111,
+"ratio": 0.1111111111111111
+},
+{
+"a": "SPOTIFY",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.09523809523809523,
+"ratio": 0.058823529411764705
+},
+{
+"a": "SPOTIFY",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.17391304347826086,
+"ratio": 0.14285714285714285
+},
+{
+"a": "SPOTIFY",
+"b": "COSTCO GAS #123",
+"sim": 0.23529411764705882,
+"ratio": 0.18181818181818182
+},
+{
+"a": "SPOTIFY",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.13333333333333333,
+"ratio": 0.12903225806451613
+},
+{
+"a": "SPOTIFY",
+"b": "UBER EATS",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": "SPOTIFY",
+"b": "CHIPOTLE 2231",
+"sim": 0.4,
+"ratio": 0.3
+},
+{
+"a": "SPOTIFY",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.36363636363636365,
+"ratio": 0.36363636363636365
+},
+{
+"a": "SPOTIFY",
+"b": "PANERA BREAD #44",
+"sim": 0.10526315789473684,
+"ratio": 0.08695652173913043
+},
+{
+"a": "SPOTIFY",
+"b": "Panera",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "SPOTIFY",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.16666666666666666,
+"ratio": 0.1276595744680851
+},
+{
+"a": "SPOTIFY",
+"b": "KROGER",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "SPOTIFY",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": "a",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": "ab",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": "abc",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.08,
+"ratio": 0.08
+},
+{
+"a": "SPOTIFY",
+"b": "zzz unknown",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": "Investing Transfer",
+"sim": 0.32,
+"ratio": 0.08
+},
+{
+"a": "SPOTIFY",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.2,
+"ratio": 0.14285714285714285
+},
+{
+"a": "SPOTIFY",
+"b": "VENMO",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "SPOTIFY",
+"b": "MCDONALD'S F1234",
+"sim": 0.21052631578947367,
+"ratio": 0.17391304347826086
+},
+{
+"a": "SPOTIFY",
+"b": "McDonalds",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": "NOODLES & CO",
+"sim": 0.23529411764705882,
+"ratio": 0.21052631578947367
+},
+{
+"a": "SPOTIFY",
+"b": "Noodles and Company",
+"sim": 0.23076923076923078,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": "Spotify USA",
+"sim": 0.9,
+"ratio": 0.1111111111111111
+},
+{
+"a": "SPOTIFY",
+"b": "SPOTIFY",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "SPOTIFY",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.09090909090909091,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.08333333333333333,
+"ratio": 0.07692307692307693
+},
+{
+"a": "SPOTIFY",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.17391304347826086,
+"ratio": 0.16
+},
+{
+"a": "SPOTIFY",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.2,
+"ratio": 0.16666666666666666
+},
+{
+"a": "SPOTIFY",
+"b": "golf galaxy",
+"sim": 0.3333333333333333,
+"ratio": 0.0
+},
+{
+"a": "SPOTIFY",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.15384615384615385,
+"ratio": 0.10526315789473684
+},
+{
+"a": "SPOTIFY",
+"b": "café ñoño",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "WHOLE FOODS #999",
+"sim": 0.23076923076923078,
+"ratio": 0.12121212121212122
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "Whole Foods Market NYC",
+"sim": 0.21621621621621623,
+"ratio": 0.05128205128205128
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "TRADER JOES 552",
+"sim": 0.1875,
+"ratio": 0.125
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "Trader Joe's",
+"sim": 0.2222222222222222,
+"ratio": 0.13793103448275862
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "SHELL OIL 5521",
+"sim": 0.12903225806451613,
+"ratio": 0.06451612903225806
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.10810810810810811,
+"ratio": 0.05405405405405406
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.358974358974359,
+"ratio": 0.04878048780487805
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.3888888888888889,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "NETFLIX.COM",
+"sim": 0.45,
+"ratio": 0.07142857142857142
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.41379310344827586,
+"ratio": 0.045454545454545456
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.25806451612903225,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "COSTCO GAS #123",
+"sim": 0.32,
+"ratio": 0.125
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.225,
+"ratio": 0.04878048780487805
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "UBER EATS",
+"sim": 0.08333333333333333,
+"ratio": 0.07692307692307693
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "CHIPOTLE 2231",
+"sim": 0.13333333333333333,
+"ratio": 0.06666666666666667
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.13333333333333333,
+"ratio": 0.0625
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "PANERA BREAD #44",
+"sim": 0.2222222222222222,
+"ratio": 0.12121212121212122
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "Panera",
+"sim": 0.19047619047619047,
+"ratio": 0.17391304347826086
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.36363636363636365,
+"ratio": 0.07017543859649122
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "KROGER",
+"sim": 0.19047619047619047,
+"ratio": 0.17391304347826086
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": " ",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "a",
+"sim": 0.125,
+"ratio": 0.1111111111111111
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "ab",
+"sim": 0.11764705882352941,
+"ratio": 0.10526315789473684
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "abc",
+"sim": 0.2222222222222222,
+"ratio": 0.2
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.30303030303030304,
+"ratio": 0.05714285714285714
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "zzz unknown",
+"sim": 0.23076923076923078,
+"ratio": 0.21428571428571427
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "Investing Transfer",
+"sim": 0.12121212121212122,
+"ratio": 0.11428571428571428
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.2631578947368421,
+"ratio": 0.15789473684210525
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "VENMO",
+"sim": 0.2,
+"ratio": 0.0
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "MCDONALD'S F1234",
+"sim": 0.37037037037037035,
+"ratio": 0.18181818181818182
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "McDonalds",
+"sim": 0.25,
+"ratio": 0.15384615384615385
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "NOODLES & CO",
+"sim": 0.32,
+"ratio": 0.0
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "Noodles and Company",
+"sim": 0.35294117647058826,
+"ratio": 0.2222222222222222
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "Spotify USA",
+"sim": 0.07692307692307693,
+"ratio": 0.07142857142857142
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "SPOTIFY",
+"sim": 0.09090909090909091,
+"ratio": 0.0
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "Amazon.com*2K4HG9",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.6875,
+"ratio": 0.4444444444444444
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.6451612903225806,
+"ratio": 0.17142857142857143
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.2631578947368421,
+"ratio": 0.08695652173913043
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "golf galaxy",
+"sim": 0.15384615384615385,
+"ratio": 0.07142857142857142
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.38095238095238093,
+"ratio": 0.13793103448275862
+},
+{
+"a": "Amazon.com*2K4HG9",
+"b": "café ñoño",
+"sim": 0.36363636363636365,
+"ratio": 0.23076923076923078
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "WHOLE FOODS #999",
+"sim": 0.17142857142857143,
+"ratio": 0.17142857142857143
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "Whole Foods Market NYC",
+"sim": 0.2564102564102564,
+"ratio": 0.24390243902439024
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "TRADER JOES 552",
+"sim": 0.23529411764705882,
+"ratio": 0.23529411764705882
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "Trader Joe's",
+"sim": 0.27586206896551724,
+"ratio": 0.06451612903225806
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "SHELL OIL 5521",
+"sim": 0.18181818181818182,
+"ratio": 0.18181818181818182
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.14634146341463414,
+"ratio": 0.09302325581395349
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.3157894736842105,
+"ratio": 0.25
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "NETFLIX.COM",
+"sim": 0.07142857142857142,
+"ratio": 0.06666666666666667
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.06451612903225806,
+"ratio": 0.043478260869565216
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.15,
+"ratio": 0.15
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "COSTCO GAS #123",
+"sim": 0.17647058823529413,
+"ratio": 0.17647058823529413
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.3,
+"ratio": 0.046511627906976744
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "UBER EATS",
+"sim": 0.23076923076923078,
+"ratio": 0.14285714285714285
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "CHIPOTLE 2231",
+"sim": 0.125,
+"ratio": 0.125
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.0625,
+"ratio": 0.058823529411764705
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "PANERA BREAD #44",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "Panera",
+"sim": 0.17391304347826086,
+"ratio": 0.0
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2608695652173913,
+"ratio": 0.2033898305084746
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "KROGER",
+"sim": 0.17391304347826086,
+"ratio": 0.16
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": " ",
+"sim": 0.1,
+"ratio": 0.1
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "a",
+"sim": 0.1111111111111111,
+"ratio": 0.0
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "ab",
+"sim": 0.10526315789473684,
+"ratio": 0.0
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "abc",
+"sim": 0.1,
+"ratio": 0.0
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.17142857142857143,
+"ratio": 0.16216216216216217
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "zzz unknown",
+"sim": 0.2857142857142857,
+"ratio": 0.13333333333333333
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "Investing Transfer",
+"sim": 0.17142857142857143,
+"ratio": 0.05405405405405406
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.3,
+"ratio": 0.3
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "VENMO",
+"sim": 0.09090909090909091,
+"ratio": 0.08333333333333333
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "MCDONALD'S F1234",
+"sim": 0.27586206896551724,
+"ratio": 0.22857142857142856
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "McDonalds",
+"sim": 0.15384615384615385,
+"ratio": 0.07142857142857142
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "NOODLES & CO",
+"sim": 0.2222222222222222,
+"ratio": 0.1935483870967742
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "Noodles and Company",
+"sim": 0.2222222222222222,
+"ratio": 0.15789473684210525
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "Spotify USA",
+"sim": 0.2857142857142857,
+"ratio": 0.26666666666666666
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "SPOTIFY",
+"sim": 0.08333333333333333,
+"ratio": 0.07692307692307693
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.6875,
+"ratio": 0.4444444444444444
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.48484848484848486,
+"ratio": 0.43243243243243246
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.15,
+"ratio": 0.125
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "golf galaxy",
+"sim": 0.07142857142857142,
+"ratio": 0.06666666666666667
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.2608695652173913,
+"ratio": 0.25806451612903225
+},
+{
+"a": "AMZN Mktp US*2K4HG9",
+"b": "café ñoño",
+"sim": 0.25,
+"ratio": 0.07142857142857142
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "WHOLE FOODS #999",
+"sim": 0.2222222222222222,
+"ratio": 0.11764705882352941
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "Whole Foods Market NYC",
+"sim": 0.15789473684210525,
+"ratio": 0.1
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "TRADER JOES 552",
+"sim": 0.24242424242424243,
+"ratio": 0.24242424242424243
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "Trader Joe's",
+"sim": 0.2857142857142857,
+"ratio": 0.06666666666666667
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "SHELL OIL 5521",
+"sim": 0.1875,
+"ratio": 0.1875
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.16,
+"ratio": 0.15789473684210525
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.4,
+"ratio": 0.3333333333333333
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.3783783783783784,
+"ratio": 0.358974358974359
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "NETFLIX.COM",
+"sim": 0.07407407407407407,
+"ratio": 0.06896551724137931
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.06666666666666667,
+"ratio": 0.044444444444444446
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.2564102564102564,
+"ratio": 0.2564102564102564
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "COSTCO GAS #123",
+"sim": 0.30303030303030304,
+"ratio": 0.30303030303030304
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.20512820512820512,
+"ratio": 0.19047619047619047
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "UBER EATS",
+"sim": 0.08,
+"ratio": 0.07407407407407407
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "CHIPOTLE 2231",
+"sim": 0.1935483870967742,
+"ratio": 0.1935483870967742
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.25806451612903225,
+"ratio": 0.24242424242424243
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "PANERA BREAD #44",
+"sim": 0.42857142857142855,
+"ratio": 0.35294117647058826
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "Panera",
+"sim": 0.18181818181818182,
+"ratio": 0.08333333333333333
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.35555555555555557,
+"ratio": 0.3103448275862069
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "KROGER",
+"sim": 0.18181818181818182,
+"ratio": 0.16666666666666666
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": " ",
+"sim": 0.10526315789473684,
+"ratio": 0.10526315789473684
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "a",
+"sim": 0.9,
+"ratio": 0.0
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "ab",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "abc",
+"sim": 0.21052631578947367,
+"ratio": 0.0
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.29411764705882354,
+"ratio": 0.2777777777777778
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "zzz unknown",
+"sim": 0.2222222222222222,
+"ratio": 0.06896551724137931
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "Investing Transfer",
+"sim": 0.17647058823529413,
+"ratio": 0.05555555555555555
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.46153846153846156,
+"ratio": 0.46153846153846156
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "VENMO",
+"sim": 0.19047619047619047,
+"ratio": 0.17391304347826086
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "MCDONALD'S F1234",
+"sim": 0.4117647058823529,
+"ratio": 0.4117647058823529
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "McDonalds",
+"sim": 0.32,
+"ratio": 0.07407407407407407
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "NOODLES & CO",
+"sim": 0.15384615384615385,
+"ratio": 0.13333333333333333
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "Noodles and Company",
+"sim": 0.2857142857142857,
+"ratio": 0.10810810810810811
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "Spotify USA",
+"sim": 0.07407407407407407,
+"ratio": 0.06896551724137931
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "SPOTIFY",
+"sim": 0.17391304347826086,
+"ratio": 0.16
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.6451612903225806,
+"ratio": 0.17142857142857143
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.48484848484848486,
+"ratio": 0.43243243243243246
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.2564102564102564,
+"ratio": 0.2127659574468085
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "golf galaxy",
+"sim": 0.14814814814814814,
+"ratio": 0.06896551724137931
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.3333333333333333,
+"ratio": 0.3333333333333333
+},
+{
+"a": "AMAZON PRIME*1A2B3",
+"b": "café ñoño",
+"sim": 0.2608695652173913,
+"ratio": 0.07407407407407407
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "WHOLE FOODS #999",
+"sim": 0.29411764705882354,
+"ratio": 0.2222222222222222
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "Whole Foods Market NYC",
+"sim": 0.4,
+"ratio": 0.19607843137254902
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "TRADER JOES 552",
+"sim": 0.09090909090909091,
+"ratio": 0.09090909090909091
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "Trader Joe's",
+"sim": 0.11428571428571428,
+"ratio": 0.04878048780487805
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "SHELL OIL 5521",
+"sim": 0.18604651162790697,
+"ratio": 0.18604651162790697
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.20408163265306123,
+"ratio": 0.20408163265306123
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.2553191489361702,
+"ratio": 0.22641509433962265
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.18181818181818182,
+"ratio": 0.16
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "NETFLIX.COM",
+"sim": 0.058823529411764705,
+"ratio": 0.05
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.16216216216216217,
+"ratio": 0.10714285714285714
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.28,
+"ratio": 0.28
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "COSTCO GAS #123",
+"sim": 0.3181818181818182,
+"ratio": 0.3181818181818182
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.043478260869565216,
+"ratio": 0.03773584905660377
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "UBER EATS",
+"sim": 0.125,
+"ratio": 0.10526315789473684
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "CHIPOTLE 2231",
+"sim": 0.19047619047619047,
+"ratio": 0.19047619047619047
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.2631578947368421,
+"ratio": 0.22727272727272727
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "PANERA BREAD #44",
+"sim": 0.2857142857142857,
+"ratio": 0.26666666666666666
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "Panera",
+"sim": 0.13793103448275862,
+"ratio": 0.0
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2318840579710145,
+"ratio": 0.2318840579710145
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "KROGER",
+"sim": 0.13793103448275862,
+"ratio": 0.11428571428571428
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": " ",
+"sim": 0.06666666666666667,
+"ratio": 0.06666666666666667
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "a",
+"sim": 0.08333333333333333,
+"ratio": 0.0
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "ab",
+"sim": 0.16,
+"ratio": 0.0
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "abc",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.1951219512195122,
+"ratio": 0.1702127659574468
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "zzz unknown",
+"sim": 0.11764705882352941,
+"ratio": 0.05
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "Investing Transfer",
+"sim": 0.14634146341463414,
+"ratio": 0.0425531914893617
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.2777777777777778,
+"ratio": 0.24
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "VENMO",
+"sim": 0.07142857142857142,
+"ratio": 0.058823529411764705
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "MCDONALD'S F1234",
+"sim": 0.2857142857142857,
+"ratio": 0.2222222222222222
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "McDonalds",
+"sim": 0.1875,
+"ratio": 0.0
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "NOODLES & CO",
+"sim": 0.24242424242424243,
+"ratio": 0.1951219512195122
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "Noodles and Company",
+"sim": 0.3333333333333333,
+"ratio": 0.08333333333333333
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "Spotify USA",
+"sim": 0.23529411764705882,
+"ratio": 0.1
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "SPOTIFY",
+"sim": 0.2,
+"ratio": 0.16666666666666666
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.15789473684210525,
+"ratio": 0.043478260869565216
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.15,
+"ratio": 0.125
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2564102564102564,
+"ratio": 0.1276595744680851
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "golf galaxy",
+"sim": 0.9,
+"ratio": 0.05
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.27586206896551724,
+"ratio": 0.14634146341463414
+},
+{
+"a": "GOLF GALAXY #4401 BROOKLYN NY",
+"b": "café ñoño",
+"sim": 0.26666666666666666,
+"ratio": 0.05263157894736842
+},
+{
+"a": "golf galaxy",
+"b": "WHOLE FOODS #999",
+"sim": 0.2962962962962963,
+"ratio": 0.07407407407407407
+},
+{
+"a": "golf galaxy",
+"b": "Whole Foods Market NYC",
+"sim": 0.36363636363636365,
+"ratio": 0.24242424242424243
+},
+{
+"a": "golf galaxy",
+"b": "TRADER JOES 552",
+"sim": 0.15384615384615385,
+"ratio": 0.07692307692307693
+},
+{
+"a": "golf galaxy",
+"b": "Trader Joe's",
+"sim": 0.17391304347826086,
+"ratio": 0.08695652173913043
+},
+{
+"a": "golf galaxy",
+"b": "SHELL OIL 5521",
+"sim": 0.24,
+"ratio": 0.08
+},
+{
+"a": "golf galaxy",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.2,
+"ratio": 0.06451612903225806
+},
+{
+"a": "golf galaxy",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.22857142857142856,
+"ratio": 0.05714285714285714
+},
+{
+"a": "golf galaxy",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.1875,
+"ratio": 0.0625
+},
+{
+"a": "golf galaxy",
+"b": "NETFLIX.COM",
+"sim": 0.09090909090909091,
+"ratio": 0.0
+},
+{
+"a": "golf galaxy",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.24,
+"ratio": 0.05263157894736842
+},
+{
+"a": "golf galaxy",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.2962962962962963,
+"ratio": 0.0625
+},
+{
+"a": "golf galaxy",
+"b": "COSTCO GAS #123",
+"sim": 0.38095238095238093,
+"ratio": 0.07692307692307693
+},
+{
+"a": "golf galaxy",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.058823529411764705,
+"ratio": 0.05714285714285714
+},
+{
+"a": "golf galaxy",
+"b": "UBER EATS",
+"sim": 0.2,
+"ratio": 0.1
+},
+{
+"a": "golf galaxy",
+"b": "CHIPOTLE 2231",
+"sim": 0.25,
+"ratio": 0.08333333333333333
+},
+{
+"a": "golf galaxy",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.3076923076923077,
+"ratio": 0.07692307692307693
+},
+{
+"a": "golf galaxy",
+"b": "PANERA BREAD #44",
+"sim": 0.17391304347826086,
+"ratio": 0.07407407407407407
+},
+{
+"a": "golf galaxy",
+"b": "Panera",
+"sim": 0.23529411764705882,
+"ratio": 0.23529411764705882
+},
+{
+"a": "golf galaxy",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.0784313725490196,
+"ratio": 0.0392156862745098
+},
+{
+"a": "golf galaxy",
+"b": "KROGER",
+"sim": 0.11764705882352941,
+"ratio": 0.0
+},
+{
+"a": "golf galaxy",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "golf galaxy",
+"b": " ",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "golf galaxy",
+"b": "a",
+"sim": 0.16666666666666666,
+"ratio": 0.16666666666666666
+},
+{
+"a": "golf galaxy",
+"b": "ab",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "golf galaxy",
+"b": "abc",
+"sim": 0.14285714285714285,
+"ratio": 0.14285714285714285
+},
+{
+"a": "golf galaxy",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.13793103448275862,
+"ratio": 0.06896551724137931
+},
+{
+"a": "golf galaxy",
+"b": "zzz unknown",
+"sim": 0.09090909090909091,
+"ratio": 0.09090909090909091
+},
+{
+"a": "golf galaxy",
+"b": "Investing Transfer",
+"sim": 0.13793103448275862,
+"ratio": 0.13793103448275862
+},
+{
+"a": "golf galaxy",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.3333333333333333,
+"ratio": 0.0625
+},
+{
+"a": "golf galaxy",
+"b": "VENMO",
+"sim": 0.125,
+"ratio": 0.0
+},
+{
+"a": "golf galaxy",
+"b": "MCDONALD'S F1234",
+"sim": 0.2608695652173913,
+"ratio": 0.07407407407407407
+},
+{
+"a": "golf galaxy",
+"b": "McDonalds",
+"sim": 0.3,
+"ratio": 0.3
+},
+{
+"a": "golf galaxy",
+"b": "NOODLES & CO",
+"sim": 0.2857142857142857,
+"ratio": 0.08695652173913043
+},
+{
+"a": "golf galaxy",
+"b": "Noodles and Company",
+"sim": 0.4,
+"ratio": 0.4
+},
+{
+"a": "golf galaxy",
+"b": "Spotify USA",
+"sim": 0.36363636363636365,
+"ratio": 0.2727272727272727
+},
+{
+"a": "golf galaxy",
+"b": "SPOTIFY",
+"sim": 0.3333333333333333,
+"ratio": 0.0
+},
+{
+"a": "golf galaxy",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.07692307692307693,
+"ratio": 0.07142857142857142
+},
+{
+"a": "golf galaxy",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.07142857142857142,
+"ratio": 0.06666666666666667
+},
+{
+"a": "golf galaxy",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2222222222222222,
+"ratio": 0.06896551724137931
+},
+{
+"a": "golf galaxy",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.9,
+"ratio": 0.05
+},
+{
+"a": "golf galaxy",
+"b": "golf galaxy",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "golf galaxy",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.23529411764705882,
+"ratio": 0.08695652173913043
+},
+{
+"a": "golf galaxy",
+"b": "café ñoño",
+"sim": 0.2222222222222222,
+"ratio": 0.1
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "WHOLE FOODS #999",
+"sim": 0.35294117647058826,
+"ratio": 0.14285714285714285
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "Whole Foods Market NYC",
+"sim": 0.14285714285714285,
+"ratio": 0.17647058823529413
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "TRADER JOES 552",
+"sim": 0.37037037037037035,
+"ratio": 0.37037037037037035
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "Trader Joe's",
+"sim": 0.4444444444444444,
+"ratio": 0.08333333333333333
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "SHELL OIL 5521",
+"sim": 0.3076923076923077,
+"ratio": 0.3076923076923077
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.26666666666666666,
+"ratio": 0.25
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.3333333333333333,
+"ratio": 0.2777777777777778
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.2222222222222222,
+"ratio": 0.18181818181818182
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "NETFLIX.COM",
+"sim": 0.35294117647058826,
+"ratio": 0.17391304347826086
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.1,
+"ratio": 0.05128205128205128
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.30303030303030304,
+"ratio": 0.30303030303030304
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "COSTCO GAS #123",
+"sim": 0.37037037037037035,
+"ratio": 0.37037037037037035
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.13793103448275862,
+"ratio": 0.1111111111111111
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "UBER EATS",
+"sim": 0.13333333333333333,
+"ratio": 0.09523809523809523
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "CHIPOTLE 2231",
+"sim": 0.16,
+"ratio": 0.16
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.19047619047619047,
+"ratio": 0.14814814814814814
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "PANERA BREAD #44",
+"sim": 0.2222222222222222,
+"ratio": 0.21428571428571427
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "Panera",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.2857142857142857,
+"ratio": 0.2692307692307692
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "KROGER",
+"sim": 0.16666666666666666,
+"ratio": 0.1111111111111111
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": " ",
+"sim": 0.15384615384615385,
+"ratio": 0.15384615384615385
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "a",
+"sim": 0.2857142857142857,
+"ratio": 0.0
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "ab",
+"sim": 0.25,
+"ratio": 0.0
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "abc",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.3333333333333333,
+"ratio": 0.2
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "zzz unknown",
+"sim": 0.23529411764705882,
+"ratio": 0.08695652173913043
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "Investing Transfer",
+"sim": 0.16666666666666666,
+"ratio": 0.06666666666666667
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.24242424242424243,
+"ratio": 0.24242424242424243
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "VENMO",
+"sim": 0.18181818181818182,
+"ratio": 0.11764705882352941
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "MCDONALD'S F1234",
+"sim": 0.2857142857142857,
+"ratio": 0.2857142857142857
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "McDonalds",
+"sim": 0.13333333333333333,
+"ratio": 0.0
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "NOODLES & CO",
+"sim": 0.25,
+"ratio": 0.16666666666666666
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "Noodles and Company",
+"sim": 0.24,
+"ratio": 0.12903225806451613
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "Spotify USA",
+"sim": 0.11764705882352941,
+"ratio": 0.08695652173913043
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "SPOTIFY",
+"sim": 0.15384615384615385,
+"ratio": 0.10526315789473684
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.38095238095238093,
+"ratio": 0.13793103448275862
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.2608695652173913,
+"ratio": 0.25806451612903225
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2727272727272727,
+"ratio": 0.26666666666666666
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.27586206896551724,
+"ratio": 0.24390243902439024
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "golf galaxy",
+"sim": 0.23529411764705882,
+"ratio": 0.08695652173913043
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 1.0,
+"ratio": 1.0
+},
+{
+"a": "ÇAFÉ ÑOÑO 12",
+"b": "café ñoño",
+"sim": 0.9230769230769231,
+"ratio": 0.09523809523809523
+},
+{
+"a": "café ñoño",
+"b": "WHOLE FOODS #999",
+"sim": 0.3333333333333333,
+"ratio": 0.08
+},
+{
+"a": "café ñoño",
+"b": "Whole Foods Market NYC",
+"sim": 0.06896551724137931,
+"ratio": 0.12903225806451613
+},
+{
+"a": "café ñoño",
+"b": "TRADER JOES 552",
+"sim": 0.3333333333333333,
+"ratio": 0.08333333333333333
+},
+{
+"a": "café ñoño",
+"b": "Trader Joe's",
+"sim": 0.42105263157894735,
+"ratio": 0.2857142857142857
+},
+{
+"a": "café ñoño",
+"b": "SHELL OIL 5521",
+"sim": 0.25,
+"ratio": 0.08695652173913043
+},
+{
+"a": "café ñoño",
+"b": "SHELL OIL 5521 10/05",
+"sim": 0.25,
+"ratio": 0.06896551724137931
+},
+{
+"a": "café ñoño",
+"b": "CAPITAL ONE AUTOPAY PYMT",
+"sim": 0.3870967741935484,
+"ratio": 0.06060606060606061
+},
+{
+"a": "café ñoño",
+"b": "AMEX EPAYMENT ACH PMT",
+"sim": 0.14285714285714285,
+"ratio": 0.06666666666666667
+},
+{
+"a": "café ñoño",
+"b": "NETFLIX.COM",
+"sim": 0.2222222222222222,
+"ratio": 0.0
+},
+{
+"a": "café ñoño",
+"b": "NETFLIX.COM 866-579-7172 CA",
+"sim": 0.19047619047619047,
+"ratio": 0.05555555555555555
+},
+{
+"a": "café ñoño",
+"b": "COSTCO WHOLESALE #123",
+"sim": 0.34782608695652173,
+"ratio": 0.06666666666666667
+},
+{
+"a": "café ñoño",
+"b": "COSTCO GAS #123",
+"sim": 0.35294117647058826,
+"ratio": 0.08333333333333333
+},
+{
+"a": "café ñoño",
+"b": "Uber *TRIP HELP.UBER.COM",
+"sim": 0.13333333333333333,
+"ratio": 0.06060606060606061
+},
+{
+"a": "café ñoño",
+"b": "UBER EATS",
+"sim": 0.125,
+"ratio": 0.1111111111111111
+},
+{
+"a": "café ñoño",
+"b": "CHIPOTLE 2231",
+"sim": 0.26666666666666666,
+"ratio": 0.09090909090909091
+},
+{
+"a": "café ñoño",
+"b": "CHIPOTLE ONLINE",
+"sim": 0.2727272727272727,
+"ratio": 0.08333333333333333
+},
+{
+"a": "café ñoño",
+"b": "PANERA BREAD #44",
+"sim": 0.21052631578947367,
+"ratio": 0.08
+},
+{
+"a": "café ñoño",
+"b": "Panera",
+"sim": 0.15384615384615385,
+"ratio": 0.13333333333333333
+},
+{
+"a": "café ñoño",
+"b": "PURCHASE AUTHORIZED ON 10/04 KROGER 0932",
+"sim": 0.3333333333333333,
+"ratio": 0.04081632653061224
+},
+{
+"a": "café ñoño",
+"b": "KROGER",
+"sim": 0.15384615384615385,
+"ratio": 0.0
+},
+{
+"a": "café ñoño",
+"b": "",
+"sim": 0.0,
+"ratio": 0.0
+},
+{
+"a": "café ñoño",
+"b": " ",
+"sim": 0.2,
+"ratio": 0.2
+},
+{
+"a": "café ñoño",
+"b": "a",
+"sim": 0.25,
+"ratio": 0.2
+},
+{
+"a": "café ñoño",
+"b": "ab",
+"sim": 0.2222222222222222,
+"ratio": 0.18181818181818182
+},
+{
+"a": "café ñoño",
+"b": "abc",
+"sim": 0.2,
+"ratio": 0.16666666666666666
+},
+{
+"a": "café ñoño",
+"b": "ZZZ UNKNOWN VENDOR",
+"sim": 0.32,
+"ratio": 0.07407407407407407
+},
+{
+"a": "café ñoño",
+"b": "zzz unknown",
+"sim": 0.2222222222222222,
+"ratio": 0.2
+},
+{
+"a": "café ñoño",
+"b": "Investing Transfer",
+"sim": 0.16,
+"ratio": 0.14814814814814814
+},
+{
+"a": "café ñoño",
+"b": "VENMO PAYMENT 1234567",
+"sim": 0.2,
+"ratio": 0.06666666666666667
+},
+{
+"a": "café ñoño",
+"b": "VENMO",
+"sim": 0.16666666666666666,
+"ratio": 0.0
+},
+{
+"a": "café ñoño",
+"b": "MCDONALD'S F1234",
+"sim": 0.3157894736842105,
+"ratio": 0.08
+},
+{
+"a": "café ñoño",
+"b": "McDonalds",
+"sim": 0.25,
+"ratio": 0.2222222222222222
+},
+{
+"a": "café ñoño",
+"b": "NOODLES & CO",
+"sim": 0.23529411764705882,
+"ratio": 0.09523809523809523
+},
+{
+"a": "café ñoño",
+"b": "Noodles and Company",
+"sim": 0.15384615384615385,
+"ratio": 0.21428571428571427
+},
+{
+"a": "café ñoño",
+"b": "Spotify USA",
+"sim": 0.1111111111111111,
+"ratio": 0.2
+},
+{
+"a": "café ñoño",
+"b": "SPOTIFY",
+"sim": 0.14285714285714285,
+"ratio": 0.0
+},
+{
+"a": "café ñoño",
+"b": "Amazon.com*2K4HG9",
+"sim": 0.2727272727272727,
+"ratio": 0.15384615384615385
+},
+{
+"a": "café ñoño",
+"b": "AMZN Mktp US*2K4HG9",
+"sim": 0.25,
+"ratio": 0.07142857142857142
+},
+{
+"a": "café ñoño",
+"b": "AMAZON PRIME*1A2B3",
+"sim": 0.2608695652173913,
+"ratio": 0.07407407407407407
+},
+{
+"a": "café ñoño",
+"b": "GOLF GALAXY #4401 BROOKLYN NY",
+"sim": 0.26666666666666666,
+"ratio": 0.05263157894736842
+},
+{
+"a": "café ñoño",
+"b": "golf galaxy",
+"sim": 0.2222222222222222,
+"ratio": 0.1
+},
+{
+"a": "café ñoño",
+"b": "ÇAFÉ ÑOÑO 12",
+"sim": 0.9230769230769231,
+"ratio": 0.09523809523809523
+},
+{
+"a": "café ñoño",
+"b": "café ñoño",
+"sim": 1.0,
+"ratio": 1.0
+}
+],
+"dates": [
+{
+"raw": "2026-10-01",
+"iso": "2026-10-01"
+},
+{
+"raw": "2026-10-1",
+"iso": "2026-10-01"
+},
+{
+"raw": "2026-1-05",
+"iso": "2026-01-05"
+},
+{
+"raw": "2026-10-01 12:34:56",
+"iso": "2026-10-01"
+},
+{
+"raw": "2026-10-01T12:34:56",
+"iso": "2026-10-01"
+},
+{
+"raw": "2026/10/10",
+"iso": "2026-10-10"
+},
+{
+"raw": "10/05/2026",
+"iso": "2026-10-05"
+},
+{
+"raw": "10/5/2026",
+"iso": "2026-10-05"
+},
+{
+"raw": "1/2/2026",
+"iso": "2026-01-02"
+},
+{
+"raw": "10/05/26",
+"iso": "2026-10-05"
+},
+{
+"raw": "10/05/68",
+"iso": "2068-10-05"
+},
+{
+"raw": "10/05/69",
+"iso": "2069-10-05"
+},
+{
+"raw": "10/05/99",
+"iso": "1999-10-05"
+},
+{
+"raw": "Oct 8, 2026",
+"iso": "2026-10-08"
+},
+{
+"raw": "Oct 08 2026",
+"iso": "2026-10-08"
+},
+{
+"raw": "October 8, 2026",
+"iso": "2026-10-08"
+},
+{
+"raw": "oct 8, 2026",
+"iso": "2026-10-08"
+},
+{
+"raw": "Oct. 8, 2026",
+"iso": "2026-10-08"
+},
+{
+"raw": "8 Oct 2026",
+"iso": "2026-10-08"
+},
+{
+"raw": "08-Oct-2026",
+"iso": "2026-10-08"
+},
+{
+"raw": "8-Oct-26",
+"iso": "2026-10-08"
+},
+{
+"raw": "Sept 3, 2026",
+"iso": "2026-09-03"
+},
+{
+"raw": "Sep 3, 2026",
+"iso": "2026-09-03"
+},
+{
+"raw": "13/05/2026",
+"iso": "2026-05-13"
+},
+{
+"raw": "25/12/2026",
+"iso": "2026-12-25"
+},
+{
+"raw": "12/25/2026",
+"iso": "2026-12-25"
+},
+{
+"raw": "02/30/2026",
+"iso": null
+},
+{
+"raw": "2026-02-30",
+"iso": null
+},
+{
+"raw": "2026-13-01",
+"iso": null
+},
+{
+"raw": "",
+"iso": null
+},
+{
+"raw": "   ",
+"iso": null
+},
+{
+"raw": "not a date",
+"iso": null
+},
+{
+"raw": "10/05",
+"iso": "0001-10-05"
+},
+{
+"raw": "2026",
+"iso": "2026-01-01"
+},
+{
+"raw": "Dec 31, 2026",
+"iso": "2026-12-31"
+},
+{
+"raw": "Feb 29, 2028",
+"iso": "2028-02-29"
+},
+{
+"raw": "Feb 29, 2027",
+"iso": null
+},
+{
+"raw": "2028-02-29",
+"iso": "2028-02-29"
+},
+{
+"raw": "20261005",
+"iso": "2026-10-05"
+},
+{
+"raw": "10-05-2026",
+"iso": "2026-10-05"
+},
+{
+"raw": "10.05.2026",
+"iso": "2026-10-05"
+},
+{
+"raw": "5th Oct 2026",
+"iso": "2026-10-05"
+},
+{
+"raw": "Oct 5th, 2026",
+"iso": "2026-10-05"
+},
+{
+"raw": "Monday, Oct 5, 2026",
+"iso": "2026-10-05"
+},
+{
+"raw": "12/31/99",
+"iso": "1999-12-31"
+},
+{
+"raw": "1/1/00",
+"iso": "2000-01-01"
+}
+],
+"money": [
+{
+"raw": "54.10",
+"value": 54.1
+},
+{
+"raw": "$1,200.00",
+"value": 1200.0
+},
+{
+"raw": " $ 15.49 ",
+"value": 15.49
+},
+{
+"raw": "(5.00)",
+"value": -5.0
+},
+{
+"raw": "-5",
+"value": -5.0
+},
+{
+"raw": "+5",
+"value": 5.0
+},
+{
+"raw": "1e3",
+"value": 1000.0
+},
+{
+"raw": ".5",
+"value": 0.5
+},
+{
+"raw": "5.",
+"value": 5.0
+},
+{
+"raw": "",
+"value": null
+},
+{
+"raw": "abc",
+"value": null
+},
+{
+"raw": "1,2,3",
+"value": 123.0
+},
+{
+"raw": "$",
+"value": null
+},
+{
+"raw": "--5",
+"value": null
+},
+{
+"raw": "0",
+"value": 0.0
+},
+{
+"raw": "-0",
+"value": 0.0
+},
+{
+"raw": "12 34",
+"value": 1234.0
+},
+{
+"raw": "1_000",
+"value": null
+},
+{
+"raw": "0x10",
+"value": null
+},
+{
+"raw": "inf",
+"value": "infinite"
+},
+{
+"raw": "nan",
+"value": null
+},
+{
+"raw": "١٢",
+"value": null
+}
+]
+}

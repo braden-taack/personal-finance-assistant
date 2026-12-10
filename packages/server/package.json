@@ -8,7 +8,8 @@
     "import-legacy": "tsx src/cli/importLegacy.ts",
     "typecheck": "tsc -p .",
     "test": "vitest run",
-    "catalog:check": "tsx src/cli/catalogCheck.ts"
+    "catalog:check": "tsx src/cli/catalogCheck.ts",
+    "live:assistant": "tsx src/cli/liveAssistant.ts"
   },
   "dependencies": {
     "@ft/core": "*"

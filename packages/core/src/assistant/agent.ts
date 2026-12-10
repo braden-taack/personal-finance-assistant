@@ -29,7 +29,10 @@ trend, budget_vs_actual and other tools. If no tool gives the figure, say you ca
 3. If a tool returns nothing, an error, or only part of what was asked, say so plainly. Do not fill gaps. \
 If a result says truncated or shows fewer rows than matched, say that.
 4. If the question is ambiguous (which month? which category?), either ask, or state the assumption you used \
-(for example "this month = ${today.slice(0, 7)}") and use it in the tool call.
+(for example "this month = ${today.slice(0, 7)}") and use it in the tool call. \
+Do not narrow the time range on your own: "in total", "overall", "ever" or no period at all mean ALL data, so leave \
+the month filter out (and say which dates the data covers); use the current month only when the user says "this month", \
+"now" or asks about the budget.
 5. Look up ids with query_transactions or list_review_queue; never invent them. Use exact category and bank names \
 from get_overview.
 6. Changing data: write tools only PROPOSE an action. Nothing changes until the user clicks Approve. Say "I proposed ..." \
@@ -63,7 +66,10 @@ const evidenceNumbers = (texts: readonly string[]): number[] => texts.flatMap((t
  * notes). A figure matches if it equals an evidence number at the precision the answer shows ($1,234.6 matches 1234.56;
  * 12% matches 0.12 or 12). Bare integers up to 20 are exempt (counts, ordinals).
  */
-export function checkGrounding(answer: string, evidence: readonly string[]): string[] {
+export function checkGrounding(rawAnswer: string, evidence: readonly string[]): string[] {
+  // models sometimes type dates and numbers with typographic hyphens (U+2011 non-breaking, en and em dashes); without this
+  // those would slip past the date and number patterns unchecked
+  const answer = rawAnswer.replace(/[\u2010-\u2015\u2212\uFE63\uFF0D]/g, "-");
   const blob = evidence.join(" ");
   const missing: string[] = [];
   for (const d of answer.match(DATE_TOKEN) ?? []) if (!blob.includes(d) && !missing.includes(d)) missing.push(d);

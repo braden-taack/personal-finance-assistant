@@ -189,6 +189,10 @@ describe("grounding check", () => {
     expect(checkGrounding("1. Groceries\n2. Rent\nYou have 3 items.", ev)).toEqual([]);
     expect(checkGrounding("Up 45%.", ev)).toEqual(["45%"]);
     expect(checkGrounding("Budget of $500", [...ev, "set the budget to 500"])).toEqual([]);
+    // typographic hyphens must not hide a date or a negative number from the check
+    expect(checkGrounding("That was on 2026\u201104\u201101.", ev)).toEqual(["2026-04-01"]);
+    expect(checkGrounding("That was on 2026\u201303\u201315.", ev)).toEqual([]);
+    expect(checkGrounding("Down \u2212$300.00 and \u2013$41.67.", ev)).toEqual(["-$300.00", "-$41.67"]);
   });
 });
 

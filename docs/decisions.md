@@ -283,3 +283,19 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   production access is a separate application; the Settings card says so.
 - Because the schema moved to v8, the TypeScript database can no longer be opened by the retired Python app (irrelevant now).
   The legacy importer upgrades its copy of an old file to v8 before importing.
+
+## 2026-12-10: live assistant test against a real model
+- `npm run live:assistant -w @ft/server [-- --model <id>]` runs the real agent against LM Studio on a seeded throwaway
+  database (clock set after the catalog dates) and checks answers against figures computed independently, plus tool use,
+  grounding warnings and that a write request is staged but never applied. 13 cases: totals, budgets, shared expenses, my
+  share vs full amount, review queue, a question with no data, an off-topic question, overspending, missing planning inputs,
+  catalog dates and sources, an unlisted product, and a staged write.
+- Model tried: `nvidia/nemotron-3-nano-4b` (4B, loaded). First run 9/9 on the original cases; with the M5 probes added 11/13,
+  then 13/13 on three consecutive runs after the fixes below. One model, small sample, temperature 0 (still not fully
+  deterministic): treat as a smoke test, not a guarantee, and rerun after changing prompts or tools.
+- Findings and fixes: (1) a real hole in the grounding check: dates and negative numbers typed with typographic hyphens
+  (U+2011, en/em dash, U+2212) were never checked; they are now normalized before checking (tests added). (2) "in total" was
+  answered for the current month only (grounded, but the wrong question); the prompt now says not to narrow the time range
+  unless asked. (3) Two failures were my own wrong expectations (Gas, not Rent, was the only overage) and a regex that
+  missed a Unicode hyphen. Remaining weakness the check can't catch: a date that exists in the evidence but is attached to the
+  wrong thing (an earlier run called the catalog "as of" the harness's fake today instead of 2026-11-25).

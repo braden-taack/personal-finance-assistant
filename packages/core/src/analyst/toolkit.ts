@@ -171,22 +171,29 @@ export async function recurringDetector(env: AnalystEnv, a: { months?: number; m
 export async function subscriptionAudit(env: AnalystEnv, a: { months?: number } = {}): Promise<Out> {
   const rec = await recurringDetector(env, { months: a.months });
   const today = env.today();
-  const subs = (rec.items as Out[]).filter((i) => i.amount_pattern === "fixed" && ["monthly", "annual", "quarterly"].includes(i.cadence));
+  const p = await loadProfile(env.s);
+  const savings = new Set(await savingsCategories(env.s));
+  const essentials = new Set(p.essentialCategories);
+  const monthlyOf = (i: Out): number => (i.cadence === "monthly" ? i.typical_amount : i.cadence === "quarterly" ? i.typical_amount / 3 : i.typical_amount / 12);
+  const fixed = (rec.items as Out[]).filter((i) => i.amount_pattern === "fixed" && ["monthly", "annual", "quarterly"].includes(i.cadence));
+  const reasonFor = (i: Out): string | null => (savings.has(i.category) ? "savings category" : essentials.has(i.category) ? "essential category" : monthlyOf(i) > 300 ? "over $300 a month" : null);
+  const excluded = fixed.map((i) => ({ merchant: i.merchant, category: i.category, typical_amount: i.typical_amount, cadence: i.cadence, reason: reasonFor(i) })).filter((i) => i.reason);
+  const subs = fixed.filter((i) => !reasonFor(i));
   const flagged: Out[] = subs.map((i) => ({
     ...i,
     price_increase: i.change_vs_earlier_pct !== null && i.change_vs_earlier_pct > 3 && i.last_amount - i.typical_amount > 0.5,
     may_have_ended: daysBetween(today, i.next_expected) > 45,
   }));
-  const monthlyEq = (i: Out): number => (i.cadence === "monthly" ? i.typical_amount : i.cadence === "quarterly" ? i.typical_amount / 3 : i.typical_amount / 12);
+  const monthlyEq = monthlyOf;
   const byCat = new Map<string, number>();
   for (const i of flagged) byCat.set(i.category ?? "Uncategorized", (byCat.get(i.category ?? "Uncategorized") ?? 0) + monthlyEq(i));
   return envelope("subscription_audit", env, { months: rec.inputs.months }, [
     ...(rec.assumptions as string[]),
-    "A subscription here is a recurring charge with a fixed amount and a monthly, quarterly or annual cadence.",
+    "A subscription here is a recurring charge with a fixed amount and a monthly, quarterly or annual cadence, that is not in a savings category, not in a category you flagged essential (rent, utilities...), and not over $300 a month. Those are listed under excluded so nothing is hidden.",
     "price_increase: the latest charge is more than 3% (and 50 cents) above the earlier typical amount. may_have_ended: the next expected charge is over 45 days overdue.",
   ], [], {
     count: flagged.length, monthly_cost: r2(sum(flagged.map(monthlyEq))), annual_cost: r2(sum(flagged.map(monthlyEq)) * 12),
-    price_increases: flagged.filter((i) => i.price_increase).length, may_have_ended: flagged.filter((i) => i.may_have_ended).length,
+    price_increases: flagged.filter((i) => i.price_increase).length, excluded, may_have_ended: flagged.filter((i) => i.may_have_ended).length,
     by_category: [...byCat].map(([category, monthly]) => ({ category, monthly_cost: r2(monthly) })).sort((x, y) => y.monthly_cost - x.monthly_cost), items: flagged,
   });
 }

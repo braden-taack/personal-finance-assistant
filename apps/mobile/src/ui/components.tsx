@@ -196,3 +196,31 @@ export function Table<R>({ columns, rows, rowKey, bold, onRowPress, empty = "Not
 }
 
 export const styles = StyleSheet.create({ flex1: { flex: 1 } });
+
+export interface ListField {
+  key: string;
+  label: string;
+  width?: number;
+  options?: readonly string[];
+}
+
+/** A list of rows the user can add to and remove from. Values are kept as strings; the server cleans them up. */
+export function ListEditor({ items, onChange, fields, blank, addLabel }: { items: Array<Record<string, string>>; onChange: (items: Array<Record<string, string>>) => void; fields: ListField[]; blank: Record<string, string>; addLabel: string }) {
+  return (
+    <View style={{ gap: 8 }}>
+      {items.map((it, i) => (
+        <Row key={i} style={{ alignItems: "flex-end" }}>
+          {fields.map((f) =>
+            f.options ? (
+              <Select key={f.key} label={i === 0 ? f.label : undefined} value={it[f.key] || null} options={f.options} width={f.width ?? 130} onChange={(v) => onChange(items.map((x, j) => (j === i ? { ...x, [f.key]: v } : x)))} />
+            ) : (
+              <Field key={f.key} label={i === 0 ? f.label : undefined} value={it[f.key] ?? ""} width={f.width ?? 110} onChangeText={(v) => onChange(items.map((x, j) => (j === i ? { ...x, [f.key]: v } : x)))} />
+            ),
+          )}
+          <Button small kind="secondary" title="✕" onPress={() => onChange(items.filter((_, j) => j !== i))} />
+        </Row>
+      ))}
+      <Row><Button small kind="secondary" title={`+ ${addLabel}`} onPress={() => onChange([...items, { ...blank }])} /></Row>
+    </View>
+  );
+}

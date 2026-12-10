@@ -204,3 +204,28 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   device: the native lock and `SecureStoreSecrets` bundle and typecheck only.
 - Not covered: encryption of `app.db` itself (SQLite is a plain file; use full-disk encryption), and logging is limited
   to the server's start line, with no transaction data written anywhere.
+
+## 2026-12-10: M5b analyst toolkit
+- `packages/core/src/analyst`: 19 deterministic analyses (savings rate, cash-flow forecast, recurring charges,
+  subscription audit, anomaly finder, emergency fund, runway, debt payoff (avalanche vs snowball), utilization, match gap,
+  contribution room, retirement projection, net worth, allocation drift, fee drag, goal planner, sinking funds, paycheck
+  analyzer, planning waterfall). Each returns `inputs`, `assumptions` and `missing_inputs` with its numbers and a
+  not-advice note; they are also registered as assistant tools (now 38, with `get_planning_inputs`) and the system prompt
+  tells the assistant to quote assumptions, relay missing inputs, and not tell the owner what to do with their money.
+- What only the owner knows (age, accounts, debts, match formula, goals, funds, essential categories, order of steps) is one
+  JSON document in `settings` (`analyst_profile`), validated on save. Schema stays v7. Edited on the new Planning page.
+- "Essential vs discretionary" is a list in that profile (not a column on categories), for the same reason.
+- 2026 limits are a data file, `analyst/limits.ts`, with sources and an as-of date; tools flag them stale once the year
+  changes. The numbers come from the owner's plan (checked 2026-11-25) and were NOT re-verified for this milestone.
+- The planning order is editable (reorder on the Planning page). Default follows the plan: essentials, starter fund,
+  401(k) match, high-interest debt (8% APR setting), full fund (3/6/9 months), Roth/HSA, more 401(k), taxable. Surplus is
+  take-home minus the month's whole budget; steps with a monthly cost take only that cost, others what they still need.
+- Deliberately NOT done: estimating tax liability or checking federal withholding (no verified 2026 brackets available),
+  fund recommendations, and anything that needs the product catalog (rate comparison, card rewards, idle-cash cost):
+  those come with M5c.
+- Checked on the owner's real data (scratch copy): every tool runs in milliseconds with no NaN/Infinity. That check found
+  that the subscription audit counted rent and investing transfers as subscriptions ($3,380 a month), so it now excludes
+  savings categories, essential-flagged categories and anything over $300 a month, and lists what it excluded.
+- Formulas are tested against hand-computed values (amortization, future value, limits with catch-ups and the Roth
+  phase-out, fee drag, utilization pay-down). The detectors (recurring, anomalies) use simple, documented heuristics, so
+  expect false positives and misses; their assumptions are in every result.

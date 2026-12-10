@@ -7,6 +7,7 @@ import Assistant from "./src/screens/Assistant";
 import Budget from "./src/screens/Budget";
 import Import from "./src/screens/Import";
 import Paychecks from "./src/screens/Paychecks";
+import Planning from "./src/screens/Planning";
 import Review from "./src/screens/Review";
 import Settings from "./src/screens/Settings";
 import Shared from "./src/screens/Shared";
@@ -29,6 +30,7 @@ const PAGES: Page[] = [
   { key: "assistant", label: "Assistant", Component: Assistant },
   { key: "budget", label: "Budget", Component: Budget },
   { key: "paychecks", label: "Paychecks", Component: Paychecks },
+  { key: "planning", label: "Planning", Component: Planning },
   { key: "shared", label: "Shared", Component: Shared },
   { key: "settings", label: "Settings", Component: Settings },
 ];

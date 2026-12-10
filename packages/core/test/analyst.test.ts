@@ -134,8 +134,10 @@ describe("spending-based tools", () => {
     const monthly = months("2026-04", 6).map((m, i) => tx(`${m}-12`, "NETFLIX.COM 8001", i === 5 ? 17.99 : 15.49, "Entertainment"));
     const weekly = Array.from({ length: 8 }, (_, i) => tx(new Date(Date.UTC(2026, 7, 3 + 7 * i)).toISOString().slice(0, 10), "GYM CLASS 77", 25, "Gym"));
     const ended = months("2026-01", 4).map((m) => tx(`${m}-02`, "OLD MAGAZINE", 9.99, "Entertainment"));
+    const rent = months("2026-04", 6).map((m) => tx(`${m}-01`, "LANDLORD LLC RENT", 1500, "Rent"));
+    const invest = months("2026-04", 6).map((m) => tx(`${m}-03`, "INVESTING TRANSFER", 200, "Investing"));
     const noise = [tx("2026-06-03", "RANDOM CAFE", 8, "Restaurants"), tx("2026-07-21", "RANDOM CAFE", 31, "Restaurants"), tx("2026-09-30", "RANDOM CAFE", 12, "Restaurants")];
-    await insertTransactions(s, [...monthly, ...weekly, ...ended, ...noise], "t");
+    await insertTransactions(s, [...monthly, ...weekly, ...ended, ...rent, ...invest, ...noise], "t");
     const rec: R = await a.recurringDetector(env());
     const by = Object.fromEntries(rec.items.map((i: R) => [i.merchant, i]));
     expect(by["netflix com"]).toMatchObject({ cadence: "monthly", occurrences: 6, typical_amount: 15.49, last_amount: 17.99 });
@@ -149,7 +151,10 @@ describe("spending-based tools", () => {
     expect(audit.items.find((i: R) => i.merchant === "old magazine").may_have_ended).toBe(true);
     expect(audit.items.some((i: R) => i.merchant === "gym class")).toBe(false); // weekly isn't a subscription cadence here
     expect(audit.price_increases).toBe(1);
-    close(audit.monthly_cost, 15.49 + 9.99);
+    close(audit.monthly_cost, 15.49 + 9.99); // rent and the investing transfer are recurring but are not subscriptions
+    expect(audit.excluded.map((e: R) => [e.merchant, e.reason]).sort()).toEqual([["investing transfer", "savings category"], ["landlord llc rent", "over $300 a month"]]);
+    await profile({ essentialCategories: ["Rent"] });
+    expect((await a.subscriptionAudit(env())).excluded.find((e: R) => e.category === "Rent").reason).toBe("essential category");
   });
 
   it("anomaly_finder: unusual amount, duplicate charge and a large first-time merchant", async () => {
@@ -288,5 +293,24 @@ describe("the assistant can call them", () => {
     expect((await assistant.runTool(ctx, "get_planning_inputs", {}, env())).inputs.goals).toHaveLength(1);
     expect((await assistant.runTool(ctx, "planning_waterfall", {}, env())).steps).toHaveLength(8);
     for (const name of Object.keys(a.ANALYST_FUNCTIONS)) expect(assistant.TOOLS).toHaveProperty(name);
+  });
+});
+
+describe("service: planning", () => {
+  it("saves the profile and returns an overview with the missing inputs collected once", async () => {
+    const { createService } = await import("../src");
+    const svc = createService(s, { today: () => TODAY });
+    const before = await svc.planningOverview();
+    const fields = before.missing.map((m) => m.field);
+    expect(new Set(fields).size).toBe(fields.length);
+    expect(fields).toContain("household");
+    await svc.savePlanningProfile({ household: "single", age: "40", matchRatePct: 50, matchCapPct: 6 });
+    const { profile, steps } = await svc.planningProfile();
+    expect(profile).toMatchObject({ household: "single", age: 40 });
+    expect(steps).toHaveLength(8);
+    const after = await svc.planningOverview();
+    expect(after.matchGap.full_match_captured).toBe(true);
+    expect(after.missing.map((m) => m.field)).not.toContain("household");
+    await expect(svc.savePlanningProfile({ matchCapPct: 500 })).rejects.toThrow(/between 0 and 100/);
   });
 });

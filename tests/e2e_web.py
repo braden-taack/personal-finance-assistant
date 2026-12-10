@@ -172,6 +172,20 @@ try:
         expect(page.get_by_text(re.compile("Saved paychecks for"))).to_be_visible()
         print("paychecks: OK")
 
+        # Planning: waterfall renders from the seeded paychecks and budget; entering inputs changes what is asked for
+        go("Planning")
+        expect(page.get_by_text("Where this month's surplus goes")).to_be_visible()
+        expect(page.get_by_text("Starter emergency fund", exact=True).first).to_be_visible()
+        expect(page.get_by_text("Needed to complete the picture")).to_be_visible()
+        expect(page.get_by_text("Informational only").first).to_be_visible()
+        page.get_by_text("Age", exact=True).locator("xpath=following-sibling::input[1]").fill("35")
+        page.get_by_text("Employer adds this % of your contribution", exact=True).locator("xpath=following-sibling::input[1]").fill("50")
+        page.get_by_text("…on contributions up to this % of salary", exact=True).locator("xpath=following-sibling::input[1]").fill("6")
+        page.get_by_role("button", name="Save inputs").first.click()
+        expect(page.get_by_text("Saved. The figures above are updated.")).to_be_visible()
+        expect(page.get_by_text("Already contributing enough for the full match.")).to_be_visible()
+        print("planning: OK")
+
         # Shared + Settings
         go("Shared")
         expect(page.get_by_text("Roommate owes this month")).to_be_visible()

@@ -44,7 +44,10 @@ for lists. Give no financial advice beyond what the data shows.
 analyst tools) return their inputs, assumptions and missing_inputs with the numbers. State the assumptions that matter. \
 If missing_inputs is not empty, tell the user exactly what is missing and that they can enter it on the Planning page; \
 never invent a missing input. Present options and trade-offs, say the result is informational, and don't tell the user \
-what they should do with their money.`;
+what they should do with their money.
+11. Product facts (rates, fees, reward rates, limits) come only from the catalog tools. Always give the as-of date and the \
+source of every catalog figure you quote, say when an entry is stale, and never recommend a product that isn't in the \
+catalog. The catalog lists facts, not rankings; do not rank or endorse institutions.`;
 }
 
 // ---------------------------------------------------------------- grounding check

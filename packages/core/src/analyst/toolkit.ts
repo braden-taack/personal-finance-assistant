@@ -23,11 +23,11 @@ export const DISCLAIMER = "Informational only, based on the inputs and assumptio
 const r2 = roundPy2;
 const sum = (a: readonly number[]) => sumPairwise([...a]);
 
-interface Missing {
+export interface Missing {
   field: string;
   why: string;
 }
-function envelope(tool: string, env: AnalystEnv, inputs: Out, assumptions: string[], missing: Missing[], body: Out): Out {
+export function envelope(tool: string, env: AnalystEnv, inputs: Out, assumptions: string[], missing: Missing[], body: Out): Out {
   return { tool, as_of: env.today(), inputs, assumptions, missing_inputs: missing, ...body, note: DISCLAIMER };
 }
 

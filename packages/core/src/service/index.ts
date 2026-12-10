@@ -18,6 +18,7 @@ import { schemaVersion } from "../db/migrations";
 import * as importer from "../importer";
 import { PLAN_STEP_LABELS, loadProfile, saveProfile, LIMITS_2026, ACCOUNT_KINDS, type Profile } from "../analyst";
 import * as analyst from "../analyst/toolkit";
+import * as catalogTools from "../analyst/catalogTools";
 import * as reports from "../reports";
 import { PAYCHECK_PERIODS, SHARED_SPLIT } from "../config/defaults";
 import { categorizeRows, llmModelSetting, llmParallelSetting } from "../categorize/pipeline";
@@ -417,13 +418,14 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
     /** The headline analyses for the Planning page, each with its assumptions and missing inputs. */
     async planningOverview() {
       const e = { s, today };
-      const [waterfall, emergency, runway, savingsRate, matchGap, room, paycheck, netWorth, subs, forecast] = await Promise.all([
+      const [waterfall, emergency, runway, savingsRate, matchGap, room, paycheck, netWorth, subs, forecast, catalog, rates, idle, cards] = await Promise.all([
         analyst.planningWaterfall(e), analyst.emergencyFundTarget(e), analyst.runway(e), analyst.savingsRate(e), analyst.matchGap(e),
         analyst.contributionRoom(e), analyst.paycheckAnalyzer(e), analyst.netWorth(e), analyst.subscriptionAudit(e), analyst.cashFlowForecast(e),
+        catalogTools.catalogOverview(e), catalogTools.rateCompare(e), catalogTools.idleCashCost(e), catalogTools.cardRewardsOptimizer(e),
       ]);
       const missing = new Map<string, string>();
-      for (const r of [waterfall, emergency, runway, matchGap, room, netWorth, forecast]) for (const m of r.missing_inputs) missing.set(m.field, m.why);
-      return { waterfall, emergency, runway, savingsRate, matchGap, room, paycheck, netWorth, subscriptions: subs, forecast, missing: [...missing].map(([field, why]) => ({ field, why })) };
+      for (const r of [waterfall, emergency, runway, matchGap, room, netWorth, forecast, rates, idle]) for (const m of r.missing_inputs) missing.set(m.field, m.why);
+      return { waterfall, emergency, runway, savingsRate, matchGap, room, paycheck, netWorth, subscriptions: subs, forecast, catalog, rates, idle, cards, missing: [...missing].map(([field, why]) => ({ field, why })) };
     },
 
     // ---------------------------------------------------------------- settings

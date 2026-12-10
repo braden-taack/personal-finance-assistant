@@ -177,6 +177,9 @@ try:
         expect(page.get_by_text("Where this month's surplus goes")).to_be_visible()
         expect(page.get_by_text("Starter emergency fund", exact=True).first).to_be_visible()
         expect(page.get_by_text("Needed to complete the picture")).to_be_visible()
+        expect(page.get_by_text("Rates, bonds and cards (dated catalog)")).to_be_visible()
+        expect(page.get_by_text("Wells Fargo Active Cash").first).to_be_visible()
+        expect(page.get_by_text("rates not captured")).to_be_visible()               # the incomplete card is shown as such, not guessed
         expect(page.get_by_text("Informational only").first).to_be_visible()
         page.get_by_text("Age", exact=True).locator("xpath=following-sibling::input[1]").fill("35")
         page.get_by_text("Employer adds this % of your contribution", exact=True).locator("xpath=following-sibling::input[1]").fill("50")

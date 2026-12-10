@@ -1,0 +1,40 @@
+name: Catalog freshness
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the catalog is valid and fresh
+        id: check
+        run: |
+          set +e
+          npm run -s catalog:check -w @ft/server -- --fresh | tee catalog-report.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Open an issue when entries are stale
+        if: steps.check.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --label catalog-stale --json number --jq '.[0].number')
+          body="$(printf 'The product catalog needs a refresh. See catalog/REFRESH.md.\n\n```\n%s\n```\n' "$(cat catalog-report.txt)")"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh label create catalog-stale --color FBCA04 --description "Product catalog entries are older than 30 days" 2>/dev/null || true
+            gh issue create --title "Refresh the product catalog" --label catalog-stale --body "$body"
+          fi

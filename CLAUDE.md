@@ -17,7 +17,7 @@ purpose: the repo is public and the plan has personal details). Log decisions in
 8. Independent tracks use separate git worktrees.
 
 ## Status
-M0-M4, M5a, M5e and M5b done. M5 order: a (categorizer engines), e (secure storage, app lock), b (analyst toolkit), c (product
+M0-M4, M5a, M5e, M5b and M5c done. M5 order: a (categorizer engines), e (secure storage, app lock), b (analyst toolkit), c (product
 catalog + weekly refresh), d (optional Plaid, needs the owner's Plaid keys). Then STOP and ask about iOS.
 Definition of done per phase: tests pass, the app starts with one command, a note in `docs/decisions.md`.
 

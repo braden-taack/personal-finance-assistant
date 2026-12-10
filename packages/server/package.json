@@ -7,7 +7,8 @@
     "start": "tsx src/server.ts",
     "import-legacy": "tsx src/cli/importLegacy.ts",
     "typecheck": "tsc -p .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "catalog:check": "tsx src/cli/catalogCheck.ts"
   },
   "dependencies": {
     "@ft/core": "*"

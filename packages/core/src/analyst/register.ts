@@ -1,6 +1,7 @@
 /** Makes the analyst toolkit available to the assistant as read tools. */
 import { ToolError, registerTool, todayFromEnv, type ToolEnv } from "../assistant/tools";
 import { ANALYST_FUNCTIONS, type AnalystEnv } from "./toolkit";
+import { CATALOG_FUNCTIONS } from "./catalogTools";
 import { loadProfile } from "./profile";
 
 const aenv = (env: ToolEnv): AnalystEnv => ({ s: env.s, today: () => todayFromEnv(env) });
@@ -39,3 +40,13 @@ for (const [name, fn] of Object.entries(ANALYST_FUNCTIONS)) {
 }
 
 registerTool("get_planning_inputs", "The planning inputs the owner has entered (age, accounts, debts, match formula, goals, essential categories, order of steps). Call it to see what is set before asking the owner for something.", {}, {}, async (_c, _a, env) => ({ inputs: await loadProfile(env.s) }));
+
+const CATALOG_DESC: Record<keyof typeof CATALOG_FUNCTIONS, string> = {
+  catalog_overview: "The dated product catalog (savings rates, I bonds, credit cards) with each entry's as-of date, source link and whether it is stale (older than 30 days). Product facts always come from here, never from memory.",
+  rate_compare: "Compare the owner's savings and cash accounts with the catalog's rates: extra interest per year, minimums, promotions and conditions, with sources and as-of dates. Facts only, no ranking.",
+  idle_cash_cost: "What cash sitting in low-rate accounts costs per year compared with the highest non-promotional rate in the catalog.",
+  card_rewards_optimizer: "Run the last 12 months of spending against each catalog card's reward rates, net of annual fee, including the best card per category. Skips cards whose rates aren't captured.",
+};
+for (const [name, fn] of Object.entries(CATALOG_FUNCTIONS)) {
+  registerTool(name, CATALOG_DESC[name as keyof typeof CATALOG_FUNCTIONS], {}, {}, async (_c, _a, env) => (fn as (e: AnalystEnv) => Promise<unknown>)(aenv(env)));
+}

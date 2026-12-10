@@ -229,3 +229,26 @@ All of it lives in `packages/core` with no platform imports; the server only bui
 - Formulas are tested against hand-computed values (amortization, future value, limits with catch-ups and the Roth
   phase-out, fee drag, utilization pay-down). The detectors (recurring, anomalies) use simple, documented heuristics, so
   expect false positives and misses; their assumptions are in every result.
+
+## 2026-12-10: M5c product catalog
+- `packages/core/src/catalog/catalog.json` holds dated facts (rates, fees, limits) with a source link per entry, never
+  rankings. Everything that quotes a product must come from it: the assistant has four new tools (`catalog_overview`,
+  `rate_compare`, `idle_cash_cost`, `card_rewards_optimizer`) and a prompt rule to cite as-of date and source, flag stale
+  entries and never recommend a product that isn't in the catalog. Entries older than 30 days are flagged everywhere.
+- Seeded ONLY from the owner's plan (checked 2026-11-25): three savings *reference* rates (Fortune 4.70%, Bankrate 4.35%
+  with a $5,000 minimum, NerdWallet's 5% promotional listing), the I bond rates and limit, and two cards. The savings rows
+  are labelled reference rates, not accounts, because the plan names no institution and none was invented. The Sapphire
+  Preferred is marked `incomplete` (the plan has "1x to 5x points" with no category multipliers), so the optimizer skips
+  it and says why. None of these figures was re-verified today; the dates say when they were last checked, and I had no way
+  to fetch live data.
+- `rate_compare` and `idle_cash_cost` do arithmetic on the owner's own accounts against catalog rates (extra interest per
+  year after fees, minimums, promotions and their conditions). `card_rewards_optimizer` runs 12 months of spending
+  (full amounts, savings categories excluded) through each complete card, net of annual fee, plus the best-card-per-category
+  combination with all fees counted. Caps, rotating categories, interest and credit effects are not modelled (stated in
+  the output). Tools report arithmetic ordered by value, and say they do not rank or recommend.
+- Weekly refresh: `catalog/REFRESH.md` is the procedure (check each source, update `asOf` only after checking, cite pages,
+  no invented figures, review as a pull request). `.github/workflows/catalog-freshness.yml` runs every Monday and opens (or
+  comments on) a `catalog-stale` issue when an entry is over 30 days old; it does not fetch rates itself. Fetching needs an
+  agent with web access, and a scheduled cloud agent is something the owner has to set up (it was not created here).
+- `npm run catalog:check -w @ft/server [-- --fresh]` validates the file (shape, dates, links, ids); the shape check runs
+  in the test suite, the freshness check only in the weekly workflow so the build doesn't go red when data ages.

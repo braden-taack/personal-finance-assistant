@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "staleAfterDays": 30,
+  "rewardCategoryMap": {
+    "Restaurants": "dining", "Fast Food": "dining", "Bars": "dining",
+    "Groceries": "groceries",
+    "Gas": "gas",
+    "Travel": "travel"
+  },
+  "entries": [
+    {
+      "id": "bench-savings-fortune-2026-11-05",
+      "kind": "benchmark",
+      "name": "Top savings APY listed by Fortune (reference, not a product)",
+      "asOf": "2026-11-25",
+      "source": "https://fortune.com/article/best-savings-account-rates-11-5-2026/",
+      "apyPct": 4.7,
+      "promo": false,
+      "notes": "Top rate in a published list dated 2026-11-05. Rates vary a lot between lists and carry conditions; check the listing."
+    },
+    {
+      "id": "bench-savings-bankrate",
+      "kind": "benchmark",
+      "name": "Savings rate listed by Bankrate (reference, not a product)",
+      "asOf": "2026-11-25",
+      "source": "https://www.bankrate.com/banking/savings/10-best-savings-account-rates/",
+      "apyPct": 4.35,
+      "minimum": 5000,
+      "promo": false,
+      "notes": "Listed with a $5,000 minimum."
+    },
+    {
+      "id": "bench-savings-nerdwallet-promo",
+      "kind": "benchmark",
+      "name": "Top NerdWallet savings listing (reference, not a product)",
+      "asOf": "2026-11-25",
+      "source": "https://www.nerdwallet.com/best/banking/savings-accounts",
+      "apyPct": 5.0,
+      "promo": true,
+      "conditions": "Up to 5% for six months with a linked checking account and deposit conditions.",
+      "notes": "A promotional rate; the rate after the promotion is not captured here."
+    },
+    {
+      "id": "ibond-2026-11",
+      "kind": "ibond",
+      "name": "Series I savings bond (purchases from November 2026)",
+      "asOf": "2026-11-25",
+      "source": "https://tipswatch.com/2026/10/30/treasury-sets-i-bonds-fixed-rate-of-1-40-composite-rate-rises-to-5-51/",
+      "fixedRatePct": 1.4,
+      "compositeRatePct": 5.51,
+      "purchaseLimitPerYear": 10000,
+      "limitSource": "https://treasurydirect.gov/",
+      "notes": "The composite rate applies for the first six months and then resets with inflation; the fixed rate stays. Can't be redeemed in the first 12 months; interest is lost for the last 3 months if redeemed before 5 years."
+    },
+    {
+      "id": "card-wells-fargo-active-cash",
+      "kind": "card",
+      "name": "Wells Fargo Active Cash",
+      "asOf": "2026-11-25",
+      "source": "https://www.nerdwallet.com/rewards-credit-cards",
+      "annualFee": 0,
+      "rewardUnit": "cashback",
+      "rewardsPct": { "other": 2 },
+      "notes": "2% flat on every purchase."
+    },
+    {
+      "id": "card-chase-sapphire-preferred",
+      "kind": "card",
+      "name": "Chase Sapphire Preferred",
+      "asOf": "2026-11-25",
+      "source": "https://www.nerdwallet.com/rewards-credit-cards",
+      "annualFee": 95,
+      "rewardUnit": "points",
+      "incomplete": true,
+      "notes": "Points from 1x to 5x by category. The category multipliers and what a point is worth to you were not captured, so this card is skipped by the rewards optimizer until they are."
+    }
+  ]
+}

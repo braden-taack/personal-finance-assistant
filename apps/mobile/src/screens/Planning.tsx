@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { Linking, Pressable, View } from "react-native";
 import { money } from "../format";
 import { useApp, useLoad } from "../state";
 import { Button, Card, Chip, Field, H2, ListEditor, Loading, Metric, Notice, Row, Screen, Select, Table, Txt } from "../ui/components";
@@ -118,6 +118,44 @@ export default function Planning() {
               { key: "m", title: "Per month to max", width: 130, align: "right", value: (r: D) => money(r.per_month_to_max) },
             ]} />
             {(o.room.assumptions as string[]).map((a, i) => <Txt key={i} small sub>• {a}</Txt>)}
+          </Card>
+
+          <Card title="Rates, bonds and cards (dated catalog)">
+            <Notice kind={o.catalog.status.stale.length ? "warn" : "info"}>
+              {o.catalog.status.stale.length ? `${o.catalog.status.stale.length} of ${o.catalog.status.entries} entries are older than ${o.catalog.status.stale_after_days} days. Re-check them at the source before acting. ` : ""}
+              These are dated facts with a source, not rankings or recommendations. Rates change and often carry conditions.
+            </Notice>
+            <Table
+              rowKey={(r: D) => r.id}
+              rows={o.catalog.entries as D[]}
+              columns={[
+                { key: "n", title: "Entry", width: 300, value: (r: D) => r.name },
+                { key: "f", title: "Key figure", width: 220, value: (r: D) => (r.kind === "ibond" ? `fixed ${r.fixedRatePct}% · composite ${r.compositeRatePct}% · limit ${money(r.purchaseLimitPerYear)}/yr` : r.kind === "card" ? (r.incomplete ? `fee ${money(r.annualFee)} · rates not captured` : `fee ${money(r.annualFee)} · ${Object.entries(r.rewardsPct ?? {}).map(([k, v]) => `${k} ${v}%`).join(", ")}`) : `${r.apyPct}% APY${r.promo ? " (promo)" : ""}${r.minimum ? ` · min ${money(r.minimum)}` : ""}`) },
+                { key: "a", title: "As of", width: 130, render: (r: D) => <Txt color={r.stale ? t.bad : undefined}>{r.as_of}{r.stale ? " (stale)" : ""}</Txt> },
+                { key: "s", title: "Source", width: 100, render: (r: D) => <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(r.source)}><Txt color={t.primary}>open ↗</Txt></Pressable> },
+              ]}
+            />
+            {o.idle.accounts.length ? (
+              <>
+                <Txt bold>Cash earning less than the best non-promotional rate listed: about {money(o.idle.total_yearly_cost)} a year</Txt>
+                {(o.idle.accounts as D[]).map((a) => <Txt key={a.account} small sub>• {a.account}: {money(a.balance)} at {a.current_apy_pct ?? "?"}% → about {money(a.yearly_cost_vs_reference)} a year vs {o.idle.inputs.reference_apy_pct}% ({o.idle.inputs.reference.name}, as of {o.idle.inputs.reference.as_of}){a.meets_reference_minimum ? "" : `; that listing needs a ${money(a.reference_minimum)} minimum`}</Txt>)}
+                <Txt small sub>{(o.idle.assumptions as string[])[1]}</Txt>
+              </>
+            ) : <Txt small sub>Add your cash and savings accounts (with APY) under Your inputs to see what the rates above would mean for you.</Txt>}
+            {o.cards.cards.length ? (
+              <>
+                <Txt bold>Card rewards on your last 12 months of spending (arithmetic, not a recommendation)</Txt>
+                <Table rowKey={(r: D) => r.id} rows={o.cards.cards as D[]} columns={[
+                  { key: "n", title: "Card", width: 230, value: (r: D) => r.name },
+                  { key: "r", title: "Rewards / yr", width: 120, align: "right", value: (r: D) => money(r.annual_rewards) },
+                  { key: "f", title: "Annual fee", width: 110, align: "right", value: (r: D) => money(r.annual_fee) },
+                  { key: "x", title: "Net / yr", width: 110, align: "right", value: (r: D) => money(r.net_of_annual_fee) },
+                  { key: "d", title: "As of", width: 120, value: (r: D) => `${r.as_of}${r.stale ? " (stale)" : ""}` },
+                ]} />
+                {(o.cards.skipped_incomplete as D[]).map((c) => <Txt key={c.id} small sub>• Not compared: {c.name}. {c.why}</Txt>)}
+                {(o.cards.assumptions as string[]).slice(1, 3).map((a, i) => <Txt key={i} small sub>• {a}</Txt>)}
+              </>
+            ) : null}
           </Card>
 
           <Card title="Paychecks">

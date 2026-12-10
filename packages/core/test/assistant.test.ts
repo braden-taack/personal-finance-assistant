@@ -288,11 +288,11 @@ describe("agent loop", () => {
 });
 
 describe("tool schemas", () => {
-  it("are valid JSON for the server, and all 38 tools exist (18 data tools and 20 analyst tools)", () => {
+  it("are valid JSON for the server, and all 42 tools exist (18 data tools, 20 analyst tools and 4 catalog tools)", () => {
     for (const sc of schemas()) {
       JSON.stringify(sc);
       expect(TOOLS).toHaveProperty(sc.function.name);
     }
-    expect(Object.keys(TOOLS)).toHaveLength(38);
+    expect(Object.keys(TOOLS)).toHaveLength(42);
   });
 });

@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Platform } from "react-native";
+import * as DocumentPicker from "expo-document-picker";
+import { saveBackupFile } from "../backup/saveBackup";
 import { openPlaidLink } from "../plaid/openLink";
 import { lockNow, lockStatus, removePassphrase, setDeviceLock, setPassphrase, type LockState } from "../security/lock";
 import { useApp, useLoad } from "../state";
-import type { categorize } from "@ft/core";
+import type { backup as backupNs, categorize } from "@ft/core";
+type BackupSummary = backupNs.BackupSummary;
 type EngineScore = categorize.EngineScore;
 import { Button, Card, Checkbox, Field, Loading, Notice, Row, Screen, Select, Table, Txt } from "../ui/components";
 
@@ -20,6 +23,9 @@ export default function Settings() {
   const [rename, setRename] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const sec = useLoad((a) => a.secretStatus(), []);
+  const [bk, setBk] = useState<{ text: string; name: string; backup: BackupSummary; current: BackupSummary } | null>(null);
+  const [bkConfirm, setBkConfirm] = useState(false);
+  const [bkBusy, setBkBusy] = useState<string | null>(null);
   const pl = useLoad((a) => a.plaidStatus(), []);
   const [plId, setPlId] = useState("");
   const [plSecret, setPlSecret] = useState("");
@@ -43,7 +49,7 @@ export default function Settings() {
 
   useEffect(() => { if (s.data) { setModel(s.data.llmModel); setParallel(String(s.data.llmParallel)); setLlmUrl(s.data.llmUrl); } }, [s.data]);
   const act = async (fn: () => Promise<unknown>, ok: string) => {
-    try { await fn(); setMsg({ kind: "success", text: ok }); bump(); await refreshMeta(); }
+    try { await fn(); if (ok) setMsg({ kind: "success", text: ok }); bump(); await refreshMeta(); } // an empty ok means fn set its own message
     catch (e) { setMsg({ kind: "error", text: e instanceof Error ? e.message : String(e) }); }
   };
   const d = s.data;
@@ -139,6 +145,55 @@ export default function Settings() {
               </View>
             ))}
             <Txt small sub>Column mappings are saved from the Import screen ("Remember this mapping").</Txt>
+          </Card>
+
+          <Card title="Backup and restore">
+            <Txt small sub>One file with all your transactions, budgets, paychecks, categories and planning inputs. Use it to keep a copy, or to move your data between this device and another (for example your computer and your phone). It does not include saved keys, Plaid connections, the app lock or the trained categorization model; retrain the model after restoring.</Txt>
+            <Row>
+              <Button title="Export backup" busy={bkBusy === "export"} onPress={async () => {
+                setBkBusy("export");
+                await act(async () => { const b = await api.exportBackup(); setMsg({ kind: "success", text: await saveBackupFile(b.filename, b.text) }); }, "");
+                setBkBusy(null);
+              }} />
+              <Button title="Restore from a backup…" kind="secondary" busy={bkBusy === "pick"} onPress={async () => {
+                setBkBusy("pick");
+                await act(async () => {
+                  const r = await DocumentPicker.getDocumentAsync({ type: ["application/json", "text/plain", "*/*"], copyToCacheDirectory: true });
+                  if (r.canceled || !r.assets[0]) return;
+                  const text = await (await fetch(r.assets[0].uri)).text();
+                  setBk({ text, name: r.assets[0].name, ...(await api.previewBackup(text)) });
+                  setBkConfirm(false);
+                }, "");
+                setBkBusy(null);
+              }} />
+            </Row>
+            {bk ? (
+              <View style={{ gap: 8 }}>
+                <Txt bold>{bk.name}</Txt>
+                <Txt small sub>Written {bk.backup.exportedAt.slice(0, 16).replace("T", " ")} · database schema v{bk.backup.schemaVersion}</Txt>
+                <Table
+                  rowKey={(r: { k: string; name: string; file: string; now: string }) => r.k}
+                  rows={[
+                    { k: "t", name: "Transactions", file: String(bk.backup.transactions.count), now: String(bk.current.transactions.count) },
+                    { k: "d", name: "Date range", file: `${bk.backup.transactions.firstDate ?? "—"} to ${bk.backup.transactions.lastDate ?? "—"}`, now: `${bk.current.transactions.firstDate ?? "—"} to ${bk.current.transactions.lastDate ?? "—"}` },
+                    { k: "b", name: "Budget rows", file: String(bk.backup.counts.budgets), now: String(bk.current.counts.budgets) },
+                    { k: "p", name: "Paycheck lines", file: String(bk.backup.counts.paychecks), now: String(bk.current.counts.paychecks) },
+                  ]}
+                  columns={[{ key: "n", title: "", width: 140, value: (r) => r.name }, { key: "f", title: "In the backup", width: 210, value: (r) => r.file }, { key: "c", title: "In the app now", width: 210, value: (r) => r.now }]}
+                />
+                <Notice kind="warn">Restoring replaces everything above in this app with the backup. It is all or nothing: if anything is wrong, nothing changes. Export the current data first if you might want it.</Notice>
+                <Row>
+                  {bkConfirm ? (
+                    <Button kind="danger" title={`Yes, replace my ${bk.current.transactions.count} transactions`} busy={bkBusy === "restore"} onPress={async () => {
+                      setBkBusy("restore");
+                      await act(async () => { const r = await api.restoreBackup(bk.text); setBk(null); setBkConfirm(false); setMsg({ kind: "success", text: `Restored ${r.counts.transactions} transactions, ${r.counts.budgets} budget rows and ${r.counts.paychecks} paycheck lines. Next, retrain the categorization model.` }); }, "");
+                      setBkBusy(null);
+                    }} />
+                  ) : <Button kind="danger" title="Replace my data with this backup" onPress={() => setBkConfirm(true)} />}
+                  <Button kind="secondary" title="Cancel" onPress={() => { setBk(null); setBkConfirm(false); }} />
+                </Row>
+              </View>
+            ) : null}
           </Card>
 
           <Card title="Security">

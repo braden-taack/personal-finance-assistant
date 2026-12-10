@@ -207,6 +207,37 @@ try:
         expect(page.get_by_text("Plaid is off.")).to_be_visible()
         print("shared + settings: OK")
 
+        # Backup: export a file, delete a transaction, restore from the file, and the transaction is back
+        go("Settings")
+        with page.expect_download() as dl:
+            page.get_by_role("button", name="Export backup").click()
+        backup_path = tmp / "backup.json"
+        dl.value.save_as(str(backup_path))
+        data = json.loads(backup_path.read_text())
+        assert data["format"] == "finance-tracker-backup" and data["tables"]["transactions"], "backup file is empty or malformed"
+        assert {r["key"] for r in data["tables"]["settings"]} <= {"analyst_profile", "categorizer_engine", "ml_threshold", "llm_model", "llm_parallel"}, "a backup must only carry the allow-listed settings"
+        expect(page.get_by_text(re.compile(r"Downloaded finance-tracker-backup-.*\.json"))).to_be_visible()
+        go("Transactions")
+        page.get_by_placeholder("e.g. whole foods").fill("zzz unknown")
+        expect(page.get_by_text("ZZZ UNKNOWN VENDOR")).to_be_visible()
+        page.get_by_text("ZZZ UNKNOWN VENDOR").click()
+        page.get_by_role("button", name="Delete…").click()
+        page.get_by_role("button", name=re.compile("Really delete 1")).click()
+        expect(page.get_by_text("Deleted 1.")).to_be_visible()
+        go("Settings")
+        with page.expect_file_chooser() as fc:
+            page.get_by_role("button", name="Restore from a backup…").click()
+        fc.value.set_files(str(backup_path))
+        expect(page.get_by_text("In the backup")).to_be_visible()
+        expect(page.get_by_text("Restoring replaces everything above")).to_be_visible()
+        page.get_by_role("button", name="Replace my data with this backup").click()          # asks again before doing it
+        page.get_by_role("button", name=re.compile("Yes, replace my")).click()
+        expect(page.get_by_text(re.compile(r"Restored \d+ transactions"))).to_be_visible(timeout=20000)
+        go("Transactions")
+        page.get_by_placeholder("e.g. whole foods").fill("zzz unknown")
+        expect(page.get_by_text("ZZZ UNKNOWN VENDOR")).to_be_visible()
+        print("backup: OK")
+
         # App lock: set a passphrase, reload into the lock screen, wrong then right passphrase, lock now, remove
         field = lambda label: page.get_by_text(label, exact=True).locator("xpath=following-sibling::input[1]")
         go("Settings")

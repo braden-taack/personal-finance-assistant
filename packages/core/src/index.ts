@@ -14,3 +14,4 @@ export * from "./secrets";
 export * as analyst from "./analyst";
 export * as catalog from "./catalog";
 export * as plaid from "./plaid";
+export * as backup from "./backup";

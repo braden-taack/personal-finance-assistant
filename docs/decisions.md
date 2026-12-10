@@ -334,3 +334,13 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   until the owner asks for them on main.
 - Known display detail: the dashboard's month total is the sum of the rounded category rows (as in the Python app), so it can differ by a cent
   from the assistant's unrounded total.
+
+## 2026-12-10: backup file and LM Studio address merged to main
+- At the owner's request these two features were brought from `release/ios` to `main` as separate commits, taking only their own files:
+  the saved LM Studio address (`llm_base_url` setting, applied without a restart) and the backup file (`packages/core/src/backup`, the
+  Backup card in Settings, web download or phone share sheet). Both work on every platform, including the desktop app.
+- Deliberately left on `release/ios` (rule 7): iOS native config, Keychain accessibility options, safe-area handling, the iOS workflows,
+  EAS profiles and `docs/ios.md`. The only app.json change taken is the `expo-sharing` plugin the backup export needs.
+- Verified on main: 205 core + 32 server tests, the browser e2e (export, delete a transaction, restore, it is back, then the app-lock flow),
+  and JS bundles for web, Android and iOS. The native save path (file write + share sheet) is still unverified on a real device.
+- After restoring a backup, retrain the categorizer (`npm run retrain -w @ft/server` or Settings); the model is not part of a backup.

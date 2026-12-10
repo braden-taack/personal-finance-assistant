@@ -1,44 +1,92 @@
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { DEFAULT_CATEGORIES } from "@ft/core";
-import { loadStatus } from "./src/storage/loadStatus";
-import type { AppStatus } from "./src/storage/status";
+import { useEffect, useState, type ComponentType } from "react";
+import { Platform, Pressable, ScrollView, View, useWindowDimensions } from "react-native";
+import { AppProvider } from "./src/state";
+import Dashboard from "./src/screens/Dashboard";
+import Placeholder from "./src/screens/Placeholder";
+import { Button, Notice, Txt } from "./src/ui/components";
+import { useTheme } from "./src/ui/theme";
 
-export default function App() {
-  const [status, setStatus] = useState<AppStatus | null>(null);
-  const [error, setError] = useState<string | null>(null);
+interface Page {
+  key: string;
+  label: string;
+  Component: ComponentType;
+}
 
+const PAGES: Page[] = [
+  { key: "dashboard", label: "Dashboard", Component: Dashboard },
+  { key: "transactions", label: "Transactions", Component: () => <Placeholder title="Transactions" /> },
+  { key: "import", label: "Import", Component: () => <Placeholder title="Import" /> },
+  { key: "review", label: "Review", Component: () => <Placeholder title="Review" /> },
+  { key: "budget", label: "Budget", Component: () => <Placeholder title="Budget" /> },
+  { key: "paychecks", label: "Paychecks", Component: () => <Placeholder title="Paychecks" /> },
+  { key: "shared", label: "Shared", Component: () => <Placeholder title="Shared" /> },
+  { key: "settings", label: "Settings", Component: () => <Placeholder title="Settings" /> },
+];
+
+function Shell() {
+  const t = useTheme();
+  const { width } = useWindowDimensions();
+  const wide = width >= 900;
+  const [key, setKey] = useState(() => (Platform.OS === "web" && typeof location !== "undefined" ? location.hash.slice(1) : "") || "dashboard");
   useEffect(() => {
-    loadStatus().then(setStatus, (e: unknown) => setError(e instanceof Error ? e.message : String(e)));
-  }, []);
+    if (Platform.OS === "web" && typeof location !== "undefined") location.hash = key;
+  }, [key]);
+  const page = PAGES.find((p) => p.key === key) ?? PAGES[0]!;
+  const Active = page.Component;
+
+  const nav = (
+    <>
+      {PAGES.map((p) => {
+        const active = p.key === page.key;
+        return (
+          <Pressable key={p.key} accessibilityRole="tab" accessibilityState={{ selected: active }} onPress={() => setKey(p.key)}
+            style={{ paddingVertical: wide ? 10 : 12, paddingHorizontal: 14, borderRadius: 8, backgroundColor: active ? t.chip : "transparent", borderBottomWidth: !wide && active ? 2 : 0, borderBottomColor: t.primary }}>
+            <Txt bold={active} color={active ? t.primary : t.text}>{p.label}</Txt>
+          </Pressable>
+        );
+      })}
+    </>
+  );
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Finance Tracker</Text>
-      <View style={styles.card}>
-        <Text style={styles.label}>Database</Text>
-        {status && (
-          <Text testID="status">
-            Schema v{status.schemaVersion} via {status.mode === "server" ? "local server" : "on-device SQLite"}
-          </Text>
-        )}
-        {error && <Text style={styles.error}>Not connected: {error}. Start the server with `npm run dev`.</Text>}
-        {!status && !error && <Text>Connecting…</Text>}
+    <View style={{ flex: 1, backgroundColor: t.bg, flexDirection: wide ? "row" : "column", paddingTop: Platform.OS === "web" ? 0 : 36 }}>
+      {wide ? (
+        <View style={{ width: 200, padding: 12, gap: 4, backgroundColor: t.card, borderRightWidth: 1, borderRightColor: t.line }}>
+          <Txt bold style={{ fontSize: 17, paddingHorizontal: 14, paddingVertical: 10 }}>Finance Tracker</Txt>
+          {nav}
+        </View>
+      ) : (
+        <View style={{ backgroundColor: t.card, borderBottomWidth: 1, borderBottomColor: t.line }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 8 }}>{nav}</ScrollView>
+        </View>
+      )}
+      <View style={{ flex: 1 }}>
+        <Active />
       </View>
-      <View style={styles.card}>
-        <Text style={styles.label}>Budget categories (from @ft/core)</Text>
-        <Text>{DEFAULT_CATEGORIES.length} categories</Text>
-      </View>
-      <StatusBar style="auto" />
-    </ScrollView>
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: 24, paddingTop: 64, backgroundColor: "#fff", gap: 16 },
-  title: { fontSize: 28, fontWeight: "700" },
-  card: { padding: 16, borderRadius: 12, borderWidth: 1, borderColor: "#ddd", gap: 4 },
-  label: { fontWeight: "600" },
-  error: { color: "#b00020" },
-});
+export default function App() {
+  return (
+    <AppProvider
+      fallback={(error, retry) => (
+        <View style={{ flex: 1, padding: 24, justifyContent: "center", gap: 12, maxWidth: 560, alignSelf: "center" }}>
+          <Txt bold style={{ fontSize: 22 }}>Finance Tracker</Txt>
+          {error ? (
+            <>
+              <Notice kind="error">{error}</Notice>
+              <Button title="Try again" onPress={retry} />
+            </>
+          ) : (
+            <Txt sub>Connecting…</Txt>
+          )}
+        </View>
+      )}
+    >
+      <Shell />
+      <StatusBar style="auto" />
+    </AppProvider>
+  );
+}

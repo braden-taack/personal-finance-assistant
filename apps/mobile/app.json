@@ -1,13 +1,20 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
+    "name": "Finance Tracker",
+    "slug": "finance-tracker",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
+    "scheme": "financetracker",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.financetracker",
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Finance Tracker connects to the LM Studio server on your own network (or Tailscale) for the assistant and for categorizing transactions.",
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -23,7 +30,8 @@
     },
     "plugins": [
       "expo-sqlite",
-      "expo-secure-store"
+      "expo-secure-store",
+      ["expo-local-authentication", { "faceIDPermission": "Finance Tracker uses Face ID to unlock the app and keep your finances private." }]
     ]
   }
 }

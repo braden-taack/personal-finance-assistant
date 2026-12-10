@@ -3,6 +3,7 @@ import * as SecureStore from "expo-secure-store";
 import type { LockState } from "./lock";
 
 const FLAG = "ft_app_lock";
+const OPTS: SecureStore.SecureStoreOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
 let unlockedThisRun = false;
 
 const supported = async () => (await LocalAuthentication.hasHardwareAsync()) && (await LocalAuthentication.isEnrolledAsync());
@@ -25,7 +26,7 @@ export async function setDeviceLock(on: boolean): Promise<void> {
     if (!(await supported())) throw new Error("Set up a screen lock or fingerprint/face on this device first.");
     await unlock(); // prove it works before it can lock you out
   }
-  await SecureStore.setItemAsync(FLAG, on ? "1" : "0");
+  await SecureStore.setItemAsync(FLAG, on ? "1" : "0", OPTS);
   unlockedThisRun = on;
 }
 export async function setPassphrase(): Promise<void> {

@@ -86,10 +86,18 @@ export interface CategorizeItem {
 }
 
 export class LlmClient {
+  private cfg: LlmConfig;
   constructor(
-    private cfg: LlmConfig = DEFAULT_CONFIG,
+    cfg: LlmConfig = DEFAULT_CONFIG,
     private fetchFn: FetchLike = (url, init) => fetch(url, init) as ReturnType<FetchLike>,
-  ) {}
+  ) {
+    this.cfg = { ...cfg };
+  }
+
+  /** Point the client at a different server (the owner can change the address in Settings without restarting). */
+  setBaseUrl(url: string): void {
+    this.cfg = { ...this.cfg, llmBaseUrl: url };
+  }
 
   private get base() {
     return this.cfg.llmBaseUrl.replace(/\/+$/, "");

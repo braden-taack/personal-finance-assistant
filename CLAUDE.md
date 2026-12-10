@@ -13,12 +13,12 @@ purpose: the repo is public and the plan has personal details). Log decisions in
 5. Local use = Expo web + the local Node server with SQLite. Browser-only storage is a fallback, not the default.
 6. Numbers must stay identical to the retired Python app (rounding and summation helpers in `packages/core/src/text.ts`).
    Verify new calculations against `python-v1` on a *copy* of real data in a scratch directory, and delete the copy afterwards.
-7. No iOS work and no `release/ios` branch until the owner says so.
+7. iOS work lives on `release/ios` only.
 8. Independent tracks use separate git worktrees.
 
 ## Status
 M0-M5 are all done (M5: a categorizer engines, e secure storage + app lock, b analyst toolkit, c product catalog, d optional Plaid).
-Next: STOP and ask the owner about iOS. Do not start it unprompted.
+iOS work happens on `release/ios` (see docs/ios.md); the owner approved starting it on 2026-12-10. Don't merge it to main without being asked.
 Definition of done per phase: tests pass, the app starts with one command, a note in `docs/decisions.md`.
 
 ## Commands

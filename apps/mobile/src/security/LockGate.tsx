@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AppState, Platform, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, Field, Notice, Txt } from "../ui/components";
 import { lockNow, lockStatus, unlock, type LockState } from "./lock";
 import { onLocked } from "./lockBus";
@@ -11,6 +12,7 @@ export default function LockGate({ children }: { children: ReactNode }) {
   const [pass, setPass] = useState("");
   const [busy, setBusy] = useState(false);
   const leftAt = useRef(0);
+  const insets = useSafeAreaInsets();
 
   const refresh = useCallback(() => {
     setErr(null);
@@ -42,14 +44,14 @@ export default function LockGate({ children }: { children: ReactNode }) {
   }, [st, doUnlock]);
 
   if (!st) return (
-    <View style={{ flex: 1, padding: 24, justifyContent: "center", gap: 12, maxWidth: 520, alignSelf: "center", width: "100%" }}>
+    <View style={{ flex: 1, padding: 24, paddingTop: 24 + insets.top, justifyContent: "center", gap: 12, maxWidth: 520, alignSelf: "center", width: "100%" }}>
       <Txt bold style={{ fontSize: 22 }}>Finance Tracker</Txt>
       {err ? <><Notice kind="error">{err}</Notice><Button title="Try again" onPress={refresh} /></> : <Txt sub>Connecting…</Txt>}
     </View>
   );
   if (!(st.enabled && st.locked)) return <>{children}</>;
   return (
-    <View style={{ flex: 1, padding: 24, justifyContent: "center", gap: 12, maxWidth: 420, alignSelf: "center", width: "100%" }}>
+    <View style={{ flex: 1, padding: 24, paddingTop: 24 + insets.top, paddingBottom: 24 + insets.bottom, justifyContent: "center", gap: 12, maxWidth: 420, alignSelf: "center", width: "100%" }}>
       <Txt bold style={{ fontSize: 22 }}>Finance Tracker is locked</Txt>
       {st.kind === "passphrase" ? <Field label="Passphrase" value={pass} onChangeText={setPass} secureTextEntry onSubmit={doUnlock} /> : <Txt sub>Use your fingerprint, face or device passcode.</Txt>}
       {err ? <Notice kind="error">{err}</Notice> : null}

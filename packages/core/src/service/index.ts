@@ -129,6 +129,13 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
   const today = deps.today ?? todayIso;
   let batchCounter = 0;
 
+  /** The LM Studio address: the one saved in Settings, else the configured default. A phone needs this because "localhost" is the phone. */
+  const llmUrl = async () => ((await getSetting(s, "llm_base_url")) ?? "").trim() || cfg.llmBaseUrl;
+  const syncLlm = async () => {
+    const url = await llmUrl();
+    deps.llm?.setBaseUrl?.(url);
+    return url;
+  };
   const plaidOn = async () => (await getSetting(s, "plaid_enabled")) === "1";
   const requirePlaidOn = (on: boolean) => {
     if (!deps.plaid) throw new Error("Plaid is only available through the local server.");
@@ -155,9 +162,10 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
   const toolEnv = () => ({ s, cfg, today });
   async function assistantState(): Promise<AssistantState> {
     let model: string | null = null;
+    const url = await syncLlm();
     if (deps.llm) model = await deps.llm.resolveModel(await llmModelSetting(s, cfg));
     return {
-      unavailable: model ? null : `The LLM server isn't reachable at ${cfg.llmBaseUrl}. Start LM Studio's server.`,
+      unavailable: model ? null : `The LLM server isn't reachable at ${url}. Start LM Studio's server${url.includes("localhost") || url.includes("127.0.0.1") ? " (on a phone, set its network address in Settings: localhost is the phone itself)" : ""}.`,
       model, log, pending: agent?.ctx.openActions() ?? [],
     };
   }
@@ -370,6 +378,7 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
       await deps.onBeforeImport?.();
       const st = await loadCategorizerSettings(s, cfg);
       const ml = await buildEngine(s, st, deps.fetchFn, await deps.secrets?.get("decision_api_key"));
+      await syncLlm();
       const { rows: done, llmModel } = await categorizeRows(s, keep, { useLlm: input.useLlm, cfg: { ...cfg, mlThreshold: st.threshold }, ml, llm: deps.llm });
       const batch = `${today()}-${(++batchCounter).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
       const toInsert: NewTransaction[] = done.map((o) => ({
@@ -525,10 +534,11 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
 
     // ---------------------------------------------------------------- settings
     async settings() {
+      const url = await syncLlm();
       const models: ModelInfo[] = deps.llm ? await deps.llm.listModels() : [];
       return {
         llmReachable: models.length > 0,
-        llmUrl: cfg.llmBaseUrl,
+        llmUrl: url,
         models,
         llmModel: await llmModelSetting(s, cfg),
         llmParallel: await llmParallelSetting(s, cfg),
@@ -584,7 +594,12 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
       if (!isSecretName(name)) throw new Error("Unknown secret.");
       await deps.secrets.delete(name);
     },
-    async saveLlmSettings(input: { llmModel?: string; llmParallel?: number }) {
+    async saveLlmSettings(input: { llmModel?: string; llmParallel?: number; llmUrl?: string }) {
+      if (input.llmUrl !== undefined) {
+        const u = input.llmUrl.trim().replace(/\/+$/, "");
+        if (u && !/^https?:\/\/[^\s/]+/i.test(u)) throw new Error("The address must start with http:// or https://, for example http://192.168.1.20:1234/v1.");
+        await setSetting(s, "llm_base_url", u);
+      }
       if (input.llmModel !== undefined) await setSetting(s, "llm_model", input.llmModel);
       if (input.llmParallel !== undefined) await setSetting(s, "llm_parallel", Math.max(1, Math.trunc(input.llmParallel)));
     },

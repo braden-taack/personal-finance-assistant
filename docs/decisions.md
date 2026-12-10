@@ -321,3 +321,24 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   and a few runs: run it again after any prompt or tool change, and with a larger model if you switch.
 - Known remaining gaps (deliberate): the assistant cannot import CSV files, change accounts/debts/goals (Planning page), edit
   the catalog, or approve its own proposals; a time-of-day or weekday breakdown of spending does not exist.
+
+## 2026-12-10: iOS branch started (`release/ios`)
+- Owner said go. Recommendation taken (the plan left it to the owner at the gate): reuse the Expo app and add the Apple pieces,
+  rather than rewriting in SwiftUI, because everything built so far (core logic, screens, tests) carries over. Reversible: it is all
+  on `release/ios` and nothing here is on `main`.
+- Environment limit: this machine is Linux with no Apple tooling, account or device. So what is *verified here* is the iOS JS bundle,
+  the generated native project and its Info.plist, and the unit and web tests; what is NOT verified is compiling, signing, running on a
+  device, Face ID, the Keychain behaviour, layouts on a real iPhone/iPad, and TestFlight. `docs/ios.md` lists exactly what needs the owner.
+- Added: an LM Studio address setting (a phone can't use `localhost`; also benefits Android; applied without a restart and
+  validated); safe-area handling instead of a hard-coded 36px; Keychain accessibility `WHEN_UNLOCKED_THIS_DEVICE_ONLY` for secrets and the
+  lock flag; app name, slug and `scheme`; iOS `infoPlist` (Face ID and local-network usage text, ATS limited to local networking,
+  export compliance false); `expo-local-authentication` plugin; `eas.json` profiles; `app.config.js` so the bundle identifier comes from
+  `IOS_BUNDLE_ID` (the committed `com.example.financetracker` is a placeholder the owner must replace: it has to be unique to them).
+- CI on this branch (`ios.yml`): typecheck, unit tests, iOS Hermes bundle, `expo prebuild` and `scripts/checkIosConfig.mjs` (8 checks on the
+  generated plist and Xcode project), `expo-doctor`. `ios-build.yml` is a manual EAS build that needs the owner's `EXPO_TOKEN` and
+  `IOS_BUNDLE_ID`. Generated `ios/` and `android/` folders are git-ignored (continuous native generation).
+- `expo prebuild` rewrites the `android` npm script as a side effect; that was reverted. It only happens in the CI workspace.
+- Tailscale and ATS: iOS treats `100.x` and `*.ts.net` as non-local, so plain http to them is blocked; the guide recommends Tailscale HTTPS
+  instead of loosening ATS globally.
+- Not started, by design: Apple's on-device model (needs Xcode, an Apple-Intelligence device and iOS 26 to build and test; the seam is
+  `LlmClient`), Plaid on iPhone (the secret must never be on a phone), and sync. Sync is an open decision for the owner with options in `docs/ios.md`.

@@ -1,0 +1,39 @@
+name: iOS build (EAS)
+
+# Manual only. Builds the app in Expo's cloud (no Mac needed). It needs, in this repository's secrets and variables:
+#   EXPO_TOKEN      an Expo access token (expo.dev > Account settings > Access tokens)
+#   IOS_BUNDLE_ID   (variable) your unique bundle identifier, for example com.yourname.financetracker
+# and an Apple Developer account linked to EAS (run `eas credentials` once on your computer). See docs/ios.md.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: EAS build profile
+        type: choice
+        options: [preview, development, production]
+        default: preview
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Build for iOS
+        working-directory: apps/mobile
+        env:
+          IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
+        run: |
+          test -n "$IOS_BUNDLE_ID" || { echo "Set the IOS_BUNDLE_ID repository variable first."; exit 1; }
+          eas build --platform ios --profile "${{ inputs.profile }}" --non-interactive --no-wait

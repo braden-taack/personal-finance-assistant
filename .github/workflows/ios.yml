@@ -1,0 +1,38 @@
+name: iOS checks
+
+# Runs on the iOS release branch. Linux can't compile or sign an iOS app, so this checks everything short of that:
+# the JavaScript bundle for iOS, and that the generated native project carries the permissions and settings the app needs.
+on:
+  push:
+    branches: [release/ios]
+  pull_request:
+    branches: [release/ios]
+
+permissions:
+  contents: read
+
+jobs:
+  ios-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Bundle the JavaScript for iOS (Hermes)
+        working-directory: apps/mobile
+        run: CI=1 npx expo export --platform ios
+      - name: Generate the native iOS project and check Info.plist
+        working-directory: apps/mobile
+        env:
+          IOS_BUNDLE_ID: com.example.ci
+        run: |
+          CI=1 npx expo prebuild --platform ios --no-install
+          node scripts/checkIosConfig.mjs
+      - name: Dependency health
+        working-directory: apps/mobile
+        run: npx --yes expo-doctor

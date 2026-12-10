@@ -1,4 +1,5 @@
 import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useEffect, useState, type ComponentType } from "react";
 import { Platform, Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import { AppProvider } from "./src/state";
@@ -37,6 +38,7 @@ const PAGES: Page[] = [
 
 function Shell() {
   const t = useTheme();
+  const insets = useSafeAreaInsets(); // notch / Dynamic Island on top, home indicator at the bottom (all 0 on the web)
   const { width } = useWindowDimensions();
   const wide = width >= 900;
   const [key, setKey] = useState(() => (Platform.OS === "web" && typeof location !== "undefined" ? location.hash.slice(1) : "") || "dashboard");
@@ -61,7 +63,7 @@ function Shell() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: t.bg, flexDirection: wide ? "row" : "column", paddingTop: Platform.OS === "web" ? 0 : 36 }}>
+    <View style={{ flex: 1, backgroundColor: t.bg, flexDirection: wide ? "row" : "column", paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }}>
       {wide ? (
         <View style={{ width: 200, padding: 12, gap: 4, backgroundColor: t.card, borderRightWidth: 1, borderRightColor: t.line }}>
           <Txt bold style={{ fontSize: 17, paddingHorizontal: 14, paddingVertical: 10 }}>Finance Tracker</Txt>
@@ -81,6 +83,7 @@ function Shell() {
 
 export default function App() {
   return (
+    <SafeAreaProvider>
     <LockGate>
     <AppProvider
       fallback={(error, retry) => (
@@ -101,5 +104,6 @@ export default function App() {
       <StatusBar style="auto" />
     </AppProvider>
     </LockGate>
+    </SafeAreaProvider>
   );
 }

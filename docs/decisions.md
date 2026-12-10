@@ -70,3 +70,29 @@ Newest last. Each entry: what was decided, why, and anything the owner should kn
 - M2 tracks run in separate git worktrees and branches (`m2/import`, `m2/categorize`, `m2/reports`) and are merged
   into main one at a time after typecheck and tests pass. `retrieval.py` (example lookup for the LLM prompt) moves
   from M4 into M2's categorize track, because the pipeline needs it.
+
+## 2026-12-10: M2 core logic (import, categorize, reports, LM Studio client)
+All of it lives in `packages/core` with no platform imports; the server only builds `CoreConfig` from `FT_*` env vars.
+- **Parity tests generated from the Python code** (synthetic inputs, committed as fixtures): difflib `SequenceMatcher`
+  and `_sim` on 1,849 string pairs, pandas date parsing, `_parse_money`, and scikit-learn's TF-IDF vectors and class
+  probabilities. Also checked, not committed (private data): 5,190 real description pairs, 0 mismatches.
+- **Deliberate differences from Python**: bare years ("2026") and day/month with no year ("10/05") are rejected as
+  dates, where pandas turns them into Jan 1 and year 1; "inf" is not a valid amount; two-digit years follow the
+  dateutil rule relative to the current year (so `10/05/69` is 2069 in 2026), matching pandas.
+- **Categorizer replaces scikit-learn** with TF-IDF (word 1-2 + char_wb 3-5) and a multinomial logistic regression
+  trained with L-BFGS, in TypeScript (`categorize/`). On the owner's real data (3,991 labeled rows, 25 categories, 80/20
+  split): accuracy 71.1% vs scikit-learn's 71.2%, 99.7% top-1 agreement, mean confidence difference 0.002, 32.8% vs
+  32.5% of rows auto-accepted at the 0.90 threshold (95.8% vs 96.2% of those right). Fit 4s vs 8s.
+- The trained model is stored as JSON in the `settings` table (key `ml_classifier`), not a new table, so the schema
+  stays v7 and a Python database can still be imported. It is about 5 MB on the owner's data. If that hurts on the
+  phone, prune rare n-grams (min_df=2) or store weights in a compact binary form.
+- `retrieval.py` was ported here (not M4) because the cascade needs it for LLM context.
+- The cascade still never auto-accepts the LLM (`llmThreshold` 1.01): its answer only pre-fills the review queue.
+- Review-queue rows keep their pre-filled category, so they count in reports until corrected (same as Python).
+- `Categorizer` is the engine interface (`predict(descriptions) -> [category, confidence][]`), ready for M5a.
+- LM Studio client uses injected `fetch`, so it runs on Node, browsers and React Native, and is tested against a
+  scripted server (model listing and fallbacks, JSON extraction, off-list rejection, concurrency capped at N workers).
+- Core's typings contain no DOM or Node; `platform.d.ts` declares only `fetch`, `AbortController` and timers.
+- Reports take an explicit `today` for "current year" logic so they are testable; amounts are rounded to cents on
+  the decimal value, half away from zero.
+- Still to do in M3: wire these into server endpoints and screens (there are no HTTP endpoints beyond `/api/health`).

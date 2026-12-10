@@ -57,3 +57,16 @@ Newest last. Each entry: what was decided, why, and anything the owner should kn
   Three moderate `minimatch` advisories remain, inside Expo's CLI tooling (dev only).
 - One command to run locally: `npm run dev` (server on 127.0.0.1:8787 + Expo web on :8081). Checked in a headless browser
   against a scratch database: page shows "Schema v7 via local server".
+
+## 2026-12-10: M2 foundation (repository layer)
+- `packages/core/src/repo` ports db.py's data functions as plain async functions over `Storage`, returning typed rows
+  (no DataFrames). Row types keep the database's snake_case column names so they map one-to-one to the tables and to
+  the Python agent tools. Dates are ISO strings everywhere.
+- Config tunables live in `CoreConfig` / `DEFAULT_CONFIG` (values from config.py, e.g. duplicate window 5 days and
+  similarity 0.6, which differ from the README's older numbers). Core has no environment access; the server builds the
+  config from env vars and passes it in.
+- `cleanDescription`, `savingsRule`, `looksLikeTransfer` and `round2` are shared pure helpers in core, because import,
+  categorizer and reports all need them.
+- M2 tracks run in separate git worktrees and branches (`m2/import`, `m2/categorize`, `m2/reports`) and are merged
+  into main one at a time after typecheck and tests pass. `retrieval.py` (example lookup for the LLM prompt) moves
+  from M4 into M2's categorize track, because the pipeline needs it.

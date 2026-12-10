@@ -75,3 +75,54 @@ export const DEFAULT_PAYCHECK: readonly (readonly [string, string, number])[] = 
 
 /** Shared expenses with the roommate: always 50/50. This is *my* share of a shared transaction. */
 export const SHARED_SPLIT = 0.5;
+
+/** Card payments / transfers between my own accounts double-count against card purchases. Case-insensitive. */
+export const TRANSFER_PATTERNS: readonly string[] = [
+  String.raw`payment\s*-?\s*thank\s*you`, String.raw`autopay`, String.raw`auto\s*pay`, String.raw`transfer\s+from`,
+  String.raw`transfer\s+to`, String.raw`online\s+payment`, String.raw`mobile\s+payment`,
+  String.raw`credit\s+card\s+payment`, String.raw`e-?payment`, String.raw`\bach\s+pmt\b`, String.raw`directpay`,
+  String.raw`payment\s+received`,
+];
+/** Legitimate moves that map straight to a savings category (checked before TRANSFER_PATTERNS). */
+export const SAVINGS_TRANSFER_RULES: Readonly<Record<string, string>> = {
+  [String.raw`investing\s+transfer`]: "Investing",
+  [String.raw`savings\s+transfer`]: "Savings",
+};
+
+/**
+ * Tunables from config.py. Core has no environment access, so the server/app builds one of these (from env vars or
+ * settings) and passes it to the functions that need it.
+ */
+export interface CoreConfig {
+  llmBaseUrl: string;
+  llmModel: string;
+  llmParallel: number;
+  llmTimeoutMs: number;
+  llmMaxTokens: number;
+  agentMaxTokens: number;
+  agentMaxSteps: number;
+  agentTimeoutMs: number;
+  /** ML confidence at or above this is auto-accepted; below it the LLM is asked. */
+  mlThreshold: number;
+  /** Above 1 the LLM never auto-accepts: its answer pre-fills the review queue instead. */
+  llmThreshold: number;
+  dupDateWindowDays: number;
+  dupDescSimilarity: number;
+  minTrainRows: number;
+}
+
+export const DEFAULT_CONFIG: CoreConfig = {
+  llmBaseUrl: "http://localhost:1234/v1",
+  llmModel: "nvidia/nemotron-3-nano-4b",
+  llmParallel: 4,
+  llmTimeoutMs: 60_000,
+  llmMaxTokens: 1024,
+  agentMaxTokens: 4096,
+  agentMaxSteps: 10,
+  agentTimeoutMs: 180_000,
+  mlThreshold: 0.9,
+  llmThreshold: 1.01,
+  dupDateWindowDays: 5,
+  dupDescSimilarity: 0.6,
+  minTrainRows: 20,
+};

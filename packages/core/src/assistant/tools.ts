@@ -89,8 +89,9 @@ interface Tool {
   filters: boolean;
 }
 export const TOOLS: Record<string, Tool> = {};
+export const todayFromEnv = (env: ToolEnv): string => (env.today ?? todayIso)();
 
-function tool(name: string, description: string, props: Args, opts: { required?: string[]; write?: boolean; filters?: boolean }, fn: Tool["fn"]) {
+export function registerTool(name: string, description: string, props: Args, opts: { required?: string[]; write?: boolean; filters?: boolean }, fn: Tool["fn"]) {
   TOOLS[name] = { name, description, parameters: { type: "object", properties: props, required: opts.required ?? [] }, fn, write: !!opts.write, filters: !!opts.filters };
 }
 
@@ -125,6 +126,8 @@ export async function runTool(ctx: Context, name: string, args: unknown, env: To
     return { error: `${name} failed: ${e instanceof Error ? e.name : "Error"}: ${e instanceof Error ? e.message : e}` };
   }
 }
+
+const tool = registerTool;
 
 // ---------------------------------------------------------------- argument helpers
 const asBool = (v: unknown, name: string): boolean => {

@@ -11,3 +11,4 @@ export * as llm from "./llm";
 export * from "./service";
 export * as assistant from "./assistant";
 export * from "./secrets";
+export * as analyst from "./analyst";

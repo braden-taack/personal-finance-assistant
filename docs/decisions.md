@@ -166,3 +166,22 @@ All of it lives in `packages/core` with no platform imports; the server only bui
 - Python files are still in the repo. The parity check is approved, so they can go; the `python-v1` tag keeps them
   recoverable. Not done yet because retiring them also means dropping the CI Python job and the README's Python
   instructions, which the owner should confirm.
+
+## 2026-12-10: Python retired; M5a categorizer engines
+- The owner approved the parity check, so the Python app, its tests, `requirements.txt`, `run.sh` and the Python CI job
+  were removed (commit "Retire the Python app"). It stays recoverable at the `python-v1` tag. Kept: the fixtures that were
+  generated from the Python code, and `tests/e2e_web.py` (needs only Playwright, `tests/requirements.txt`).
+- Engines implement `Categorizer` and are chosen in Settings: `logreg` (default, identical to the Python app),
+  `merchant+logreg` (exact merchant memory first) and `decision+logreg` (external decision model first). `ChainCategorizer`
+  lets the first engine reaching the threshold settle a row and otherwise keeps the most confident guess for review.
+- Merchant memory confidence is share * n/(n+0.5): one past label gives 0.67 (never auto-accepts at 0.90), five consistent
+  labels 0.91, ten 0.95.
+- On the owner's real history (3,991 labeled rows, hold out every fifth): at threshold 0.90 merchant+logreg 73.0% vs
+  71.8% top-guess accuracy and 34.8% vs 34.3% auto-accepted (96.4% right in both); at 0.80 it auto-accepts 53.1% vs 48.1%
+  with 92.7% vs 91.1% right. It helps at every threshold tried, so it is a good option; the default stays `logreg` until
+  the owner switches it.
+- The decision model is a generic HTTP adapter (POST `{text, labels}` -> `{probabilities}` or `{results:[{label,probability}]}`)
+  because no specific service API was available to build against. It is OFF unless the owner enables it AND picks the
+  engine; it sends transaction descriptions to the configured URL, so Settings warns about that, and "Test on my history"
+  only calls it when asked (at most 200 held-out rows). NOT verified against any real decision-model service.
+  An API key field is deferred to M5e (secure storage), so only keyless/local endpoints work for now.

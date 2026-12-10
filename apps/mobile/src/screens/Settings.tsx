@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useApp, useLoad } from "../state";
-import { Button, Card, Checkbox, Field, Loading, Notice, Row, Screen, Select, Txt } from "../ui/components";
+import type { categorize } from "@ft/core";
+type EngineScore = categorize.EngineScore;
+import { Button, Card, Checkbox, Field, Loading, Notice, Row, Screen, Select, Table, Txt } from "../ui/components";
 
 export default function Settings() {
   const { api, meta, bump, refreshMeta } = useApp();
@@ -13,6 +15,14 @@ export default function Settings() {
   const [newSavings, setNewSavings] = useState(false);
   const [rename, setRename] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const cz = useLoad((a) => a.categorizerSettings(), []);
+  const [engine, setEngine] = useState<string | null>(null);
+  const [threshold, setThreshold] = useState("0.9");
+  const [decUrl, setDecUrl] = useState("");
+  const [decOn, setDecOn] = useState(false);
+  const [scores, setScores] = useState<{ labeledRows: number; threshold: number; scores: EngineScore[] } | null>(null);
+  const [testing, setTesting] = useState(false);
+  useEffect(() => { if (cz.data) { setEngine(cz.data.engines.find((e) => e.id === cz.data!.engine)?.label ?? null); setThreshold(String(cz.data.threshold)); setDecUrl(cz.data.decisionUrl); setDecOn(cz.data.decisionEnabled); } }, [cz.data]);
 
   useEffect(() => { if (s.data) { setModel(s.data.llmModel); setParallel(String(s.data.llmParallel)); } }, [s.data]);
   const act = async (fn: () => Promise<unknown>, ok: string) => {
@@ -36,6 +46,42 @@ export default function Settings() {
             </Row>
             <Txt small sub>If the chosen model isn't offered by the server, whichever model is loaded is used. LM Studio only runs requests in parallel when its "Max Concurrent Predictions" is above 1.</Txt>
           </Card>
+
+          {cz.data ? (
+            <Card title="How rows get categorized">
+              <Txt small sub>Each imported row goes through: savings-transfer rules, then the engine below, then LM Studio, then your review queue. A guess is accepted without review only at or above the threshold.</Txt>
+              <Row style={{ alignItems: "flex-end" }}>
+                <Select label="Engine" value={engine} options={cz.data.engines.map((e) => e.label)} onChange={setEngine} width={420} />
+                <Field label="Auto-accept threshold (0–1)" value={threshold} onChangeText={setThreshold} keyboardType="decimal-pad" width={170} />
+              </Row>
+              <Checkbox value={decOn} onChange={setDecOn} label="Allow the external decision model (off by default)" />
+              <Field label="Decision model URL (POST {text, labels} → {probabilities})" value={decUrl} onChangeText={setDecUrl} placeholder="http://localhost:9000/classify" />
+              {decOn ? <Notice kind="warn">With this on and the decision-model engine chosen, each transaction description is sent to that URL. A hosted service means the text leaves this computer. Test it on your own history before relying on it.</Notice> : null}
+              <Row>
+                <Button title="Save" onPress={() => act(() => api.saveCategorizerSettings({ engine: (cz.data!.engines.find((e) => e.label === engine)?.id ?? "logreg") as never, threshold: Number(threshold), decisionUrl: decUrl, decisionEnabled: decOn }), "Saved categorization settings.")} />
+                <Button title="Test on my history" kind="secondary" busy={testing} onPress={async () => {
+                  setTesting(true);
+                  await act(async () => { setScores(await api.evaluateCategorizers({ includeDecision: decOn })); }, "Test finished. Scores are on held-out rows (every fifth labeled row) only.");
+                  setTesting(false);
+                }} />
+              </Row>
+              {scores ? (
+                <>
+                  <Txt small sub>{scores.labeledRows} labeled rows; threshold {scores.threshold}. “Right when auto-accepted” is the number to watch.</Txt>
+                  <Table
+                    rowKey={(r) => r.engine}
+                    rows={scores.scores}
+                    columns={[
+                      { key: "e", title: "Engine", width: 150, value: (r) => r.engine },
+                      { key: "a", title: "Top guess right", width: 120, align: "right", value: (r) => `${(r.accuracy * 100).toFixed(1)}%` },
+                      { key: "r", title: "Auto-accepted", width: 120, align: "right", value: (r) => `${(r.autoAcceptRate * 100).toFixed(1)}%` },
+                      { key: "q", title: "Right when auto-accepted", width: 170, align: "right", value: (r) => (r.autoAcceptAccuracy == null ? "n/a" : `${(r.autoAcceptAccuracy * 100).toFixed(1)}%`) },
+                    ]}
+                  />
+                </>
+              ) : null}
+            </Card>
+          ) : null}
 
           <Card title="Categorization model">
             <Txt>{d.hasModel ? "A trained model is saved." : "No model trained yet. It needs about 20 labeled rows across two or more categories."}</Txt>

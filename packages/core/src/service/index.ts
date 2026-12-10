@@ -9,7 +9,7 @@ import { monthOf, monthsOfYear } from "../dates";
 import {
   addCategory, categoryTable, copyBudgetForward, copyPaychecksForward, deactivateCategory, deleteTransactions, effectiveAmount,
   effectiveBudget, effectivePaychecks, fetchBudgets, fetchPaychecks, fetchReviewQueue, fetchTransactions, getBank, getBanks,
-  getCategories, getSetting, insertTransactions, paycheckTotals, renameCategory, replaceBudget, saveBank, savePaychecks,
+  fetchLabeled, getCategories, getSetting, insertTransactions, paycheckTotals, renameCategory, replaceBudget, saveBank, savePaychecks,
   savingsCategories, setCategory, setCategorySavings, setSetting, transactionMonths, updateTransactions,
   type Bank, type CategoryRow, type ExpenseRow, type NewTransaction, type PaycheckInput, type PaycheckLine, type PaycheckPeriodName,
   type PaycheckTotals, type Transaction, type TransactionChanges,
@@ -20,8 +20,9 @@ import * as reports from "../reports";
 import { PAYCHECK_PERIODS, SHARED_SPLIT } from "../config/defaults";
 import { categorizeRows, llmModelSetting, llmParallelSetting } from "../categorize/pipeline";
 import { Agent, applyAction, rejectAction, type Action, type ToolCallRecord } from "../assistant";
-import { loadClassifier, trainClassifier, type TrainMetrics } from "../categorize/classifier";
-import type { LlmClient, ModelInfo } from "../llm/client";
+import { trainClassifier, type TrainMetrics } from "../categorize/classifier";
+import { DecisionModelEngine, ENGINE_IDS, ENGINE_LABELS, buildEngine, evaluateEngines, loadCategorizerSettings, type CategorizerSettings, type EngineScore } from "../categorize/engines";
+import type { FetchLike, LlmClient, ModelInfo } from "../llm/client";
 import type { Storage } from "../storage/types";
 import { round2 } from "../text";
 
@@ -30,6 +31,8 @@ export interface ServiceDeps {
   llm?: LlmClient;
   /** Today as yyyy-mm-dd; injectable for tests. */
   today?: () => string;
+  /** HTTP transport for the optional decision-model engine (defaults to the global fetch). */
+  fetchFn?: FetchLike;
   /** Called before a bulk import so a file-based host can back the database up. Optional. */
   onBeforeImport?: () => Promise<void>;
 }
@@ -337,8 +340,9 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
         keep.push({ ...r, date: importer.parseFlexibleDate(date)!, shared: d.shared === undefined ? r.shared : d.shared ? 1 : 0 });
       }
       await deps.onBeforeImport?.();
-      const ml = (await loadClassifier(s)) ?? undefined;
-      const { rows: done, llmModel } = await categorizeRows(s, keep, { useLlm: input.useLlm, cfg, ml, llm: deps.llm });
+      const st = await loadCategorizerSettings(s, cfg);
+      const ml = await buildEngine(s, st, deps.fetchFn);
+      const { rows: done, llmModel } = await categorizeRows(s, keep, { useLlm: input.useLlm, cfg: { ...cfg, mlThreshold: st.threshold }, ml, llm: deps.llm });
       const batch = `${today()}-${(++batchCounter).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
       const toInsert: NewTransaction[] = done.map((o) => ({
         date: o.row.date, bank: o.row.bank, description: o.row.description, amount: o.row.amount, category: o.category, cat_source: o.cat_source,
@@ -413,6 +417,37 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
         categoryRows: (await categoryTable(s)) as CategoryRow[],
         hasModel: !!(await getSetting(s, "ml_classifier")),
       };
+    },
+    async categorizerSettings(): Promise<CategorizerSettings & { engines: Array<{ id: string; label: string }> }> {
+      return { ...(await loadCategorizerSettings(s, cfg)), engines: ENGINE_IDS.map((id) => ({ id, label: ENGINE_LABELS[id] })) };
+    },
+    async saveCategorizerSettings(input: Partial<CategorizerSettings>) {
+      if (input.engine !== undefined) {
+        if (!(ENGINE_IDS as readonly string[]).includes(input.engine)) throw new Error("Unknown engine.");
+        await setSetting(s, "categorizer_engine", input.engine);
+      }
+      if (input.threshold !== undefined) {
+        if (!(input.threshold > 0 && input.threshold <= 1)) throw new Error("The threshold must be between 0 and 1.");
+        await setSetting(s, "ml_threshold", input.threshold);
+      }
+      if (input.decisionUrl !== undefined) {
+        const u = input.decisionUrl.trim();
+        if (u && !/^https?:\/\//i.test(u)) throw new Error("The decision model URL must start with http:// or https://.");
+        await setSetting(s, "decision_url", u);
+      }
+      if (input.decisionEnabled !== undefined) await setSetting(s, "decision_enabled", input.decisionEnabled ? "1" : "0");
+    },
+    /**
+     * Score each engine on the owner's own labeled history (hold out every fifth row). The decision model is only
+     * included when `includeDecision` is true and it is enabled; that sends up to `sample` held-out descriptions to it.
+     */
+    async evaluateCategorizers(input: { includeDecision?: boolean; sample?: number } = {}): Promise<{ labeledRows: number; threshold: number; scores: EngineScore[] }> {
+      const st = await loadCategorizerSettings(s, cfg);
+      const active = new Set(await getCategories(s));
+      const labeled = (await fetchLabeled(s)).filter((r) => active.has(r.category));
+      if (labeled.length < cfg.minTrainRows) throw new Error(`Need at least ${cfg.minTrainRows} labeled rows to test (have ${labeled.length}).`);
+      const decision = input.includeDecision && st.decisionEnabled && st.decisionUrl ? new DecisionModelEngine({ url: st.decisionUrl, labels: await getCategories(s), fetchFn: deps.fetchFn }) : undefined;
+      return { labeledRows: labeled.length, threshold: st.threshold, scores: await evaluateEngines(labeled, { threshold: st.threshold, decision, sample: input.sample ?? 200 }) };
     },
     async saveLlmSettings(input: { llmModel?: string; llmParallel?: number }) {
       if (input.llmModel !== undefined) await setSetting(s, "llm_model", input.llmModel);

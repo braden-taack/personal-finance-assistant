@@ -10,7 +10,7 @@ import {
   sharedPortion, type ExpenseRow, type PaycheckTotals,
 } from "../repo";
 import type { Storage } from "../storage/types";
-import { cleanDescription, round2 } from "../text";
+import { cleanDescription, roundNumpy2, roundPy2, sumKahan, sumPairwise } from "../text";
 
 export const TOTAL = "Total";
 const UNCATEGORIZED = "Uncategorized";
@@ -18,10 +18,15 @@ const UNCATEGORIZED = "Uncategorized";
 /** Plain code-point ordering, as pandas sorts string group keys. */
 const byName = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
+/** `groupby(key).sum()`: Kahan sum per group, in row order, like pandas. */
 function sumBy<T>(rows: readonly T[], key: (r: T) => string, value: (r: T) => number): Map<string, number> {
-  const out = new Map<string, number>();
-  for (const r of rows) out.set(key(r), (out.get(key(r)) ?? 0) + value(r));
-  return out;
+  const groups = new Map<string, number[]>();
+  for (const r of rows) {
+    const g = groups.get(key(r));
+    if (g) g.push(value(r));
+    else groups.set(key(r), [value(r)]);
+  }
+  return new Map([...groups].map(([k, v]) => [k, sumKahan(v)]));
 }
 
 export async function expensesFor(s: Storage, months: readonly string[]): Promise<ExpenseRow[]> {
@@ -33,9 +38,9 @@ export async function expensesFor(s: Storage, months: readonly string[]): Promis
 
 /** Budget per category, summed over the months (each month uses the budget in force for it). */
 export async function budgetByCategory(s: Storage, months: readonly string[]): Promise<Map<string, number>> {
-  const out = new Map<string, number>();
-  for (const m of months) for (const b of await effectiveBudget(s, m)) out.set(b.category, (out.get(b.category) ?? 0) + b.amount);
-  return out;
+  const parts: Array<{ category: string; amount: number }> = [];
+  for (const m of months) parts.push(...(await effectiveBudget(s, m)));
+  return sumBy(parts, (b) => b.category, (b) => b.amount);
 }
 
 /** Sum paycheckTotals over every paycheck (mid, end, commission) of every month, with carry-forward. */
@@ -50,7 +55,7 @@ export async function paycheckSummary(s: Storage, months: readonly string[]): Pr
       for (const k of Object.keys(out) as (keyof PaycheckTotals)[]) out[k] += t[k];
     }
   }
-  for (const k of Object.keys(out) as (keyof PaycheckTotals)[]) out[k] = round2(out[k]);
+  for (const k of Object.keys(out) as (keyof PaycheckTotals)[]) out[k] = roundPy2(out[k]);
   return out;
 }
 
@@ -79,8 +84,8 @@ export async function summaryByCategory(s: Storage, months: readonly string[], t
     const a = actual.get(category) ?? 0;
     return { category, budget: b, actual: a, difference: b - a };
   });
-  const total = rows.reduce((t, r) => ({ ...t, budget: t.budget + r.budget, actual: t.actual + r.actual, difference: t.difference + r.difference }), { category: TOTAL, budget: 0, actual: 0, difference: 0 });
-  return [...rows, total].map((r) => ({ ...r, budget: round2(r.budget), actual: round2(r.actual), difference: round2(r.difference) }));
+  const total = { category: TOTAL, budget: sumPairwise(rows.map((r) => r.budget)), actual: sumPairwise(rows.map((r) => r.actual)), difference: sumPairwise(rows.map((r) => r.difference)) };
+  return [...rows, total].map((r) => ({ ...r, budget: roundNumpy2(r.budget), actual: roundNumpy2(r.actual), difference: roundNumpy2(r.difference) }));
 }
 
 export interface Table1Row {
@@ -101,10 +106,10 @@ export async function table1(s: Storage, months: readonly string[], summary?: re
   const savings = new Set(await savingsCategories(s));
   const saved = body.filter((r) => savings.has(r.category));
   const k401 = pay.retirement + pay.employer_match;
-  const sum = (rs: readonly SummaryRow[], k: "budget" | "actual") => rs.reduce((a, r) => a + r[k], 0);
+  const sum = (rs: readonly SummaryRow[], k: "budget" | "actual") => sumPairwise(rs.map((r) => r[k]));
   return {
-    budgeted: { k401Saved: round2(k401), liquidSaved: round2(sum(saved, "budget")), netLeftover: round2(pay.take_home - sum(body, "budget")) },
-    actual: { k401Saved: round2(k401), liquidSaved: round2(sum(saved, "actual")), netLeftover: round2(pay.take_home - sum(body, "actual")) },
+    budgeted: { k401Saved: roundNumpy2(k401), liquidSaved: roundNumpy2(sum(saved, "budget")), netLeftover: roundNumpy2(pay.take_home - sum(body, "budget")) },
+    actual: { k401Saved: roundNumpy2(k401), liquidSaved: roundNumpy2(sum(saved, "actual")), netLeftover: roundNumpy2(pay.take_home - sum(body, "actual")) },
   };
 }
 
@@ -140,20 +145,21 @@ export async function roommateByCategory(s: Storage, month: string): Promise<Roo
   const order = [...cats.filter((c) => present.includes(c)), ...present.filter((c) => !cats.includes(c)).sort(byName)];
   const body = order.map((category) => {
     const mine = rows.filter((r) => r.category === category);
-    const sharedTotal = mine.reduce((a, r) => a + r.shared_total, 0);
-    const roommateOwes = mine.reduce((a, r) => a + r.roommate, 0);
-    const settled = mine.filter((r) => r.shared_settled === 1).reduce((a, r) => a + r.roommate, 0);
+    const sharedTotal = sumKahan(mine.map((r) => r.shared_total));
+    const roommateOwes = sumKahan(mine.map((r) => r.roommate));
+    const settled = sumKahan(mine.map((r) => (r.shared_settled === 1 ? r.roommate : 0)));
     return { category, sharedTotal, roommateOwes, settled, stillOwed: roommateOwes - settled };
   });
-  const total = body.reduce((t, r) => ({ ...t, sharedTotal: t.sharedTotal + r.sharedTotal, roommateOwes: t.roommateOwes + r.roommateOwes, settled: t.settled + r.settled, stillOwed: t.stillOwed + r.stillOwed }), { category: TOTAL, sharedTotal: 0, roommateOwes: 0, settled: 0, stillOwed: 0 });
-  return [...body, total].map((r) => ({ ...r, sharedTotal: round2(r.sharedTotal), roommateOwes: round2(r.roommateOwes), settled: round2(r.settled), stillOwed: round2(r.stillOwed) }));
+  const col = (k: "sharedTotal" | "roommateOwes" | "settled" | "stillOwed") => sumPairwise(body.map((r) => r[k]));
+  const total = { category: TOTAL, sharedTotal: col("sharedTotal"), roommateOwes: col("roommateOwes"), settled: col("settled"), stillOwed: col("stillOwed") };
+  return [...body, total].map((r) => ({ ...r, sharedTotal: roundNumpy2(r.sharedTotal), roommateOwes: roundNumpy2(r.roommateOwes), settled: roundNumpy2(r.settled), stillOwed: roundNumpy2(r.stillOwed) }));
 }
 
 /** Unsettled roommate balance across all months (or only months before `before`, yyyy-mm). */
 export async function stillOwed(s: Storage, before?: string): Promise<number> {
   let rows = (await sharedRows(s)).filter((r) => r.shared_settled === 0);
   if (before) rows = rows.filter((r) => r.month < before);
-  return round2(rows.reduce((a, r) => a + r.roommate, 0));
+  return roundPy2(sumPairwise(rows.map((r) => r.roommate)));
 }
 
 export interface RoommateMonth {
@@ -173,7 +179,7 @@ export async function roommateByMonth(s: Storage, year: number, today = todayIso
   for (const month of months) {
     const t = (await roommateByCategory(s, month)).at(-1)!;
     carried += t.stillOwed;
-    out.push({ month, sharedTotal: t.sharedTotal, roommateOwes: t.roommateOwes, settled: t.settled, stillOwed: t.stillOwed, runningStillOwed: round2(carried) });
+    out.push({ month, sharedTotal: t.sharedTotal, roommateOwes: t.roommateOwes, settled: t.settled, stillOwed: t.stillOwed, runningStillOwed: roundPy2(carried) });
   }
   return out;
 }
@@ -261,7 +267,7 @@ export async function sankey(s: Storage, year: number, today = todayIso()): Prom
     if (v > 0.005) {
       source.push(node(a));
       target.push(node(b));
-      value.push(round2(v));
+      value.push(roundPy2(v));
     }
   };
   const gross = "Gross income";
@@ -271,7 +277,7 @@ export async function sankey(s: Storage, year: number, today = todayIso()): Prom
   link(gross, "401k", pay.retirement);
   link("Employer 401k match", "401k", pay.employer_match);
   link(gross, take, pay.take_home);
-  const shortfall = spend.reduce((a, [, v]) => a + v, 0) - pay.take_home;
+  const shortfall = sumPairwise(spend.map(([, v]) => v)) - pay.take_home;
   if (shortfall > 0.005) link("Shortfall (spent more than take-home)", take, shortfall);
   for (const [cat, v] of spend) link(take, cat, v);
   if (shortfall < -0.005) link(take, "Leftover", -shortfall);

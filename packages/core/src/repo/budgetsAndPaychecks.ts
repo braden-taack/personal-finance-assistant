@@ -3,7 +3,7 @@ import {
   COMMISSION_SUBCATEGORY, EMPLOYER_CATEGORY, EMPLOYER_MATCH_SUBCATEGORY, INCOME_CATEGORY, RETIREMENT_SUBCATEGORY,
   TAX_CATEGORIES,
 } from "../config/defaults";
-import { round2 } from "../text";
+import { roundPy2, sumPairwise } from "../text";
 import type { SqlValue, Storage } from "../storage/types";
 import type { BudgetRow, PaycheckLine, PaycheckTotals } from "./types";
 
@@ -89,7 +89,7 @@ export async function copyPaychecksForward(s: Storage, from: string, to: string)
 
 /** Break one paycheck's lines into gross / taxes / other deductions / 401k / employer match / take-home. */
 export function paycheckTotals(lines: readonly Pick<PaycheckLine, "category" | "subcategory" | "amount">[]): PaycheckTotals {
-  const sum = (pred: (l: (typeof lines)[number]) => boolean) => lines.filter(pred).reduce((a, l) => a + Number(l.amount), 0);
+  const sum = (pred: (l: (typeof lines)[number]) => boolean) => sumPairwise(lines.filter(pred).map((l) => Number(l.amount)));
   const isEmployer = (l: (typeof lines)[number]) => l.category === EMPLOYER_CATEGORY;
   const isIncome = (l: (typeof lines)[number]) => l.category === INCOME_CATEGORY;
   const isDeduction = (l: (typeof lines)[number]) => !isEmployer(l) && !isIncome(l);
@@ -105,6 +105,6 @@ export function paycheckTotals(lines: readonly Pick<PaycheckLine, "category" | "
     retirement: sum(isRetirement),
     employer_match: sum((l) => isEmployer(l) && l.subcategory === EMPLOYER_MATCH_SUBCATEGORY),
     deductions: totalDed,
-    take_home: round2(gross - totalDed),
+    take_home: roundPy2(gross - totalDed),
   };
 }

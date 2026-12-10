@@ -96,3 +96,24 @@ All of it lives in `packages/core` with no platform imports; the server only bui
 - Reports take an explicit `today` for "current year" logic so they are testable; amounts are rounded to cents on
   the decimal value, half away from zero.
 - Still to do in M3: wire these into server endpoints and screens (there are no HTTP endpoints beyond `/api/health`).
+
+## 2026-12-10: M3 data layer and parity with the Python reports
+- `FinanceService` (core) is the single API the screens use, JSON-safe in and out. Web calls it through the server's
+  `POST /api/rpc`; Android runs the same service in-process over Expo SQLite. Screens never touch SQL.
+- RPC safety instead of a token: Host must be loopback (stops DNS rebinding), a request carrying an Origin must be on
+  the allow-list (stops other web pages), and POST needs `application/json` (browsers only send that cross-site after a
+  CORS preflight, which foreign origins fail). Only the service's own methods are callable. 25 MB body cap.
+  This replaces the earlier "needs a per-install token" note.
+- A database backup (`<name>.pre-import-<timestamp>.db`, newest 5 kept) is written before each bulk import, like the
+  Python app's `pre-transaction-import` copies.
+- **Numbers match the Python app to the cent.** Method: run `reports.py` on a copy of the real `finance.db` for all 60
+  months and 5 years, import the same file into the TypeScript schema, compare through `FinanceService`:
+  summaries, Table 1, paycheck totals, roommate balances, running balances and Sankey flows. First run: 359 of 8,050
+  numbers were one cent off. Cause: Python rounds with numpy (`rint(x*100)/100`, ties to even) in DataFrames and with
+  exact-binary rounding in built-in `round()`, and sums with numpy pairwise summation (`Series.sum()`) and Kahan-style
+  group sums (`groupby().sum()`). Added `roundNumpy2`, `roundPy2`, `sumPairwise`, `sumKahan` and used each where
+  Python does. Result: 8,050 checks, 0 differences. Fixtures from Python prove the rounding (592 values) and the
+  pairwise sum bit for bit; the group sum is only tolerance-tested on contrived inputs because pandas 3.1's exact
+  association differs by an ulp there (it still matched on every real month and year).
+- To re-run the real-data comparison after changes: generate Python numbers with `reports.py`, import the same database,
+  compare via the service (scripts were kept out of the repo because they read personal data).

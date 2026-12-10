@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { cleanDescription, daysBetween, isIsoDate, looksLikeTransfer, monthBounds, monthsOfYear, round2, savingsRule } from "../src";
+import { cleanDescription, daysBetween, isIsoDate, looksLikeTransfer, monthBounds, monthsOfYear, roundNumpy2, roundPy2, savingsRule, sumKahan, sumPairwise } from "../src";
+import fixture from "./fixtures/rounding.json";
+import sums from "./fixtures/sums.json";
 
 describe("text helpers", () => {
   it("cleanDescription strips store numbers, dates and punctuation (classifier.clean)", () => {
@@ -17,11 +19,23 @@ describe("text helpers", () => {
     expect(looksLikeTransfer("Investing Transfer")).toBe(false);
     expect(looksLikeTransfer("WHOLE FOODS")).toBe(false);
   });
-  it("round2 rounds on the decimal value and never returns -0", () => {
-    expect(round2(1.005)).toBe(1.01);
-    expect(round2(-1.005)).toBe(-1.01);
-    expect(round2(2335.2100000000005)).toBe(2335.21);
-    expect(Object.is(round2(-0.001), 0)).toBe(true);
+  it("rounding matches pandas .round(2) and Python round() on every fixture value", () => {
+    const badNumpy = fixture.filter((f) => roundNumpy2(f.x) !== f.numpy).map((f) => [f.x, roundNumpy2(f.x), f.numpy]);
+    const badPy = fixture.filter((f) => roundPy2(f.x) !== f.py).map((f) => [f.x, roundPy2(f.x), f.py]);
+    expect(badNumpy).toEqual([]);
+    expect(badPy).toEqual([]);
+    expect(Object.is(roundNumpy2(-0.001), 0)).toBe(true);
+    expect(Object.is(roundPy2(-0.001), 0)).toBe(true);
+    expect(roundPy2(Number.NaN)).toBeNaN();
+  });
+  it("pairwise sum reproduces numpy bit for bit; the group sum agrees with pandas to the last digit or two", () => {
+    expect(sums.filter((c) => sumPairwise(c.values) !== c.pairwise)).toHaveLength(0);
+    // pandas' groupby sum is a compensated sum whose exact association we don't reproduce on contrived inputs (it can
+    // differ by one ulp, e.g. -8.024999999999999 vs -8.025). On the owner's real data, every month and year matched
+    // Python with zero differences (see docs/decisions.md), so a tolerance is the honest check here.
+    for (const c of sums) expect(Math.abs(sumKahan(c.values) - c.kahan)).toBeLessThanOrEqual(1e-9 * Math.max(1, Math.abs(c.kahan)));
+    const naive = (a: number[]) => a.reduce((x, y) => x + y, 0);
+    expect(sums.some((c) => naive(c.values) !== c.pairwise)).toBe(true); // pairwise genuinely differs from left-to-right
   });
   it("date helpers", () => {
     expect(monthBounds("2026-10")).toEqual(["2026-10-01", "2026-10-31"]);

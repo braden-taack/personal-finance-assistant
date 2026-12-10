@@ -32,3 +32,12 @@ Newest last. Each entry: what was decided, why, and anything the owner should kn
   cents happens in code (M2). Revisit only if float drift shows up in parity checks.
 - Migrations v1-v7 are a line-by-line port of `db.py`, including `PRAGMA user_version` and the pre-upgrade backup hook
   (the Node server writes `<name>.pre-v<N>-backup.db`, as Python did). Seed dates use an injectable "today".
+- Node SQLite adapter uses the built-in `node:sqlite` (stable enough for a local single-user app, prints an
+  "experimental" warning), so there is no native module to compile. If it ever breaks, swap in `better-sqlite3`
+  behind the same `Storage` interface.
+- Because the TS schema equals `db.py`'s, the legacy import is a table-by-table copy that keeps ids. Run against the
+  owner's real `data/finance.db` (read only, scratch target): all 7 tables identical row for row (4016 transactions,
+  1320 budgets, 2768 paychecks), table DDL byte-identical, source checksum unchanged. The importer always works on a
+  copy of the source and upgrades the copy if it is below v7.
+- npm workspace scripts run inside the package folder, so server paths resolve from `INIT_CWD` (where you ran npm).
+- Run the import: `npm run import-legacy -w @ft/server -- data/finance.db --target data/app.db`.

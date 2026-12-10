@@ -200,9 +200,15 @@ const migrateV7: Migration = async (tx) => {
   }
 };
 
-/** Index + 1 is the version reached after running it. */
+/** v8 (after the Python app): the bank's own transaction id, so a re-sync from Plaid can never create duplicates. */
+const migrateV8: Migration = async (tx) => {
+  await addColumn(tx, "transactions", "external_id", "TEXT");
+  await tx.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_tx_external ON transactions(external_id) WHERE external_id IS NOT NULL");
+};
+
+/** Index + 1 is the version reached after running it. Versions 1-7 are the Python app's, v8 onward are new. */
 export const MIGRATIONS: readonly Migration[] = [
-  migrateV1, migrateV2, migrateV3, migrateV4, migrateV5, migrateV6, migrateV7,
+  migrateV1, migrateV2, migrateV3, migrateV4, migrateV5, migrateV6, migrateV7, migrateV8,
 ];
 export const SCHEMA_VERSION = MIGRATIONS.length;
 

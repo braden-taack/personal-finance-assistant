@@ -34,11 +34,11 @@ describe("migration from the original (v0/v1) schema", () => {
     const calls: Array<{ from: number; to: number }> = [];
     const r1 = await migrate(s, { today: TODAY, onBeforeUpgrade: async (i) => void calls.push(i) });
     const r2 = await migrate(s, { today: TODAY, onBeforeUpgrade: async (i) => void calls.push(i) });
-    expect(SCHEMA_VERSION).toBe(7);
-    expect(await schemaVersion(s)).toBe(7);
-    expect(r1).toEqual({ from: 1, to: 7 });
-    expect(r2).toEqual({ from: 7, to: 7 });
-    expect(calls).toEqual([{ from: 1, to: 7 }]); // backup hook fires once, only for the real upgrade
+    expect(SCHEMA_VERSION).toBe(8);
+    expect(await schemaVersion(s)).toBe(8);
+    expect(r1).toEqual({ from: 1, to: 8 });
+    expect(r2).toEqual({ from: 8, to: 8 });
+    expect(calls).toEqual([{ from: 1, to: 8 }]); // backup hook fires once, only for the real upgrade
 
     const tx = await s.all<{ description: string; bank: string | null; shared: number; shared_settled: number; category: string | null }>(
       "SELECT * FROM transactions ORDER BY id",
@@ -151,6 +151,26 @@ describe("v5 to v7 data migrations on saved paychecks", () => {
     const com = await s.all("SELECT * FROM paychecks WHERE month='2026-05' AND period='commission'");
     expect(com).toHaveLength(mid.length);
     expect(com.every((l) => l.amount === 0)).toBe(true);
+    await s.close();
+  });
+});
+
+describe("v8: external_id", () => {
+  it("adds the column and allows many NULLs but never a duplicate id", async () => {
+    const s = await fresh();
+    await s.run("INSERT INTO transactions(date, description, amount) VALUES('2026-01-01','a',1)");
+    await s.run("INSERT INTO transactions(date, description, amount) VALUES('2026-01-01','b',1)"); // two rows without an id are fine
+    await s.run("INSERT INTO transactions(date, description, amount, external_id) VALUES('2026-01-01','c',1,'plaid-1')");
+    await expect(s.run("INSERT INTO transactions(date, description, amount, external_id) VALUES('2026-01-02','d',2,'plaid-1')")).rejects.toThrow();
+    await s.close();
+  });
+  it("upgrades a v7 database (as the Python app left it) without losing rows", async () => {
+    const s = await createMemoryStorage();
+    await migrate(s, { today: TODAY });
+    await s.exec("DROP INDEX idx_tx_external; ALTER TABLE transactions DROP COLUMN external_id; PRAGMA user_version = 7");
+    await s.run("INSERT INTO transactions(date, description, amount) VALUES('2026-01-01','old',5)");
+    expect(await migrate(s)).toEqual({ from: 7, to: 8 });
+    expect((await s.get("SELECT description, external_id FROM transactions"))).toEqual({ description: "old", external_id: null });
     await s.close();
   });
 });

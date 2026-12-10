@@ -80,6 +80,8 @@ try:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 900})
+        plaid_requests = []
+        page.on("request", lambda r: plaid_requests.append(r.url) if "plaid.com" in r.url else None)
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: errors.append(f"console: {m.text}") if m.type == "error" else None)
         go = lambda name: (page.get_by_role("tab", name=name).click(), page.wait_for_timeout(400))
@@ -194,7 +196,15 @@ try:
         expect(page.get_by_text("Roommate owes this month")).to_be_visible()
         go("Settings")
         expect(page.get_by_text("Reachable at")).to_be_visible()                # the fake LM Studio
-        expect(page.get_by_text("Database schema v7")).to_be_visible()
+        expect(page.get_by_text("Database schema v8")).to_be_visible()
+        # Plaid is optional and off: the card is there, turning it on only reveals setup (no keys, no network), and off again
+        expect(page.get_by_text("Bank connections with Plaid (optional)")).to_be_visible()
+        expect(page.get_by_text("Plaid bills each connected bank")).to_have_count(0)
+        page.get_by_role("checkbox", name="Turn on Plaid").click()
+        expect(page.get_by_text("Plaid bills each connected bank")).to_be_visible()
+        expect(page.get_by_role("button", name="Connect a bank")).to_be_disabled()   # no keys saved
+        page.get_by_role("checkbox", name="Turn on Plaid").click()
+        expect(page.get_by_text("Plaid is off.")).to_be_visible()
         print("shared + settings: OK")
 
         # App lock: set a passphrase, reload into the lock screen, wrong then right passphrase, lock now, remove
@@ -211,9 +221,9 @@ try:
         expect(page.get_by_text("Wrong passphrase.")).to_be_visible()
         field("Passphrase").fill("correct horse battery")
         page.get_by_role("button", name="Unlock").click()
-        expect(page.get_by_text("Database schema v7")).to_be_visible(timeout=15000)   # reopens on the tab it was locked on
+        expect(page.get_by_text("Database schema v8")).to_be_visible(timeout=15000)   # reopens on the tab it was locked on
         page.reload(wait_until="networkidle")                                     # the session survives a reload in this tab
-        expect(page.get_by_text("Database schema v7")).to_be_visible()
+        expect(page.get_by_text("Database schema v8")).to_be_visible()
         # a second browser context has no session: the server itself refuses it
         other = browser.new_context().new_page()
         other.goto(BASE, wait_until="networkidle")
@@ -233,6 +243,8 @@ try:
         browser.close()
 
     # the lock test deliberately sends a wrong passphrase (400) and loads the app without a session (401)
+    if plaid_requests:
+        sys.exit("The app contacted Plaid although it was never connected: " + ", ".join(plaid_requests))
     bad = [e for e in errors if "favicon" not in e and not re.search(r"status of (400|401)", e)]
     if bad:
         sys.exit("browser errors:\n" + "\n".join(bad[:10]))

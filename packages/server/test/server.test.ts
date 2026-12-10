@@ -35,7 +35,7 @@ const rpc = (base: string, body: unknown, headers: Record<string, string> = { "c
 describe("health and CORS", () => {
   it("answers /api/health, 404s elsewhere, and only allows local web origins", async () => {
     const base = await start();
-    expect(await (await fetch(`${base}/api/health`)).json()).toEqual({ ok: true, schemaVersion: 7 });
+    expect(await (await fetch(`${base}/api/health`)).json()).toEqual({ ok: true, schemaVersion: 8 });
     expect((await fetch(`${base}/nope`)).status).toBe(404);
     const ok = await fetch(`${base}/api/health`, { headers: { origin: "http://localhost:8081" } });
     expect(ok.headers.get("access-control-allow-origin")).toBe("http://localhost:8081");
@@ -51,7 +51,7 @@ describe("RPC", () => {
   it("calls service methods and returns JSON results; unknown methods and bad input fail cleanly", async () => {
     const base = await start({ service: createService(db, { today: () => "2026-10-15" }) });
     const meta = await json(await rpc(base, { method: "meta", args: [] }));
-    expect(meta.result).toMatchObject({ thisMonth: "2026-10", schemaVersion: 7 });
+    expect(meta.result).toMatchObject({ thisMonth: "2026-10", schemaVersion: 8 });
     const add = await rpc(base, { method: "addTransaction", args: [{ date: "2026-10-02", description: "Coffee", amount: 4.5 }] });
     expect((await json(add)).result).toBe(1);
     const tx = await json(await rpc(base, { method: "transactions", args: [{ text: "coffee" }] }));

@@ -20,6 +20,8 @@ export interface Transaction {
   shared_settled: number; // 0/1
   shared_settled_date: string | null;
   shared_amount: number | null;
+  /** The bank's own id for the transaction (Plaid), so a re-sync can't duplicate it. */
+  external_id: string | null;
 }
 
 /** What `insertTransactions` accepts; omitted fields take the database defaults. */
@@ -38,6 +40,7 @@ export interface NewTransaction {
   shared_settled?: number | boolean;
   shared_settled_date?: string | null;
   shared_amount?: number | null;
+  external_id?: string | null;
 }
 
 /** An expense with the share-adjusted amount (`effective`) and its yyyy-mm. */

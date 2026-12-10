@@ -14,7 +14,7 @@ describe("openDatabase", () => {
   it("creates a fresh file at the current version with no backup", async () => {
     const path = join(dir, "finance.db");
     const db = await openDatabase(path, { today: "2026-10-15" });
-    expect(await schemaVersion(db)).toBe(7);
+    expect(await schemaVersion(db)).toBe(8);
     await db.close();
     expect(existsSync(backupPath(path))).toBe(false);
   });
@@ -28,7 +28,7 @@ describe("openDatabase", () => {
 
     const db = await openDatabase(path);
     await db.close();
-    expect(backupPath(path)).toMatch(/finance\.pre-v7-backup\.db$/);
+    expect(backupPath(path)).toMatch(/finance\.pre-v8-backup\.db$/);
     const bak = openNodeSqlite(backupPath(path), { readOnly: true });
     expect(await schemaVersion(bak)).toBe(0); // the backup is the pre-upgrade file
     expect(await bak.all("SELECT * FROM transactions")).toHaveLength(1);

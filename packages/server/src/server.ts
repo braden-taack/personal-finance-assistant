@@ -151,7 +151,7 @@ export async function backupBeforeImport(db: Storage, dbPath: string, now = new 
 }
 
 export function buildService(db: Storage, dbPath: string, cfg: CoreConfig, secrets?: SecretStore): FinanceService {
-  return createService(db, { cfg, secrets, llm: new llm.LlmClient(cfg), onBeforeImport: async () => void (await backupBeforeImport(db, dbPath)) });
+  return createService(db, { cfg, secrets, plaid: true, llm: new llm.LlmClient(cfg), onBeforeImport: async () => void (await backupBeforeImport(db, dbPath)) });
 }
 
 async function main() {

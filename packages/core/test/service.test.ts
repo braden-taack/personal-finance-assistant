@@ -33,7 +33,7 @@ const csvC1 = [
 describe("meta and settings", () => {
   it("lists months, categories, banks", async () => {
     const m = await svc.meta();
-    expect(m).toMatchObject({ schemaVersion: 7, thisMonth: "2026-10", banks: ["FIDELITY", "C1", "AMEX", "DISCOVER"], sharedSplit: 0.5 });
+    expect(m).toMatchObject({ schemaVersion: 8, thisMonth: "2026-10", banks: ["FIDELITY", "C1", "AMEX", "DISCOVER"], sharedSplit: 0.5 });
     expect(m.months).toEqual(["2026-10"]);
     expect(m.categories).toHaveLength(22);
   });

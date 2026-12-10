@@ -25,7 +25,7 @@ describe("runImport (CLI core)", () => {
     const before = readFileSync(src);
     const out = await runImport(src, join(dir, "new", "finance.db"), false);
     expect(out.copied.transactions).toBe(1);
-    expect(out.sourceVersionBefore).toBe(7);
+    expect(out.sourceVersionBefore).toBe(8);
     expect(readFileSync(src).equals(before)).toBe(true);
   });
 

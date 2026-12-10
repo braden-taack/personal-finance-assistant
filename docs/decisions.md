@@ -252,3 +252,34 @@ All of it lives in `packages/core` with no platform imports; the server only bui
   agent with web access, and a scheduled cloud agent is something the owner has to set up (it was not created here).
 - `npm run catalog:check -w @ft/server [-- --fresh]` validates the file (shape, dates, links, ids); the shape check runs
   in the test suite, the freshness check only in the weekly workflow so the build doesn't go red when data ages.
+
+## 2026-12-10: M5d optional Plaid
+- Plaid is a Settings toggle, OFF by default. Off means no Plaid code runs and no request is sent: every Plaid service method
+  checks the toggle first, the browser never loads Plaid's script until you click Connect, and the browser e2e fails if
+  any request to plaid.com is made during a run that never connected a bank.
+- The local server is the backend (the plan's "tiny backend"). Client id, secret and each bank's access token live in the
+  encrypted vault from M5e (`plaid_client_id`, `plaid_secret`, `plaid_token_<item>`); the database holds only non-secret
+  connection info (institution, accounts, cursor) in `settings`, and status never returns tokens or cursors. Because the
+  secret must never be on a phone, Plaid is available only through the server: `createService({ plaid: true })` is set by the
+  server and not by the Android build, which refuses with an explanation.
+- `PlaidClient` (core, injected fetch) covers `/link/token/create`, `/item/public_token/exchange`, `/accounts/get`,
+  `/transactions/sync` (pages of 500, `include_original_description`) and `/item/remove`. Errors become readable messages
+  that never include the secret.
+- Sync is idempotent. Schema is now v8: `transactions.external_id` (Plaid's transaction id) with a partial unique index.
+  Only posted USD rows are imported (pending ones arrive when posted; non-USD are counted and skipped). Rows go through the
+  normal categorize-and-review pipeline. An exact match of a CSV-imported row is skipped as the same transaction; a similar
+  but not identical one is imported and flagged for review rather than dropped. Modified rows update date, amount and text only,
+  never category or sharing. Removed rows are deleted. The cursor is saved last and every step is safe to repeat, so a failure
+  part-way is finished by the next sync; "mutation during pagination" restarts the sync (up to 3 tries).
+- Each Plaid account is mapped to one of the app's banks (guessed from the institution name with the same hints the CSV
+  importer uses, editable per account); until chosen its rows have no bank.
+- Disconnect calls `/item/remove` (which ends Plaid's per-Item billing), then deletes the token; if Plaid is unreachable the
+  token is kept so it can be retried. Imported transactions stay.
+- NOT verified against real Plaid: there were no keys and no way to reach Plaid from here, so the client is written from
+  Plaid's documented API and tested only against a scripted fake (request shapes, pagination, errors, lifecycle). Not covered:
+  OAuth banks, which need a redirect URI registered with Plaid and served over HTTPS in production (the local
+  http://127.0.0.1 page probably can't do that without extra setup); Link on Android (needs a native SDK and a
+  development build); Plaid Link's own UI. Billing: Plaid charges per connected Item per month once a token exists, and
+  production access is a separate application; the Settings card says so.
+- Because the schema moved to v8, the TypeScript database can no longer be opened by the retired Python app (irrelevant now).
+  The legacy importer upgrades its copy of an old file to v8 before importing.

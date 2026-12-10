@@ -14,12 +14,12 @@ export async function insertTransactions(s: Storage, rows: Iterable<NewTransacti
       await tx.run(
         `INSERT INTO transactions
            (date, bank, description, amount, kind, account, category, cat_source,
-            cat_confidence, needs_review, import_batch, shared, shared_settled, shared_settled_date, shared_amount)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+            cat_confidence, needs_review, import_batch, shared, shared_settled, shared_settled_date, shared_amount, external_id)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
         [
           r.date, r.bank ?? null, r.description, Number(r.amount), r.kind ?? "expense", r.account ?? "",
           r.category ?? null, r.cat_source ?? null, r.cat_confidence ?? null, flag(r.needs_review), batch,
-          flag(r.shared), flag(r.shared_settled), r.shared_settled_date ?? null, r.shared_amount ?? null,
+          flag(r.shared), flag(r.shared_settled), r.shared_settled_date ?? null, r.shared_amount ?? null, r.external_id ?? null,
         ],
       );
       n++;

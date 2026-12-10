@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Platform } from "react-native";
+import { openPlaidLink } from "../plaid/openLink";
 import { lockNow, lockStatus, removePassphrase, setDeviceLock, setPassphrase, type LockState } from "../security/lock";
 import { useApp, useLoad } from "../state";
 import type { categorize } from "@ft/core";
@@ -18,6 +19,11 @@ export default function Settings() {
   const [rename, setRename] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const sec = useLoad((a) => a.secretStatus(), []);
+  const pl = useLoad((a) => a.plaidStatus(), []);
+  const [plId, setPlId] = useState("");
+  const [plSecret, setPlSecret] = useState("");
+  const [plBusy, setPlBusy] = useState<string | null>(null);
+  const [plConfirm, setPlConfirm] = useState<string | null>(null);
   const [lock, setLock] = useState<LockState | null>(null);
   const [newPass, setNewPass] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
@@ -172,6 +178,61 @@ export default function Settings() {
             )}
             <Txt small sub>Keys are kept apart from your transactions (never in the database, a backup or a log) and are never shown again after saving.</Txt>
           </Card>
+
+          {pl.data?.available ? (
+            <Card title="Bank connections with Plaid (optional)">
+              <Txt small sub>Off by default. When it is off, no Plaid code runs and nothing is sent to Plaid. CSV import keeps working either way. Plaid's secret and your bank access tokens are kept in the encrypted key store on this computer, never in your transaction database.</Txt>
+              <Checkbox value={pl.data.enabled} onChange={(v) => act(() => api.plaidConfigure({ enabled: v }), v ? "Plaid is on." : "Plaid is off.")} label="Turn on Plaid" />
+              {pl.data.enabled ? (
+                <>
+                  <Notice kind="warn">Plaid bills each connected bank (Item) monthly while its token is valid, even if you never sync. Disconnecting a bank below ends that. Production access is a separate application with Plaid.</Notice>
+                  <Row style={{ alignItems: "flex-end" }}>
+                    <Select label="Environment" value={pl.data.env} options={["sandbox", "production"]} width={140} onChange={(v) => act(() => api.plaidConfigure({ env: v as "sandbox" | "production" }), `Plaid environment: ${v}.`)} />
+                    <Field label={`Client id ${pl.data.keysSet.clientId ? "(saved)" : "(not set)"}`} value={plId} onChangeText={setPlId} secureTextEntry width={240} />
+                    <Field label={`Secret ${pl.data.keysSet.secret ? "(saved)" : "(not set)"}`} value={plSecret} onChangeText={setPlSecret} secureTextEntry width={240} />
+                    <Button title="Save keys" disabled={!plId.trim() && !plSecret.trim()} onPress={() => act(async () => { if (plId.trim()) await api.saveSecret("plaid_client_id", plId); if (plSecret.trim()) await api.saveSecret("plaid_secret", plSecret); setPlId(""); setPlSecret(""); }, "Plaid keys saved.")} />
+                  </Row>
+                  {Platform.OS === "web" ? (
+                    <Row><Button title="Connect a bank" busy={plBusy === "connect"} disabled={!pl.data.keysSet.clientId || !pl.data.keysSet.secret} onPress={async () => {
+                      setPlBusy("connect");
+                      await act(async () => {
+                        const { linkToken } = await api.plaidLinkToken();
+                        const r = await openPlaidLink(linkToken);
+                        if (r) await api.plaidConnect(r);
+                      }, "Bank connected. Choose which of your banks each account belongs to, then sync.");
+                      setPlBusy(null);
+                    }} /></Row>
+                  ) : <Txt sub>Connect banks from the web app on your computer.</Txt>}
+                  {pl.data.items.map((it) => (
+                    <View key={it.itemId} style={{ gap: 6, paddingVertical: 6 }}>
+                      <Row style={{ justifyContent: "space-between" }}>
+                        <Txt bold>{it.institution} <Txt sub small>{it.lastSync ? `last synced ${it.lastSync}` : "not synced yet"}</Txt></Txt>
+                        <Row>
+                          <Button small title="Sync now" busy={plBusy === it.itemId} onPress={async () => {
+                            setPlBusy(it.itemId);
+                            await act(async () => { const r = (await api.plaidSync(it.itemId))[0]!; setMsg({ kind: "success", text: `${r.institution}: ${r.added} new, ${r.modified} changed, ${r.removed} removed, ${r.skippedDuplicates} already had, ${r.needsReview} need review.${r.skippedPendingOrForeign ? ` ${r.skippedPendingOrForeign} pending or non-USD skipped.` : ""}` }); }, "");
+                            setPlBusy(null);
+                          }} />
+                          {plConfirm === it.itemId ? (
+                            <>
+                              <Button small kind="danger" title="Really disconnect" onPress={() => { setPlConfirm(null); void act(() => api.plaidDisconnect(it.itemId), `${it.institution} disconnected. Imported transactions were kept.`); }} />
+                              <Button small kind="secondary" title="Cancel" onPress={() => setPlConfirm(null)} />
+                            </>
+                          ) : <Button small kind="secondary" title="Disconnect" onPress={() => setPlConfirm(it.itemId)} />}
+                        </Row>
+                      </Row>
+                      {it.accounts.map((a) => (
+                        <Row key={a.id} style={{ alignItems: "center" }}>
+                          <View style={{ minWidth: 240 }}><Txt small>{a.name}{a.mask ? ` ···${a.mask}` : ""}</Txt></View>
+                          <Select value={a.bank} options={meta.banks} allowClear placeholder="Bank for these rows…" width={190} onChange={(v) => act(() => api.plaidSetAccountBank(it.itemId, a.id, v || null), "Saved.")} />
+                        </Row>
+                      ))}
+                    </View>
+                  ))}
+                </>
+              ) : null}
+            </Card>
+          ) : null}
 
           <Card title="About">
             <Txt sub>Database schema v{meta.schemaVersion}. Data stays on this device; the only network call is to your LM Studio server.</Txt>

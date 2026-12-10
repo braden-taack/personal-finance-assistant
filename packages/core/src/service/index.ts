@@ -19,6 +19,7 @@ import * as importer from "../importer";
 import { PLAN_STEP_LABELS, loadProfile, saveProfile, LIMITS_2026, ACCOUNT_KINDS, type Profile } from "../analyst";
 import * as analyst from "../analyst/toolkit";
 import * as catalogTools from "../analyst/catalogTools";
+import { PlaidClient, PlaidError, loadItems, saveItems, syncItem, toLinkedAccounts, tokenSecretName, type PlaidEnv, type PlaidItem, type SyncSummary } from "../plaid";
 import * as reports from "../reports";
 import { PAYCHECK_PERIODS, SHARED_SPLIT } from "../config/defaults";
 import { categorizeRows, llmModelSetting, llmParallelSetting } from "../categorize/pipeline";
@@ -35,6 +36,8 @@ export interface ServiceDeps {
   llm?: LlmClient;
   /** Today as yyyy-mm-dd; injectable for tests. */
   today?: () => string;
+  /** True where this service may talk to Plaid (the local server). It is false on the phone, which must never hold Plaid's secret. */
+  plaid?: boolean;
   /** Where API keys and tokens are kept. Without one, secrets can't be saved. */
   secrets?: SecretStore;
   /** HTTP transport for the optional decision-model engine (defaults to the global fetch). */
@@ -125,6 +128,25 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
   const cfg = deps.cfg ?? DEFAULT_CONFIG;
   const today = deps.today ?? todayIso;
   let batchCounter = 0;
+
+  const plaidOn = async () => (await getSetting(s, "plaid_enabled")) === "1";
+  const requirePlaidOn = (on: boolean) => {
+    if (!deps.plaid) throw new Error("Plaid is only available through the local server.");
+    if (!on) throw new Error("Plaid is turned off. Turn it on in Settings first.");
+  };
+  const plaidMessage = (e: unknown) => (e instanceof PlaidError ? (e.code === "NETWORK" ? e.message : `Plaid: ${e.message} (${e.code})`) : e instanceof Error ? e.message : String(e));
+  async function plaidCall<T>(fn: () => Promise<T>): Promise<T> {
+    try { return await fn(); } catch (e) { throw new Error(plaidMessage(e)); }
+  }
+  /** Builds the client only when Plaid is on and both keys are saved. When it is off, nothing here runs or touches the network. */
+  async function plaidClient(): Promise<PlaidClient> {
+    requirePlaidOn(await plaidOn());
+    if (!deps.secrets) throw new Error("Secure storage isn't available here.");
+    const clientId = await deps.secrets.get("plaid_client_id");
+    const secret = await deps.secrets.get("plaid_secret");
+    if (!clientId || !secret) throw new Error("Save your Plaid client id and secret first (Settings > Bank connections).");
+    return new PlaidClient({ clientId, secret, env: (await getSetting(s, "plaid_env")) === "production" ? "production" : "sandbox", fetchFn: deps.fetchFn });
+  }
 
   // The assistant conversation lives here (one per app, like a Streamlit session), so approvals can change data.
   let agent: Agent | null = null;
@@ -426,6 +448,79 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
       const missing = new Map<string, string>();
       for (const r of [waterfall, emergency, runway, matchGap, room, netWorth, forecast, rates, idle]) for (const m of r.missing_inputs) missing.set(m.field, m.why);
       return { waterfall, emergency, runway, savingsRate, matchGap, room, paycheck, netWorth, subscriptions: subs, forecast, catalog, rates, idle, cards, missing: [...missing].map(([field, why]) => ({ field, why })) };
+    },
+
+    // ---------------------------------------------------------------- Plaid (optional, off by default)
+    async plaidStatus() {
+      const secretNames = new Set(deps.secrets ? await deps.secrets.names() : []);
+      return {
+        available: !!deps.plaid,
+        enabled: (await getSetting(s, "plaid_enabled")) === "1",
+        env: ((await getSetting(s, "plaid_env")) === "production" ? "production" : "sandbox") as PlaidEnv,
+        keysSet: { clientId: secretNames.has("plaid_client_id"), secret: secretNames.has("plaid_secret") },
+        items: (await loadItems(s)).map(({ cursor: _c, ...i }) => i),
+      };
+    },
+    async plaidConfigure(input: { enabled?: boolean; env?: PlaidEnv }) {
+      if (!deps.plaid) throw new Error("Plaid is only available through the local server, because its secret must never be kept on a phone.");
+      if (input.env !== undefined) {
+        if (input.env !== "sandbox" && input.env !== "production") throw new Error("Environment must be sandbox or production.");
+        await setSetting(s, "plaid_env", input.env);
+      }
+      if (input.enabled !== undefined) await setSetting(s, "plaid_enabled", input.enabled ? "1" : "0");
+    },
+    /** A short-lived token that lets the browser open Plaid's bank-login window. */
+    async plaidLinkToken(): Promise<{ linkToken: string }> {
+      const client = await plaidClient();
+      let uid = await getSetting(s, "plaid_user_id");
+      if (!uid) await setSetting(s, "plaid_user_id", (uid = Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join("")));
+      return { linkToken: await plaidCall(() => client.linkTokenCreate(uid!)) };
+    },
+    /** After the bank login: trade the one-time public token for an access token, which goes straight into secure storage. */
+    async plaidConnect(input: { publicToken: string; institution: string }) {
+      const client = await plaidClient();
+      const { access_token, item_id } = await plaidCall(() => client.exchangePublicToken(input.publicToken));
+      await deps.secrets!.set(tokenSecretName(item_id), access_token);
+      const accounts = await plaidCall(() => client.accountsGet(access_token));
+      const institution = input.institution.trim() || "Bank";
+      const items = (await loadItems(s)).filter((i) => i.itemId !== item_id);
+      items.push({ itemId: item_id, institution, cursor: null, accounts: await toLinkedAccounts(s, institution, accounts), connectedAt: today(), lastSync: null });
+      await saveItems(s, items);
+    },
+    async plaidSetAccountBank(itemId: string, accountId: string, bank: string | null) {
+      requirePlaidOn(await plaidOn());
+      if (bank !== null && !(await getBanks(s)).includes(bank)) throw new Error("Choose one of your banks.");
+      const items = await loadItems(s);
+      const acct = items.find((i) => i.itemId === itemId)?.accounts.find((a) => a.id === accountId);
+      if (!acct) throw new Error("That account isn't connected.");
+      acct.bank = bank;
+      await saveItems(s, items);
+    },
+    /** Fetch new transactions for one connection (or all) and run them through the normal categorize-and-review pipeline. */
+    async plaidSync(itemId?: string): Promise<SyncSummary[]> {
+      const client = await plaidClient();
+      const st = await loadCategorizerSettings(s, cfg);
+      const ml = await buildEngine(s, st, deps.fetchFn, await deps.secrets?.get("decision_api_key"));
+      await deps.onBeforeImport?.();
+      const items = await loadItems(s);
+      const out: SyncSummary[] = [];
+      for (const it of items.filter((i) => !itemId || i.itemId === itemId)) {
+        const r = await plaidCall(() => syncItem({ s, secrets: deps.secrets!, client, today, ml, llm: deps.llm, cfg: { ...cfg, mlThreshold: st.threshold } }, it));
+        const latest = await loadItems(s); // keep any bank mapping the user changed while this ran
+        await saveItems(s, latest.map((x) => (x.itemId === it.itemId ? { ...r.item, accounts: r.item.accounts.map((a) => ({ ...a, bank: x.accounts.find((y) => y.id === a.id)?.bank ?? a.bank })) } : x)));
+        out.push(r.summary);
+      }
+      return out;
+    },
+    /** Remove the connection at Plaid (which ends its billing), then forget its token. Imported transactions stay. */
+    async plaidDisconnect(itemId: string) {
+      const client = await plaidClient();
+      const token = await deps.secrets!.get(tokenSecretName(itemId));
+      if (token) {
+        try { await client.itemRemove(token); } catch (e) { if (!(e instanceof PlaidError && e.code === "ITEM_NOT_FOUND")) throw new Error(plaidMessage(e)); }
+        await deps.secrets!.delete(tokenSecretName(itemId));
+      }
+      await saveItems(s, (await loadItems(s)).filter((i: PlaidItem) => i.itemId !== itemId));
     },
 
     // ---------------------------------------------------------------- settings

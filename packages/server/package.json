@@ -9,7 +9,8 @@
     "typecheck": "tsc -p .",
     "test": "vitest run",
     "catalog:check": "tsx src/cli/catalogCheck.ts",
-    "live:assistant": "tsx src/cli/liveAssistant.ts"
+    "live:assistant": "tsx src/cli/liveAssistant.ts",
+    "retrain": "tsx src/cli/retrain.ts"
   },
   "dependencies": {
     "@ft/core": "*"

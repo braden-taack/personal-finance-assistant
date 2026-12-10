@@ -9,10 +9,12 @@ computer and as an Android app. The earlier Python/Streamlit version is frozen a
 
 ## Run it
 ```bash
-npm install
-npm start          # builds the web app and serves it at http://127.0.0.1:8787
+scripts/finance-tracker.sh install-launcher   # once: adds "Finance Tracker" (with a Stop action) to the application menu
+scripts/finance-tracker.sh                    # start in the background and open http://127.0.0.1:8787 (also: stop, status, restart, logs)
+npm start          # or: build the web app and serve it in this terminal
 npm run dev        # development: Expo dev server on :8081 + the server on :8787
 ```
+The launcher rebuilds the web app when the source is newer than the last build, and writes to `data/server.log`.
 Settings go in `.env` (copy `.env.example`). The database defaults to `data/app.db`; everything under `data/` is git-ignored.
 
 Bring data over from the old Python app once (it never modifies the original):

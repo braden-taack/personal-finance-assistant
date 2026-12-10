@@ -9,3 +9,4 @@ export * as importer from "./importer";
 export * as categorize from "./categorize";
 export * as llm from "./llm";
 export * from "./service";
+export * as assistant from "./assistant";

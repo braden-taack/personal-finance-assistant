@@ -19,6 +19,7 @@ import * as importer from "../importer";
 import * as reports from "../reports";
 import { PAYCHECK_PERIODS, SHARED_SPLIT } from "../config/defaults";
 import { categorizeRows, llmModelSetting, llmParallelSetting } from "../categorize/pipeline";
+import { Agent, applyAction, rejectAction, type Action, type ToolCallRecord } from "../assistant";
 import { loadClassifier, trainClassifier, type TrainMetrics } from "../categorize/classifier";
 import type { LlmClient, ModelInfo } from "../llm/client";
 import type { Storage } from "../storage/types";
@@ -92,10 +93,43 @@ export interface ImportResult {
 
 const PERIOD_ORDER = PAYCHECK_PERIODS;
 
+/** One entry of the assistant conversation as the screen shows it. */
+export interface AssistantMessage {
+  role: "user" | "assistant";
+  content: string;
+  calls?: ToolCallRecord[];
+  ungrounded?: string[];
+  staged?: number[];
+  events?: string[];
+}
+
+export interface AssistantState {
+  /** Why the assistant can't answer right now (LLM unreachable), else null. */
+  unavailable: string | null;
+  model: string | null;
+  log: AssistantMessage[];
+  /** Actions the assistant proposed that the user hasn't approved or rejected yet. */
+  pending: Action[];
+}
+
 export function createService(s: Storage, deps: ServiceDeps = {}) {
   const cfg = deps.cfg ?? DEFAULT_CONFIG;
   const today = deps.today ?? todayIso;
   let batchCounter = 0;
+
+  // The assistant conversation lives here (one per app, like a Streamlit session), so approvals can change data.
+  let agent: Agent | null = null;
+  let log: AssistantMessage[] = [];
+  let asking: Promise<unknown> = Promise.resolve();
+  const toolEnv = () => ({ s, cfg, today });
+  async function assistantState(): Promise<AssistantState> {
+    let model: string | null = null;
+    if (deps.llm) model = await deps.llm.resolveModel(await llmModelSetting(s, cfg));
+    return {
+      unavailable: model ? null : `The LLM server isn't reachable at ${cfg.llmBaseUrl}. Start LM Studio's server.`,
+      model, log, pending: agent?.ctx.openActions() ?? [],
+    };
+  }
 
   async function monthOptions(): Promise<string[]> {
     const planned = (await s.all<{ month: string }>("SELECT month FROM budgets UNION SELECT month FROM paychecks")).map((r) => r.month);
@@ -322,6 +356,48 @@ export function createService(s: Storage, deps: ServiceDeps = {}) {
       const sources: Record<string, number> = {};
       for (const o of done) sources[o.cat_source ?? "none"] = (sources[o.cat_source ?? "none"] ?? 0) + 1;
       return { imported, skipped: input.rows.length - keep.length, sources, needsReview: done.filter((o) => o.needs_review).length, llmModel, batch };
+    },
+
+    // ---------------------------------------------------------------- assistant
+    assistantState,
+    /** Ask a question. Questions are handled one at a time so the conversation stays in order. */
+    async assistantAsk(question: string): Promise<AssistantState> {
+      const run = async () => {
+        const state = await assistantState();
+        if (!state.model || !deps.llm) throw new Error(state.unavailable ?? "The LLM server isn't reachable.");
+        const llmClient = deps.llm;
+        if (!agent) agent = new Agent(state.model, (messages, o) => llmClient.chat(messages, { tools: o.tools, model: o.model }), toolEnv(), cfg);
+        agent.model = state.model;
+        log.push({ role: "user", content: question });
+        const turn = await agent.ask(question);
+        log.push({ role: "assistant", content: turn.answer, calls: turn.calls, ungrounded: turn.ungrounded, staged: turn.staged, events: turn.events });
+        return assistantState();
+      };
+      const next = asking.then(run, run);
+      asking = next.catch(() => undefined);
+      return next;
+    },
+    /** Apply a proposed action the user approved. */
+    async assistantApprove(id: number): Promise<AssistantState> {
+      const a = agent?.ctx.openActions().find((x) => x.id === id);
+      if (!agent || !a) throw new Error("That action is no longer pending.");
+      const [ok, msg] = await applyAction(a, toolEnv());
+      agent.note(`Action ${a.id} (${a.summary}) was approved and ${ok ? `applied. ${msg}` : `FAILED: ${msg}`}`);
+      log.push({ role: "assistant", content: `${ok ? "✅ " : "❌ "}${a.summary}: ${msg}` });
+      return assistantState();
+    },
+    async assistantReject(id: number): Promise<AssistantState> {
+      const a = agent?.ctx.openActions().find((x) => x.id === id);
+      if (!agent || !a) throw new Error("That action is no longer pending.");
+      rejectAction(a);
+      agent.note(`Action ${a.id} (${a.summary}) was rejected by the user; nothing changed.`);
+      log.push({ role: "assistant", content: `Rejected: ${a.summary}` });
+      return assistantState();
+    },
+    async assistantReset(): Promise<AssistantState> {
+      agent = null;
+      log = [];
+      return assistantState();
     },
 
     // ---------------------------------------------------------------- settings

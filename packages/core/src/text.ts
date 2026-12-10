@@ -43,15 +43,27 @@ export function roundNumpy2(x: number): number {
 }
 
 /**
- * Python's built-in `round(x, 2)`: the exact binary value rounded correctly, with exact ties (multiples of 1/8 such as
- * 0.125) going to even. Paycheck and roommate totals use this.
+ * Python's built-in `round(x, d)`: the exact binary value rounded correctly, with exact ties (e.g. 0.125 at 2 digits)
+ * going to even. Paycheck and roommate totals and every tool result use this.
  */
-export function roundPy2(x: number): number {
+export function roundPy(x: number, d: number): number {
   if (!Number.isFinite(x)) return x;
-  const eighths = x * 8;
-  if (Number.isInteger(eighths) && Math.abs(eighths) % 2 === 1) return noNegativeZero(rint(x * 100) / 100); // an exact tie
-  return noNegativeZero(Number(x.toFixed(2)));
+  const exact = Math.abs(x).toFixed(Math.min(100, d + 25)); // toFixed expands the binary value exactly
+  const dot = exact.indexOf(".");
+  const tail = exact.slice(dot + 1 + d);
+  if (/^50*$/.test(tail)) {
+    // an exact tie: choose the even neighbour
+    const kept = exact.slice(0, dot + 1 + d).replace(".", "");
+    const down = BigInt(kept);
+    const even = down % 2n === 0n ? down : down + 1n;
+    const str = even.toString().padStart(d + 1, "0");
+    const out = Number(`${str.slice(0, str.length - d)}${d ? "." + str.slice(str.length - d) : ""}`);
+    return noNegativeZero(x < 0 ? -out : out);
+  }
+  return noNegativeZero(Number(x.toFixed(d)));
 }
+
+export const roundPy2 = (x: number): number => roundPy(x, 2);
 
 /** Rounding for values shown in the app that have no Python counterpart. Same as the DataFrame rounding. */
 export const round2 = roundNumpy2;

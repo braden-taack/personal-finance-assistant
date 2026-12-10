@@ -206,3 +206,55 @@ describe("budget, paychecks, shared", () => {
     expect((await svc.shared("2026-10")).stillOwedAll).toBe(50);
   });
 });
+
+describe("assistant through the service", () => {
+  /** A scripted LM Studio for the agent: replies come from a queue; model listing says one model is loaded. */
+  function scriptedService(replies: Array<{ content?: string | null; tool_calls?: unknown[] }>) {
+    const client = new llm.LlmClient(DEFAULT_CONFIG, async (url) => {
+      const ok = (b: unknown) => ({ ok: true, status: 200, json: async () => b, text: async () => "" });
+      if (url.endsWith("/api/v0/models")) return ok({ data: [{ id: "fake/model", state: "loaded", type: "llm" }] });
+      return ok({ choices: [{ message: { role: "assistant", ...replies.shift()! } }] });
+    });
+    return createService(s, { llm: client, today: () => TODAY });
+  }
+  const toolCall = (name: string, args: object) => ({ content: "", tool_calls: [{ id: "c1", type: "function", function: { name, arguments: JSON.stringify(args) } }] });
+
+  it("answers from tool results, proposes a change, and only changes data after approval", async () => {
+    await svc.addTransaction({ date: "2026-10-02", description: "Whole Foods", amount: 50, category: "Groceries" });
+    const a = scriptedService([
+      toolCall("aggregate", { metric: "sum", category: "Groceries" }), { content: "You spent $50.00 on Groceries." },
+      toolCall("update_transactions", { where: { search: "whole" }, changes: { category: "Restaurants" } }), { content: "I proposed moving it to Restaurants." },
+    ]);
+    let st = await a.assistantAsk("How much on groceries?");
+    expect(st.model).toBe("fake/model");
+    expect(st.log.map((m) => m.role)).toEqual(["user", "assistant"]);
+    expect(st.log[1]).toMatchObject({ content: "You spent $50.00 on Groceries.", ungrounded: [] });
+    expect(st.log[1]!.calls![0]!.name).toBe("aggregate");
+
+    st = await a.assistantAsk("Move Whole Foods to Restaurants");
+    expect(st.pending).toHaveLength(1);
+    expect(st.log.at(-1)!.staged).toEqual([st.pending[0]!.id]);
+    expect((await svc.transactions({ text: "whole" })).rows[0]!.category).toBe("Groceries"); // nothing changed yet
+
+    st = await a.assistantApprove(st.pending[0]!.id);
+    expect(st.pending).toHaveLength(0);
+    expect(st.log.at(-1)!.content).toMatch(/^✅ Set category = Restaurants/);
+    expect((await svc.transactions({ text: "whole" })).rows[0]!.category).toBe("Restaurants");
+    await expect(a.assistantApprove(1)).rejects.toThrow(/no longer pending/);
+  });
+
+  it("rejecting leaves the data alone; reset clears the conversation; no LLM means a clear message", async () => {
+    await svc.addTransaction({ date: "2026-10-02", description: "Whole Foods", amount: 50, category: "Groceries" });
+    const a = scriptedService([toolCall("delete_transactions", { where: { search: "whole" } }), { content: "I proposed deleting it." }]);
+    let st = await a.assistantAsk("delete whole foods");
+    st = await a.assistantReject(st.pending[0]!.id);
+    expect(st.pending).toHaveLength(0);
+    expect((await svc.transactions()).total).toBe(1);
+    expect(st.log.at(-1)!.content).toMatch(/^Rejected:/);
+    expect((await a.assistantReset()).log).toEqual([]);
+
+    const none = createService(s, { today: () => TODAY });
+    expect((await none.assistantState()).unavailable).toMatch(/isn't reachable/);
+    await expect(none.assistantAsk("hi")).rejects.toThrow(/isn't reachable/);
+  });
+});

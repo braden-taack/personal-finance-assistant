@@ -1,8 +1,7 @@
 # Finance Tracker: conversion rules
 
 This repo is being converted from a Python/Streamlit app to React Native (Expo, TypeScript) directly on `main`.
-The full plan is `docs/PLAN.md` on the owner's machine (it currently sits in git-ignored `data/docs/PLAN.md`, because
-the repo is public and the plan holds personal details). Read it before starting a phase. Log decisions in `docs/decisions.md`.
+The full plan is `docs/PLAN.md`. Read it before starting a phase. Log decisions in `docs/decisions.md`.
 
 ## Rules
 1. `python-v1` is the tag that freezes the Python app. Do not delete Python files until the owner approves the parity check.

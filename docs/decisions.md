@@ -11,8 +11,8 @@ Newest last. Each entry: what was decided, why, and anything the owner should kn
 ## 2026-12-10: M0 safeguards
 - `python-v1` already existed on the remote, pointing at `58ec68a` (the same commit main was at). Kept it as is, as a
   lightweight tag, and did not force anything.
-- `docs/PLAN.md` is not in the repo: the file lives in git-ignored `data/docs/PLAN.md`, and the repo is public. The plan
-  has personal details (banks, preferences), so it stays local. `CLAUDE.md` summarizes the rules.
+- The plan was first found in git-ignored `data/docs/PLAN.md`; the owner moved it to `docs/PLAN.md` (the intended place).
+  The repo is public and the plan has personal details, so whether to commit it is an open question for the owner.
 - History audit: no databases, bank exports, `.env` files or credential-like strings in any commit.
 - Existing Python tests (`smoke_test.py`, `tests/agent_test.py`) use throwaway DBs, so CI runs them while the Python app
   exists. They are the behavior spec for the port.
